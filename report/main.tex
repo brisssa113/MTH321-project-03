@@ -1,0 +1,1787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,array,longtable,adjustbox}
+\usepackage{microtype,enumitem,caption,placeins,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf}
+\setcounter{tocdepth}{3}
+\hypersetup{linktoc=section}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Bz}{\ensuremath{B_0}}\newcommand{\Cp}{\ensuremath{C_+}}
+\newcommand{\Dp}{\ensuremath{D_+}}\newcommand{\Cs}{\ensuremath{C_{\pm}}}
+\newcommand{\Ds}{\ensuremath{D_{\pm}}}
+\newcommand{\TrainBase}{1.206}
+\newcommand{\TrainSigned}{0.287}
+\newcommand{\TestBase}{0.652}
+\newcommand{\TestPositive}{0.250}
+\newcommand{\TestSigned}{0.267}
+\newcommand{\TestDepthSigned}{1.536}
+\newcommand{\TransferOneBase}{0.809}
+\newcommand{\TransferOneDepthPositive}{0.269}
+\newcommand{\TransferTwoBase}{0.682}
+\newcommand{\TransferTwoDepthPositive}{0.302}
+\newcommand{\TransferOneDepthSigned}{1.180}
+\newcommand{\TransferTwoDepthSigned}{1.057}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering
+\vspace*{8mm}
+{\large\bfseries MTH321\par}
+{\large\itshape Numerical analysis of PDEs\par}
+\vspace{14mm}
+{\fontsize{25}{31}\selectfont\bfseries Numerical Solution of a\\
+One-Dimensional Wave Model\\for the 2011 Tohoku Tsunami\par}
+\vspace{5mm}{\large Project 3 (PDE IBVP) Report\par}
+\vspace{13mm}{\Large\bfseries Group N\par}\vspace{3mm}
+{\large\bfseries Suning Peng 2361786\par\vspace{3mm}
+Kainan Zhao 2362073\par\vspace{3mm}Rengerile Na 2359838\par}
+\vspace{12mm}\includegraphics[height=65mm]{xjtlu_logo.png}\par\vfill
+{\large Xi'an Jiaotong--Liverpool University\\School of Mathematics and Physics\par}
+\vspace{3mm}{\large 3 December 2026\par}
+\end{titlepage}\hypersetup{pageanchor=true}\setcounter{page}{1}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{1.8em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\section{Introduction}\label{sec:introduction}
+The 11 March 2011 Tohoku earthquake generated a tsunami observed across the
+Pacific. Deep-ocean pressure records contain both travel-time and waveform
+information, but their sampling and tidal processing need explicit treatment
+\citep{noaa,dartprocessing}. Tang et al. used such records to estimate tsunami
+energy \citep{tang}. Earthquake and tsunami inversions show a spatially
+distributed source whose slip history cannot be reduced uniquely to a single
+epicentre and magnitude \citep{ammon,fujii,satake}. A seismogeodetic replay
+illustrates the distinction between early information and a final catalogue
+solution \citep{melgar}.
+
+The principal question is whether a one-dimensional source--path model explains
+both the onset and the signed first wave at observations excluded from
+calibration. The numerical question is how much discrepancy is attributable to
+spatial dispersion, time integration, threshold conditioning, or model structure.
+A model reviewer could use these results to identify which omitted mechanism
+needs examination before extending the calculation. This is a historical
+reduced-model study, without an inundation or operational forecasting claim.
+
+Dislocation models relate fault slip to deformation \citep{okada}; horizontal
+displacement of a sloping bottom can also contribute to generation
+\citep{tanioka}. Our source functions are simpler conditional parameterisations.
+Stress-drop scalings are empirical and event-dependent \citep{stress,crack}.
+Dispersive inversions and propagation studies motivate distinguishing physical
+and numerical dispersion \citep{saito,hossen,glimsdal}. Multidimensional
+finite-volume methods and adaptive refinement address geometric scales omitted
+by a transect model \citep{levequetsunami,geoclaw}; near-shore run-up is a
+separate problem \citep{synolakis}.
+
+The study has three layers: a verified constant-depth baseline, a verified
+variable-depth extension using independent ETOPO bathymetry \citep{etopo,erddap},
+and bounded source calibration followed by temporal and station transfer tests.
+The analysis combines standard finite-difference and wave-propagation ideas
+\citep{langtangen,levequefd,levequefv,strikwerda} with application-specific
+nonnegativity and identifiability arguments. The mathematical results are
+classical or elementary consequences adapted to this experiment, rather than
+new general numerical-analysis theorems.
+
+\section{Observations and evaluation protocol}\label{sec:data}
+\subsection{Archived observations}
+The final NOAA event catalogue gives 05:46:23 UTC, $38.322^\circ$N,
+$142.369^\circ$E and magnitude 9.1. The retained baseline uses the earlier
+minute origin 05:46:00 UTC and centre $38.0^\circ$N, $142.9^\circ$E. These
+are scenario inputs inherited from the reviewed calculation, retained to isolate
+subsequent changes. Magnitude 9.0 comes from the published replay
+\citep{melgar}; this project does not perform a GPS inversion.
+
+NOAA provides raw water-column observations, fitted tides and computed residuals
+in metres \citep{noaa,dartprocessing}. We use the residual column, subtract its
+median over 05:00--05:40 UTC on 11 March, and retain actual timestamps. Missing
+flag 9999 is excluded. Event comparisons use recorded whole-minute values;
+observation gaps are not interpolated. The original release has mixed
+15-minute, one-minute and 15-second sampling. Thus the minute grid is a
+selection, not the cadence of the entire archive. The noise scale is
+$s=1.4826\operatorname{median}|r_i-b|$. Source URLs, checksums, units,
+processing and access date are archived in \texttt{code/data/provenance.json}.
+
+Table~\ref{tab:stations} specifies the receivers. Great circles on a sphere
+of radius 6371 km define transects; they need not be the actual refracted paths.
+
+\begin{table}[H]\centering
+\caption{Event-table station metadata and spherical distance from the retained source centre. The depth is local, not an observed path average.}\label{tab:stations}
+\begin{tabular}{lrrrr}\toprule
+Station & Latitude ($^\circ$N) & Longitude ($^\circ$E) & Depth (m) & Distance (km)\\\midrule
+21418&38.718&148.698&5500&511.714\\
+21401&42.617&152.583&5264&967.411\\
+21413&30.528&152.123&5874&1185.644\\\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Calibration and evaluation separation}\label{sec:protocol}
+Only the twenty minute samples at 21418 in 06:08--06:27 UTC enter calibration.
+The twenty-three samples in 06:28--06:50 form a temporal evaluation block.
+Stations 21401 and 21413 are excluded from fitting. Their evaluation windows
+are the constant-depth pulse-centre transit plus or minus 25 minutes, rounded
+inward to UTC minutes: 06:34--07:23 at 21401 and 06:45--07:34 at 21413,
+fifty samples each. No station-specific amplitude rescaling or time alignment
+is applied.
+
+The protocol file was written before the new station traces were scored. It
+freezes the source family, bounds, interval, loss, two starting values and
+detector. The previously inspected 21418 record and detector make its later
+block an exploratory time holdout. The two new stations provide a stronger
+transfer challenge; they do not establish operational validity.
+
+Arrival means the first positive run above $\delta=5s$ spanning 120 seconds.
+Search begins at 06:06:23 UTC. Missing data, a failed exceedance or a gap longer
+than the selected cadence resets the run. We distinguish run start from
+confirmation. At 21418, $b=-0.01617$ m and $s=0.001200906$ m. The original
+two-minute tolerance is retained as a declared study criterion, not a
+statistical confidence interval. Full-wave metrics remain necessary.
+
+\section{Continuous models and source families}\label{sec:models}
+\subsection{Constant-depth verified baseline}
+Surface elevation $\eta$ and depth-averaged horizontal velocity $U$ satisfy
+\begin{equation}\label{eq:linear}
+ \eta_t+HU_x=0,\quad U_t+g\eta_x=0,\quad
+ \eta_{tt}=gH\eta_{xx},\quad g=9.81\ \mathrm{m\,s^{-2}}.
+\end{equation}
+The reduction assumes small displacement relative to depth, long waves and
+hydrostatic pressure \citep{levequetsunami,langtangen}. It omits transverse
+spreading, source rupture kinematics, physical dispersion, friction and coastal
+dynamics. With $H=5500$ m, $c=\sqrt{gH}=232.282$ m/s.
+
+For the prescribed model \Bz, set
+\begin{equation}\label{eq:source-scaling}
+ M_0=10^{1.5M_w+9.1},\quad a=\left(\frac{7M_0}{16\Delta\sigma}\right)^{1/3},\quad
+ A=\frac{M_0\sin15^\circ}{\mu\pi a^2},\quad t_r=t_0+a/v_r,
+\end{equation}
+where $M_w=9.0$, $\Delta\sigma=4$ MPa, $\mu=30$ GPa and $v_r=2.5$ km/s.
+Circular-crack and stress-drop relations motivate scales rather than a measured
+event deformation \citep{crack,stress}. Identifying a fault radius with the
+directional water-displacement half-width and a mean-slip vertical scale with
+peak uplift are closures. The resulting $a=163.295$ km, $A=4.100$ m and
+release delay 65.3 s are not five independently observed source quantities.
+
+Let $b_1(z)=\cos^2(\pi z/2)$ for $|z|<1$, zero otherwise. Specify
+\begin{equation}\label{eq:baselineic}
+ \eta(x,t_r)=f_0(x)=A b_1(x/a),\qquad \eta_t(x,t_r)=0.
+\end{equation}
+This profile is $C^1$, not globally $C^2$. Before reflections, the receiver
+outside the source sees the independent exact reference
+\begin{equation}\label{eq:exacttrace}
+ \eta(L,t)=\tfrac12 f_0(L-c(t-t_r)).
+\end{equation}
+The factor one half reflects splitting of a resting displacement into two
+travelling branches.
+
+\subsection{Conservative variable-depth model}
+For stationary $H(x)>0$, the system and its scalar reduction are
+\begin{equation}\label{eq:depthsystem}
+ \eta_t+(HU)_x=0,\quad U_t+g\eta_x=0,\quad
+ \eta_{tt}=g(H\eta_x)_x.
+\end{equation}
+The divergence form includes $gH_x\eta_x$. We use ETOPO 2022 v1 60 arc-second
+ice-surface data through NOAA OceanWatch \citep{etopo,erddap}. A stride-six
+query gives an archived $0.1^\circ$ grid. Depth is negative elevation relative
+to EGM2008. Bilinear interpolation supplies 401 points on each great circle;
+piecewise linear interpolation supplies solver nodes. All transects remain
+underwater, with no clipping of land values.
+
+Figure~\ref{fig:bathymetry} and Table~\ref{tab:routes} display the independent
+depth profiles and the distinction between arithmetic and travel-time means.
+Endpoint depths extend constantly to $x<0$ and $x>L$. The negative-$x$
+extension overlaps the source, so it is an additional source-region
+approximation, not measured bathymetry. Its uncertainty is especially relevant
+to a negative source lobe.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{bathymetry}
+\caption{Independent transects and ETOPO profiles. The coordinates specify prescribed rays, not inferred propagation paths.}
+\label{fig:bathymetry}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Path length, minimum depth, arithmetic mean depth, travel-time effective depth and ray transit; depths are in metres. The ray estimate neglects scattering and source extent.}
+\label{tab:routes}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Station & $L$ (km) & $H_{min}$ & $\bar H$ & $H_{eff}$ & $T_{ray}$ (s)\\
+\midrule
+21418 & 511.7 & 1660 & 5288 & 5037 & 2302.0\\
+21401 & 967.4 & 1660 & 5188 & 5003 & 4367.0\\
+21413 & 1185.6 & 1660 & 5670 & 5503 & 5103.2\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Positive and signed source ablation}
+All fitted families retain the same release time and zero initial velocity:
+\begin{equation}\label{eq:signed}
+ f(x;\theta)=A_+b_1((x-d)/w_+)-A_-b_1((x+d)/w_-),\quad
+ \theta=(A_+,A_-,d,w_+,w_-).
+\end{equation}
+Equation~\eqref{eq:signed} uses SI lengths; stored optimisation lengths are
+in kilometres. Positive families set $A_-=0$ and fit three parameters. Signed
+families fit all five. Fixed ranges are $0.05\le A_+\le8$ m,
+$0\le A_-\le8$ m, $0\le d\le160$ km and $20\le w_\pm\le180$ km.
+No zero-integral condition is imposed because a transect does not determine
+three-dimensional displaced-water volume.
+
+Table~\ref{tab:models} separates the original prescribed prediction from
+equally calibrated positive and signed families.
+
+\begin{table}[H]\centering
+\caption{Model ablation. Fitted models use identical training records and release time.}\label{tab:models}
+\begin{tabular}{llll}\toprule Model & Depth & Source & Estimated quantities\\\midrule
+\Bz&Station constant&Prescribed positive&None\\
+\Cp&Station constant&Shifted positive&$A_+,d,w_+$\\
+\Dp&ETOPO&Shifted positive&$A_+,d,w_+$\\
+\Cs&Station constant&Signed two-lobe&$A_+,A_-,d,w_+,w_-$\\
+\Ds&ETOPO&Signed two-lobe&$A_+,A_-,d,w_+,w_-$\\\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Initial and boundary conditions}
+The receiver-aligned grid has homogeneous Dirichlet endpoints at least
+500 km left of the source and 1500 km beyond the receiver. Initial support
+vanishes near both ends. Values and elevation velocities remain zero at every
+RK4 stage. Event traces use $h=500$ m and
+$\tau\sqrt{gH_{\max}}/h\le0.5$, with a uniform adjusted step landing on the
+final time. Domain and mesh checks assess artificial boundary effects;
+absorbing-boundary accuracy is not assumed.
+
+\section{Discretisation and inverse calculation}\label{sec:methods}
+\subsection{Shared operator and time integration}
+The common conservative spatial operator is
+\begin{equation}\label{eq:implementedop}
+ (L_hz)_j=\frac{q_{j+1/2}(z_{j+1}-z_j)-q_{j-1/2}(z_j-z_{j-1})}{h^2},
+ \qquad q_{j+1/2}=g(H_j+H_{j+1})/2.
+\end{equation}
+For smooth coefficients it is second-order consistent. The depth-step benchmark
+instead uses harmonic interface depth, corresponding to two half-cell
+resistances. Its convergence is evaluated separately. Leapfrog advances
+\begin{equation}\label{eq:lf}
+ Z^{n+1}=2Z^n-Z^{n-1}+\tau^2L_hZ^n,\quad
+ Z^1=Z^0+\tau V^0+\tfrac12\tau^2L_hZ^0.
+\end{equation}
+Its velocity output is $(Z^{n+1}-Z^n)/\tau$ at a half step. RK4 advances
+$Y=(Z,V)$, $F(Y)=(V,L_hZ)$, by
+\begin{align}
+ K_1&=F(Y^n),&K_2&=F(Y^n+\tfrac\tau2K_1),\\
+ K_3&=F(Y^n+\tfrac\tau2K_2),&K_4&=F(Y^n+\tau K_3),\\
+ Y^{n+1}&=Y^n+\tfrac\tau6(K_1+2K_2+2K_3+K_4).
+\end{align}
+Here $V=\eta_t$ differs from horizontal water velocity $U$. Manufactured
+forcing is evaluated at each stage time. A uniform step
+$\tau=T/\lceil T/\tau_{\rm req}\rceil$ avoids changing the endpoint
+recurrence. ODE order theory is given by Hairer et al.~\citep{hairer1}; geometric integration
+motivates an additional long-time energy diagnostic \citep{hairer}.
+
+For constant coefficients the frequencies are
+\begin{equation}\label{eq:dispersion}
+ \Omega_h=\frac{2c}{h}|\sin(kh/2)|,\quad
+ \omega_{\rm LF}=\frac2\tau\arcsin(\tau\Omega_h/2),\quad
+ \omega_{\rm RK4}=\frac1\tau\arg R(i\tau\Omega_h),
+\end{equation}
+on the continuously unwrapped phase branch, where
+$R(z)=1+z+z^2/2+z^3/6+z^4/24$. Sufficient bounds are
+$c\tau/h<1$ for strict leapfrog stability and $c\tau/h\le\sqrt2$ for RK4.
+Finite Dirichlet spectra have slightly different exact limits. CFL and
+consistency--stability arguments concern the selected discretisation
+\citep{cfl,lax}; variable depth is treated by matrix energy. Group and phase
+fidelity remain distinct from absolute stability \citep{trefethen}. In particular,
+\begin{equation}
+ \frac{\omega_{\rm LF}}{ck}=1+\frac{\nu^2-1}{24}(kh)^2+O((kh)^4),\quad
+ \nu=c\tau/h.
+\end{equation}
+Partial spatial--temporal cancellation can favour leapfrog phase accuracy in
+a particular regime despite its lower time order.
+
+\subsection{Exact semidiscrete calibration}\label{sec:inverse}
+Diagonalise the Dirichlet interior matrix $A_h=-L_h=Q\Lambda Q^\mathsf T$.
+With zero initial velocity,
+\begin{equation}\label{eq:semidiscrete}
+ Z(t)=Q\cos(\sqrt\Lambda(t-t_r))Q^\mathsf T f_h(\theta).
+\end{equation}
+Tridiagonal eigendecomposition is computed once per route; receiver rows at
+training times form a source-to-observation matrix. Calibration has no time
+error on its fixed $h=1000$ m grid, but retains spatial and source-sampling
+error. Final traces are independently time-stepped at 500 m, with RK4 and
+250 m comparisons.
+
+The objective is
+\begin{equation}\label{eq:inverseobjective}
+ J(\theta)=\sum_{i\in\mathcal T}[\eta_h(t_i;\theta)-y_i]^2
+ +\lambda\|D^{-1}(\theta-\theta_0)\|_2^2,
+\end{equation}
+where $\lambda=10^{-3}\ \mathrm{m^2}$,
+$\theta_0=(4,2,60,60,60)$ and $D=\operatorname{diag}(8,8,160,160,160)$
+in stored units. Only active parameters enter the positive-family penalty.
+Regularisation and singular-value diagnostics address sensitivity
+\citep{hansen,engl}. Bounded trust-region least squares \citep{coleman,scipy}
+uses fixed starts $\theta_0$ and $(4,1,100,100,70)$, step and objective
+tolerances $10^{-10}$, gradient tolerance $10^{-8}$, and at most 250
+evaluations per start. The lowest computed objective is retained, without
+a global-optimality claim.
+
+Data-only Jacobian columns are scaled by $D$; penalty rows are excluded from
+its singular values. A profile fixes $d$ at 29 values in 10--150 km and
+reoptimises the remaining parameters. Profile methods expose shallow
+directions \citep{raue}; this deterministic SSE profile has no confidence-level
+interpretation.
+
+\subsection{Norms and observables}
+Spatial errors use $\|e\|_{2,h}=(h\sum_j e_j^2)^{1/2}$ and the node maximum.
+RMS equals this norm on the unit periodic interval. Event RMSE and MAE average
+over the stated observed timestamps, in metres. Arrival residual is model
+minus observation, without later phase alignment. An exact continuous crossing,
+its interpolated numerical approximation, a sampled run start and its
+confirmation are distinct observables.
+
+\section{Stability, convergence and observable error}
+\label{sec:theory-extension}
+
+Classical wave and finite-difference theory \cite{levequefd,strikwerda} motivates the following results, which separate properties of the continuous model, the
+discretisation, and the arrival-time observable. The finite-source statements
+apply before any boundary-reflected signal reaches the receiver. They do not
+assert a maximum principle for a general wave equation. The variable-depth results apply to the conservative extension tested below.
+
+\subsection{A structural obstruction in the baseline model}
+
+\begin{proposition}[Nonnegative displacement and a waveform error floor]
+\label{prop:nonnegative}
+Let $c>0$ and let $f$ be a continuous, nonnegative, compactly supported
+function on $\mathbb R$. The solution of
+\[
+ \eta_{tt}=c^2\eta_{xx},\qquad
+ \eta(x,t_r)=f(x),\qquad \eta_t(x,t_r)=0
+\]
+is nonnegative for $t\ge t_r$. In particular, for observations $y_i$ at
+receiver times $t_i$ and any model trace $p_i$ in this class,
+\begin{equation}\label{eq:floor}
+ \left(\frac1M\sum_{i=1}^M(p_i-y_i)^2\right)^{1/2}
+ \ge \left(\frac1M\sum_{i=1}^M\min(y_i,0)^2\right)^{1/2}.
+\end{equation}
+The same statement holds on a finite interval within a region unaffected
+by its boundaries.
+\end{proposition}
+\begin{proof}
+D'Alembert's formula gives
+\[
+ \eta(x,t)=\tfrac12 f(x-c(t-t_r))+\tfrac12 f(x+c(t-t_r))\ge0.
+\]
+For $y_i<0$ and $p_i\ge0$, $(p_i-y_i)^2\ge y_i^2$; for the other
+indices the squared error is nonnegative. Summation proves
+\eqref{eq:floor}. Finite propagation gives the finite-interval assertion.
+\end{proof}
+
+\begin{remark}
+Changing positive depth, source width, amplitude, or release delay cannot
+remove this obstruction. A signed initial displacement, a nonzero initial
+velocity, variable-depth scattering, or additional source dynamics changes
+the model class. A small negative numerical undershoot does not invalidate
+the proposition about the continuous solution.
+\end{remark}
+
+\subsection{Discrete structure and stability}
+
+Use a uniform periodic grid with $N$ distinct nodes, or the interior nodes
+of a homogeneous Dirichlet grid with zero endpoint extension. Write
+$\langle u,v\rangle_h=h\sum_j u_jv_j$ on the unknown nodes. For positive
+interface values $q_{j+1/2}$ define
+\begin{equation}\label{eq:fluxop}
+ (L_hu)_j=\frac{q_{j+1/2}(u_{j+1}-u_j)
+                  -q_{j-1/2}(u_j-u_{j-1})}{h^2},\qquad A_h=-L_h.
+\end{equation}
+Edge sums below include every distinct periodic edge or all Dirichlet edges.
+The constant-depth operator corresponds to $q=c^2$. This flux form follows the energy approach of \cite{langtangen,strand,carpenter}.
+
+\begin{lemma}[Summation by parts and spectral bound]\label{lem:sbp}
+The matrix $A_h$ is self-adjoint and nonnegative in $\langle\cdot,\cdot\rangle_h$,
+and
+\[
+ \langle u,A_hv\rangle_h
+   =h\sum_{\text{edges }j+1/2}q_{j+1/2}(D_+u)_j(D_+v)_j.
+\]
+It is positive definite for homogeneous Dirichlet data, and on the
+mean-zero periodic subspace. If $q_{j+1/2}\le q_{\max}$, then
+\begin{equation}\label{eq:lambda}
+ \lambda_{\max}(A_h)\le 4q_{\max}/h^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Shift indices in the two flux sums; the boundary terms cancel or vanish.
+The resulting edge expression is symmetric. It vanishes for $u=v$ only
+when all adjacent values agree; the endpoint or mean-zero condition then
+forces $u=0$. Finally,
+$\sum_j(u_{j+1}-u_j)^2\le4\sum_j u_j^2$ with the specified endpoint
+extension. Apply the Rayleigh quotient to obtain \eqref{eq:lambda}.
+\end{proof}
+
+\begin{theorem}[Leapfrog energy and a strict stability margin]
+\label{thm:lfenergy}
+Consider
+\[
+ U^{n+1}-2U^n+U^{n-1}=-\tau^2 A_hU^n.
+\]
+Define $w^{n+1/2}=(U^{n+1}-U^n)/\tau$,
+$m^{n+1/2}=(U^{n+1}+U^n)/2$, and
+\begin{equation}\label{eq:lfenergy}
+ E^{n+1/2}=\tfrac12\|w^{n+1/2}\|_h^2
+                 +\tfrac12\langle U^{n+1},A_hU^n\rangle_h.
+\end{equation}
+This energy is independent of $n$. If
+$\gamma=1-\tau^2\lambda_{\max}(A_h)/4>0$, then
+\begin{equation}\label{eq:coercive}
+ E^{n+1/2}\ge \tfrac\gamma2\|w^{n+1/2}\|_h^2
+              +\tfrac12\langle m^{n+1/2},A_hm^{n+1/2}\rangle_h.
+\end{equation}
+A sufficient mesh-wide restriction is
+$\tau\sqrt{q_{\max}}/h\le\nu_0<1$.
+\end{theorem}
+\begin{proof}
+Take the inner product of the recurrence with $U^{n+1}-U^{n-1}$.
+Self-adjointness turns the resulting expression into
+$2\tau^2(E^{n+1/2}-E^{n-1/2})=0$.
+Substitute $U^{n+1}=m+\tau w/2$ and $U^n=m-\tau w/2$ to obtain
+\[
+ E^{n+1/2}=\tfrac12\|w\|_h^2+\tfrac12\langle m,A_hm\rangle_h
+                   -\tfrac{\tau^2}{8}\langle w,A_hw\rangle_h.
+\]
+The spectral upper bound on the last term proves \eqref{eq:coercive}.
+Lemma~\ref{lem:sbp} gives the sufficient restriction.
+\end{proof}
+
+\begin{remark}[Endpoint and zero-mode qualifications]
+At $\tau^2\lambda=4$, the scalar recurrence has the repeated root $-1$;
+general two-level data permit $(-1)^n(a+bn)$. Thus nonnegative energy
+at the endpoint does not imply the strict estimate above. The periodic
+zero mode has $\overline U^{n+1}-2\overline U^n+\overline U^{n-1}=0$,
+which reproduces the exact linear mean motion. Displacement estimates
+must also control this mean. For $J$ uniform Dirichlet intervals and
+constant $c$, the exact largest frequency is
+$2c\cos(\pi/(2J))/h$, rather than the periodic Nyquist frequency $2c/h$.
+\end{remark}
+
+\begin{theorem}[RK4 energy contractivity and fixed-grid time error]
+\label{thm:rk}
+On a subspace where $A_h$ is positive definite, set
+\[
+ B_h=\begin{pmatrix}0&I\\-A_h&0\end{pmatrix},\quad
+ \|Y\|_E^2=\langle U,A_hU\rangle_h+\|V\|_h^2,
+ \quad Y=(U,V)^\mathsf T.
+\]
+Classical RK4 is nonexpansive in this norm if
+$\tau\sqrt{\lambda_{\max}(A_h)}\le2\sqrt2$.
+At a fixed spatial grid, with exact initial data and $t_n=n\tau\le T$,
+\begin{equation}\label{eq:rktime}
+ \|Y^n-e^{t_nB_h}Y^0\|_E
+ \le \frac{T\tau^4}{120}
+       \sup_{0\le s\le T}\|B_h^5 e^{sB_h}Y^0\|_E.
+\end{equation}
+For constant coefficients a sufficient restriction is $c\tau/h\le\sqrt2$.
+\end{theorem}
+\begin{proof}
+$B_h$ is skew-adjoint in the energy inner product. Orthogonal
+diagonalisation of $A_h$ reduces the system to oscillators of frequencies
+$\sqrt{\lambda_j}$. For the RK4 polynomial
+$R(z)=1+z+z^2/2+z^3/6+z^4/24$,
+\[
+ |R(iy)|^2=1+\frac{y^6(y^2-8)}{576}\le1
+ \quad\text{when }|y|\le2\sqrt2.
+\]
+This proves contractivity. Taylor's integral remainder for
+$e^{\tau B_h}-R(\tau B_h)$ has energy norm at most
+$\tau^5\sup_{0\le s\le\tau}\|B_h^5 e^{sB_h}Y\|_E/120$.
+Telescope the exact and numerical propagators and use contractivity of
+each numerical step and isometry of the exact flow to obtain
+\eqref{eq:rktime}. Apply \eqref{eq:lambda} for the sufficient bound.
+\end{proof}
+
+\begin{remark}
+The constant in \eqref{eq:rktime} depends on the represented spatial
+solution. A grid-uniform fourth-order assertion requires an additional
+uniform bound on that derivative norm. This theorem alone proves
+fourth-order time convergence at fixed $h$, not fourth-order accuracy
+of the space-time scheme. The present second-order spatial stencil
+still supplies a spatial error of order $h^2$ for sufficiently smooth data.
+\end{remark}
+
+\subsection{A convergence theorem for the implemented leapfrog method}
+
+\begin{theorem}[Smooth-data convergence]\label{thm:convergence}
+Let $u$ solve $u_{tt}=c^2u_{xx}$ on a fixed periodic interval or with
+homogeneous Dirichlet data. Assume compatibility and uniform bounds on
+the sampled fourth derivatives in space and time on $[0,T]$ sufficient
+for the centered residual bound below. Put $u_h^n=(u(x_j,t_n))_j$.
+Suppose $c\tau/h\le\nu_0<1$ and the starting errors
+$e^0=U^0-u_h^0$, $e^1=U^1-u_h^1$ satisfy
+\[
+ \|e^0\|_h+\sqrt{E_e^{1/2}}\le C_0(h^2+\tau^2),
+\]
+where $E_e$ is \eqref{eq:lfenergy} evaluated on $e$. Then
+\begin{equation}\label{eq:globalerror}
+ \max_{n\tau\le T}\|U^n-u_h^n\|_h\le C_T(h^2+\tau^2),
+\end{equation}
+with $C_T$ independent of $h,\tau$. With exact sampled initial
+displacement and velocity, the Taylor start used in the code meets
+the starting bound for sufficiently smooth initial data.
+\end{theorem}
+\begin{proof}
+Centered Taylor remainders give
+\[
+ \rho^n=(u_h^{n+1}-2u_h^n+u_h^{n-1})/\tau^2+A_hu_h^n,
+ \qquad \|\rho^n\|_h\le C(h^2+\tau^2).
+\]
+The error solves the forced recurrence with forcing $-\rho^n$.
+The same calculation as in Theorem~\ref{thm:lfenergy} gives
+\[
+ E_e^{n+1/2}-E_e^{n-1/2}
+ =-\frac\tau2\langle\rho^n,w_e^{n+1/2}+w_e^{n-1/2}\rangle_h.
+\]
+Writing $\gamma_0=1-\nu_0^2$, coercivity and Cauchy--Schwarz imply
+\[
+ \sqrt{E_e^{n+1/2}}\le\sqrt{E_e^{n-1/2}}
+                  +\frac\tau{\sqrt{2\gamma_0}}\|\rho^n\|_h.
+\]
+The inequality follows also when both energies vanish, by continuity.
+Sum in $n$ to bound the error energy by $C_T(h^2+\tau^2)$ after
+taking its square root. Finally
+$e^n=e^0+\tau\sum_{j=0}^{n-1}w_e^{j+1/2}$ and coercivity yield
+\eqref{eq:globalerror}, including the periodic mean.
+For the Taylor start, Taylor expansion gives
+$e^1=O(\tau^3+\tau^2h^2)$ in the discrete norm, hence its
+velocity error is $O(\tau^2+\tau h^2)$. The gradient part has
+the required order under smooth initial-data bounds.
+\end{proof}
+
+\begin{remark}[Scope of the estimate]
+The truncated cosine-squared event source is $C^1$ and has a jump in
+its second derivative. It does not satisfy the smooth-data hypotheses
+across its front. Its waveform error and threshold crossing must be
+measured separately; neither second-order front convergence nor
+monotone crossing-error reduction follows from this theorem.
+\end{remark}
+
+\subsection{Arrival time as a conditioned observable}
+
+\begin{theorem}[A quantitative threshold-crossing bound]
+\label{thm:crossing}
+Let $r\in C^1([t_*-a,t_*+a])$, $r(t_*)=\delta$, and
+$r'(t)\ge m>0$ throughout this interval. Let $\widetilde r$ be
+continuous with $\|\widetilde r-r\|_\infty\le\varepsilon<ma$.
+Then $\widetilde r$ has a crossing of $\delta$ in this interval,
+and every such crossing $\widetilde t_*$ satisfies
+\begin{equation}\label{eq:crossingbound}
+ |\widetilde t_*-t_*|\le\varepsilon/m.
+\end{equation}
+If $\widetilde r$ is strictly increasing there, the crossing is unique.
+For a linearly interpolated numerical trace at time step $\tau$,
+nodal error at most $\varepsilon_{\rm node}$, and
+$\|r''\|_\infty\le M_2$, one may take
+$\varepsilon=\varepsilon_{\rm node}+M_2\tau^2/8$.
+\end{theorem}
+\begin{proof}
+Integrating $r'\ge m$ shows opposite strict signs for
+$\widetilde r-\delta$ at the two endpoints. Apply the intermediate
+value theorem. At any crossing,
+$|r(\widetilde t_*)-r(t_*)|\le\varepsilon$; the derivative bound
+implies \eqref{eq:crossingbound}. Strict monotonicity gives uniqueness.
+The standard linear-interpolation remainder is bounded by
+$M_2\tau^2/8$, and interpolation of nodal errors does not increase
+their maximum norm.
+\end{proof}
+
+\begin{corollary}[Stability of the sampled persistence detector]
+\label{cor:detector}
+Fix the sample timestamps, missing-value mask, search interval,
+threshold $\delta$, allowed gap, and persistence duration. On the finite
+set of valid samples, suppose
+$\mu=\min_i|r(t_i)-\delta|>0$. If
+$\max_i|\widetilde r(t_i)-r(t_i)|<\mu$, the two traces have identical
+exceedance indicators. They therefore return exactly the same onset
+and confirmation, or both return no detection.
+\end{corollary}
+\begin{proof}
+The strict error margin preserves the sign of each $r(t_i)-\delta$.
+The deterministic detector processes the same Boolean sequence and
+the same timestamps and masks, so every reset and confirmation agrees.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:crossing} is local. To identify the first crossing,
+one must additionally exclude earlier threshold exceedances. Its
+assumptions fail at a tangency or when a different run becomes selected.
+For a monotone isolated rise sampled uniformly at interval $\Delta$,
+the first strict exceedance is at most $\Delta$ later than its
+continuous crossing. A persistence detector on an oscillating record
+need not obey this simple rule: decimation can remove an intervening dip.
+\end{remark}
+
+\subsection{Exact identifiability and parameter sensitivity}
+
+\begin{proposition}[A single arrival does not identify source width and depth]
+\label{prop:identifiability}
+Let $L,w,H,P>0$, $0<\delta<P$, and
+$\beta=2\arccos\sqrt{\delta/P}/\pi$. For a receiver outside the
+source, the rising threshold time of the baseline pulse is
+\begin{equation}\label{eq:arrival}
+ t_\delta=t_r+\frac{L-\beta w}{\sqrt{gH}}.
+\end{equation}
+For a fixed observed continuous crossing $t_*>t_r$, and fixed
+$L,P,\delta,t_r$, every admissible $w$ with $L-\beta w>0$ and
+\begin{equation}\label{eq:ridge}
+ H(w)=\frac{(L-\beta w)^2}{g(t_*-t_r)^2}
+\end{equation}
+has the same arrival. Thus this observable alone cannot identify both
+$H$ and $w$. Holding the other inputs fixed,
+\begin{align}
+ \frac{\partial t_\delta}{\partial H}
+   &=-\frac{t_\delta-t_r}{2H},&
+ \frac{\partial t_\delta}{\partial w}&=-\frac\beta{\sqrt{gH}},\\
+ \frac{\partial t_\delta}{\partial\delta}
+   &=\frac{w}{\pi\sqrt{gH}\sqrt{\delta(P-\delta)}},&
+ \frac{\partial t_\delta}{\partial t_r}&=1.
+\end{align}
+\end{proposition}
+\begin{proof}
+The leading branch is
+$P\cos^2(\pi(L-\sqrt{gH}(t-t_r))/(2w))$.
+Solve its rising-flank equation with $0<\delta<P$ to obtain
+\eqref{eq:arrival}. Rearrangement gives \eqref{eq:ridge};
+differentiation gives the displayed sensitivities.
+\end{proof}
+
+\begin{remark}
+The source conversion in the existing code couples stress drop to width,
+amplitude, and release delay. Its total derivative therefore includes
+all three chain-rule terms. The partial derivatives above apply to
+independent perturbations. With several stations, a sensitivity matrix
+can gain rank, but station count alone does not guarantee identifiability;
+nearly dependent rows and sampled-arrival plateaux remain possible.
+\end{remark}
+
+\subsection{A conservative variable-depth extension}
+
+For stationary bathymetry $H(x)>0$, linear mass and momentum balance are
+\begin{equation}\label{eq:variable-system}
+ \eta_t+(HU)_x=0,\qquad U_t+g\eta_x=0.
+\end{equation}
+Elimination gives $\eta_{tt}=g(H\eta_x)_x$, not merely
+$gH(x)\eta_{xx}$. This extension uses \eqref{eq:fluxop} with
+$q_{j+1/2}=gH_{j+1/2}$. Its matrix is no longer Fourier diagonal
+in the physical grid; Lemma~\ref{lem:sbp} and
+Theorems~\ref{thm:lfenergy}--\ref{thm:rk} supply its stability argument.
+
+\begin{proposition}[Two energies and their interpretation]
+For a smooth solution of \eqref{eq:variable-system}, define
+\[
+ E_{\rm phys}=\tfrac12\int(g\eta^2+HU^2)\,dx,
+ \qquad E_{\rm wave}=\tfrac12\int(\eta_t^2+gH\eta_x^2)\,dx.
+\]
+Their balances are
+\[
+ E_{\rm phys}'=-[gH\eta U]_{x_\ell}^{x_r},\qquad
+ E_{\rm wave}'=[gH\eta_t\eta_x]_{x_\ell}^{x_r}.
+\]
+They are conserved under periodic or compatible homogeneous reflecting
+conditions. $E_{\rm wave}$ is the scalar wave-equation energy used
+in the baseline code; it is not the physical shallow-water energy.
+\end{proposition}
+\begin{proof}
+Differentiate each expression. For the first, substitute
+$\eta_t=-(HU)_x$ and $U_t=-g\eta_x$ and integrate once by parts.
+For the second, multiply $\eta_{tt}=g(H\eta_x)_x$ by $\eta_t$
+and integrate once by parts. The interior terms cancel in both cases.
+\end{proof}
+
+\begin{proposition}[A depth-step benchmark]
+Take two constant depths $H_1,H_2>0$ separated by a vertical interface,
+with continuity of elevation and discharge $HU$. For a right-travelling
+incident harmonic wave of unit elevation amplitude, the reflected and
+transmitted elevation amplitudes are
+\[
+ R=\frac{c_1-c_2}{c_1+c_2},\qquad
+ T=\frac{2c_1}{c_1+c_2},\qquad c_i=\sqrt{gH_i},
+ \qquad R^2+\frac{c_2}{c_1}T^2=1.
+\]
+\end{proposition}
+\begin{proof}
+For a right-travelling wave, $HU=c\eta$; for a left-travelling
+wave, $HU=-c\eta$. Interface continuity gives $1+R=T$ and
+$c_1(1-R)=c_2T$. Solve these equations. Substitution proves the
+last identity, the corresponding physical energy-flux balance.
+\end{proof}
+
+\begin{proposition}[Travel-time effective depth on a prescribed ray]
+\label{prop:effective}
+In the geometric-optics approximation along a fixed path of length $L$,
+with $H(x)>0$, define
+\[
+ T_{\rm ray}=\int_0^L\frac{dx}{\sqrt{gH(x)}},\qquad
+ H_{\rm eff}=\left(\frac1L\int_0^L H(x)^{-1/2}\,dx\right)^{-2}.
+\]
+Then $T_{\rm ray}=L/\sqrt{gH_{\rm eff}}$ and
+$H_{\rm eff}\le L^{-1}\int_0^L H(x)\,dx$.
+\end{proposition}
+\begin{proof}
+The identity follows from the definition. The function $z^{-1/2}$ is
+convex for $z>0$. Jensen's inequality gives
+$L^{-1}\int H^{-1/2}\,dx\ge(L^{-1}\int H\,dx)^{-1/2}$;
+invert and square to obtain the inequality.
+\end{proof}
+
+\begin{remark}
+The last proposition is conditional on the prescribed-ray approximation.
+It is not an exact formula for a finite-pulse threshold in a scattering
+problem. The local receiver depth is neither a measured path mean nor
+necessarily its travel-time effective depth.
+\end{remark}
+
+\FloatBarrier
+\section{Numerical verification}
+\label{sec:verification}
+\subsection{Separated space and time refinements}
+On the unit periodic interval, use $u(x,t)=\cos(2\pi(x-t))$. Spatial
+refinement uses $N=20,40,80,160$, $T=0.37$ and requested $\tau=0.05/N$.
+Repeating at half the requested step checks temporal contamination. Time
+refinement fixes $N=40$ and compares with the exact semidiscrete travelling
+mode $\cos(2\pi x-\Omega_ht)$ at $T=1$, with
+$V_j(0)=\Omega_h\sin(2\pi x_j)$. This eliminates the spatial phase floor
+from the time-order experiment. Tables and plots use the actual uniform step.
+
+Table~\ref{tab:convergence} and Figure~\ref{fig:convergence} recover spatial
+order two and temporal orders two and four. Halving time steps in the spatial
+study changes leapfrog errors by at most about $0.034\%$ and RK4 errors by
+less than $10^{-5}\%$. A separate Dirichlet standing wave tests the event
+boundary closure: $u=\sin(\pi x)\cos(\pi t)$, $T=0.37$, $2N$ steps.
+The errors and near-second-order coupled refinements are in Table~\ref{tab:standing}.
+
+\begin{table}[H]
+\centering
+\caption{Finest errors and observed orders for the baseline smooth-wave verification. Orders are computed from successive halvings.}
+\label{tab:convergence}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Method & Refinement & Finest error & Observed order\\
+\midrule
+Leapfrog & space & 1.305e-04 & 2.0001\\
+Leapfrog & time & 1.773e-05 & 2.0001\\
+RK4 & space & 1.306e-04 & 2.0000\\
+RK4 & time & 3.422e-10 & 4.0000\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{convergence}
+\caption{Separated baseline spatial and temporal refinements. The temporal reference is semidiscrete; the spatial reference is the continuum wave.}
+\label{fig:convergence}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Dirichlet standing-wave verification with fixed endpoints at every RK4 stage. This is a coupled refinement, supplementary to the separated periodic studies.}
+\label{tab:standing}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Method & $N$ & Max error & Order\\
+\midrule
+Leapfrog & 20 & 0.0010587 & --\\
+Leapfrog & 40 & 0.00026477 & 1.9995\\
+Leapfrog & 80 & 6.6199e-05 & 1.9999\\
+Leapfrog & 160 & 1.655e-05 & 2\\
+RK4 & 20 & 0.0010961 & --\\
+RK4 & 40 & 0.00027415 & 1.9994\\
+RK4 & 80 & 6.8544e-05 & 1.9998\\
+RK4 & 160 & 1.7137e-05 & 2\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+For variable coefficients use $q(x)=1+0.35\cos(2\pi x)$ and the manufactured
+solution $u_*(x,t)=\sin(2\pi x)\cos(2.3t)$. The continuous forcing is
+\begin{equation}
+ F=u_{*,tt}-(qu_{*,x})_x
+ =[-2.3^2\sin(2\pi x)+4\pi^2q\sin(2\pi x)
+                -2\pi q'\cos(2\pi x)]\cos(2.3t).
+\end{equation}
+Spatial tests use $N=40,80,160,320$, $T=0.7$ and $\tau=0.025h$.
+Pure time tests fix $N=40$ and replace the forcing amplitude by
+$-2.3^2z-L_hz$, making $z\cos(2.3t)$ an exact semidiscrete solution.
+Requested time steps are $1/80,1/160,1/320,1/640$. Every tested step obeys
+the appropriate stability margin. Table~\ref{tab:variablemms} and
+Figure~\ref{fig:variableconv} verify the variable-depth implementation.
+
+\begin{table}[H]
+\centering
+\caption{Conservative variable-coefficient manufactured-solution verification. Space and time errors are isolated by different reference objects.}
+\label{tab:variablemms}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Method & Study & $N$ & $\tau$ & $L_h^2$ error & Order\\
+\midrule
+Leapfrog & space & 40 & 0.000625 & 6.146e-04 & --\\
+Leapfrog & space & 80 & 0.000313 & 1.530e-04 & 2.006\\
+Leapfrog & space & 160 & 0.000156 & 3.822e-05 & 2.001\\
+Leapfrog & space & 320 & 7.81e-05 & 9.552e-06 & 2.000\\
+Leapfrog & time & 40 & 0.0125 & 2.848e-06 & --\\
+Leapfrog & time & 40 & 0.00625 & 7.135e-07 & 1.997\\
+Leapfrog & time & 40 & 0.00312 & 1.785e-07 & 1.999\\
+Leapfrog & time & 40 & 0.00156 & 4.462e-08 & 2.000\\
+RK4 & space & 40 & 0.000625 & 6.146e-04 & --\\
+RK4 & space & 80 & 0.000313 & 1.530e-04 & 2.006\\
+RK4 & space & 160 & 0.000156 & 3.822e-05 & 2.001\\
+RK4 & space & 320 & 7.81e-05 & 9.552e-06 & 2.000\\
+RK4 & time & 40 & 0.0125 & 2.217e-08 & --\\
+RK4 & time & 40 & 0.00625 & 1.309e-09 & 4.082\\
+RK4 & time & 40 & 0.00312 & 7.944e-11 & 4.042\\
+RK4 & time & 40 & 0.00156 & 4.893e-12 & 4.021\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{variable_convergence}
+\caption{Variable-coefficient refinement. Fourth-order RK4 time convergence is measured above roundoff; it does not remove second-order spatial error.}
+\label{fig:variableconv}
+\end{figure}
+
+The finest RK4 time pair has order about 4.02, with error around
+$5\times10^{-12}$. The finite-source front is only $C^1$ and is deliberately
+outside the smooth hypotheses of Theorem~\ref{thm:convergence}.
+
+\subsection{Stability tests capable of failing}
+The constant periodic check excites the Nyquist mode for 199 steps at 0.99
+and 1.01 times the theoretical bound. The variable-coefficient Dirichlet test
+instead computes the largest eigenvalue and its eigenvector for $N=80$
+intervals. It uses $\tau\sqrt{\lambda_{\max}}=0.99\ell$ and
+$1.01\ell$, where $\ell=2$ for leapfrog and $2\sqrt2$ for RK4.
+RK4 amplitude includes velocity divided by eigenfrequency; leapfrog uses
+displacement amplitude. Table~\ref{tab:varstability} and
+Figure~\ref{fig:varstability} show bounded lower-side evolution and rapid
+upper-side growth. This is an eigenmode test of the full grid operator,
+not an inference from the smooth first mode alone.
+
+\begin{table}[H]
+\centering
+\caption{Variable-coefficient stability test using the actual finite-grid spectral limit.}
+\label{tab:varstability}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllll}
+\toprule
+Method & Limit ratio & $\tau$ & $\lambda_{max}$ & Amplitude\\
+\midrule
+Leapfrog & 0.99 & 0.010879 & 33124 & 9.768e-01\\
+Leapfrog & 1.01 & 0.011099 & 33124 & 1.328e+24\\
+RK4 & 0.99 & 0.015385 & 33124 & 6.629e-07\\
+RK4 & 1.01 & 0.015696 & 33124 & 1.271e+06\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{variable_stability}
+\caption{Full-grid high-mode evolution below and above each integrator's spectral limit.}
+\label{fig:varstability}
+\end{figure}
+
+\subsection{Long-time phase and energy}
+At $\nu=0.5$, a full periodic grid follows a travelling mode for 100 physical
+periods at 20 and 40 points per wavelength. A discrete-branch start is used
+only in this phase experiment; the physical pulse and convergence tests retain
+Taylor start-up. Fourier projection and temporal phase unwrapping are compared
+with Equation~\eqref{eq:dispersion}. The phase check is required to agree
+within $10^{-8}$ rad. Table~\ref{tab:phase} and Figure~\ref{fig:phase}
+show that energy preservation does not prevent accumulated phase error.
+
+\begin{table}[H]
+\centering
+\caption{Full-grid phase lag and relative change in each method's own discrete energy after 100 periods.}
+\label{tab:phase}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Method & Points/wavelength & Lag (rad) & Relative energy change\\
+\midrule
+Leapfrog & 20 & 1.9409 & 2.7311e-14\\
+Leapfrog & 40 & 0.48466 & 1.5721e-13\\
+RK4 & 20 & 2.5838 & -0.00081136\\
+RK4 & 40 & 0.64596 & -2.5899e-05\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{phase_energy}
+\caption{Phase lag and discrete energy change over 100 physical periods. Solid curves use 20 points per wavelength; dashed curves use 40.}
+\label{fig:phase}
+\end{figure}
+
+At 20 points per wavelength the lags are about 1.941 and 2.584 rad for
+leapfrog and RK4. The difference is a controlled numerical scenario, not
+an observed tsunami wavelength. The truncated source's main scale traverses
+only about 1.57 wavelengths along the 21418 path. The route-scale phase delays
+in Table~\ref{tab:routedispersion} connect the stress test to that shorter run.
+
+\begin{table}[H]
+\centering
+\caption{Phase delays of individual spatial constituents on the 21418 route at Courant number 0.5. A full pulse's threshold shift also depends on component amplitudes and local slope.}
+\label{tab:routedispersion}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Method & $h$ (m) & Wavelength (km) & Phase delay (s)\\
+\midrule
+Leapfrog & 4000 & 326.6 & 0.4078\\
+RK4 & 4000 & 326.6 & 0.5437\\
+Leapfrog & 4000 & 81.6 & 6.5522\\
+RK4 & 4000 & 81.6 & 8.7317\\
+Leapfrog & 500 & 326.6 & 0.0064\\
+RK4 & 500 & 326.6 & 0.0085\\
+Leapfrog & 500 & 81.6 & 0.1019\\
+RK4 & 500 & 81.6 & 0.1359\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+For variable $q$, use $\sin(\pi x)+0.2\sin(7\pi x)$ with zero initial
+velocity on a Dirichlet grid, $\tau=0.45h/\sqrt{q_{\max}}$, and 3500 steps.
+Table~\ref{tab:varenergy} and Figure~\ref{fig:varenergy} test the energy
+identity with several spatial frequencies. Leapfrog preserves its half-step
+invariant to floating-point accuracy, while RK4 gradually dissipates energy.
+The two energies are compared with their own initial values, not identified
+as the same time-level functional.
+
+\begin{table}[H]
+\centering
+\caption{Unforced variable-coefficient discrete energy changes over 3500 updates.}
+\label{tab:varenergy}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Method & Steps & Max relative change & Final relative change\\
+\midrule
+Leapfrog & 3500 & 2.220e-14 & -2.187e-14\\
+RK4 & 3500 & 6.633e-05 & -6.633e-05\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{variable_energy}
+\caption{Conservation and numerical dissipation under variable depth. These are mathematical wave energies, not direct estimates of the ocean's physical tsunami energy.}
+\label{fig:varenergy}
+\end{figure}
+
+\subsection{Depth-step reflection and transmission}
+The interface test sets $g=1$, $H_1=1$, $H_2=1/4$, so that $c_1=1$,
+$c_2=1/2$. A right-going smooth compact pulse begins at $x=-2$ with
+half-width 0.6; its initial velocity is $-c_1f'$. The exact benchmark gives
+$R=1/3$, $T=4/3$. Solve on $[-8,8]$ to time 4 with receiver-independent
+half-cell placement of the interface, using $h=0.08,0.04,0.02,0.01$.
+The exact reflected and transmitted profiles are known once separated.
+Table~\ref{tab:interface} and Figure~\ref{fig:interface} show convergence of
+amplitudes and field error.
+
+\begin{table}[H]
+\centering
+\caption{Depth-step benchmark. ``Peak ratio'' is $R_h^2+(c_2/c_1)T_h^2$, an amplitude-based diagnostic, not a measured discrete energy budget. Its coarse-grid deviation reflects pulse distortion.}
+\label{tab:interface}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Method & $h$ & $R_h$ & $T_h$ & Peak ratio & $L_h^2$ error\\
+\midrule
+Leapfrog & 0.080 & 0.3253 & 1.4477 & 1.1538 & 1.616e-01\\
+Leapfrog & 0.040 & 0.3318 & 1.3939 & 1.0815 & 8.399e-02\\
+Leapfrog & 0.020 & 0.3343 & 1.3515 & 1.0250 & 3.515e-02\\
+Leapfrog & 0.010 & 0.3331 & 1.3352 & 1.0024 & 1.310e-02\\
+RK4 & 0.080 & 0.3331 & 1.4339 & 1.1390 & 1.644e-01\\
+RK4 & 0.040 & 0.3329 & 1.4057 & 1.0988 & 8.680e-02\\
+RK4 & 0.020 & 0.3330 & 1.3516 & 1.0243 & 3.715e-02\\
+RK4 & 0.010 & 0.3333 & 1.3354 & 1.0027 & 1.396e-02\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{interface}
+\caption{Fine-grid reflected and transmitted pulses against the analytic depth-step solution at time 4.}
+\label{fig:interface}
+\end{figure}
+
+At $h=0.01$, both methods give amplitudes within about 0.003 of the
+analytic values. Smooth-coefficient order is not asserted across the jump.
+The energy experiment above separately tests a discrete conservation law.
+
+\subsection{Matched-accuracy computational cost}
+Use a smooth multimode travelling wave,
+$u=\sin(2\pi(x-t))+0.3\cos(6\pi(x-t))$, at $T=0.37$.
+For each method search $N=24,48,96,192$ and independent stable Courant
+candidates: $0.25,0.5,0.8,0.95$ for leapfrog and
+$0.25,0.5,0.9,1.2,1.35$ for RK4. Five timings include initialisation and
+the advance but exclude plotting and I/O. Table~\ref{tab:cost} selects the
+fastest measured tested configuration meeting each common error target;
+Figure~\ref{fig:cost} shows all configurations. Median runtime is machine-
+and load-dependent. This is a finite search rather than an optimality claim.
+RHS counts help distinguish implementation overhead from work per step.
+Calibration eigendecompositions are excluded from this propagation benchmark.
+
+\begin{table}[H]
+\centering
+\caption{Matched multimode $L_h^2$ error targets under independent stable configuration searches.}
+\label{tab:cost}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Target & Method & $N$ & $\nu$ & RHS & Error & Median ms\\
+\midrule
+0.01 & Leapfrog & 24 & 0.888 & 10 & 9.293e-03 & 0.179\\
+0.003 & Leapfrog & 48 & 0.935 & 19 & 2.767e-03 & 0.278\\
+0.001 & Leapfrog & 96 & 0.935 & 38 & 6.894e-04 & 0.563\\
+0.01 & RK4 & 48 & 1.269 & 56 & 9.622e-03 & 0.871\\
+0.003 & RK4 & 96 & 1.316 & 108 & 2.295e-03 & 1.778\\
+0.001 & RK4 & 192 & 1.340 & 212 & 5.644e-04 & 3.714\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{cost_frontier}
+\caption{Cost and accuracy over all tested stable configurations. Both methods use the same second-order spatial operator.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Finite-source threshold accuracy}
+The original source is compared with Equation~\eqref{eq:exacttrace} under
+coupled refinement, fixed-space time refinement, and fixed-small-step space
+refinement. Table~\ref{tab:grids} records the coupled study. At fixed 2 km
+spacing, time refinement reaches a spatial crossing-error floor near
+$-5.6$ s; it is not a fourth-order total-error experiment.
+
+\begin{table}[H]
+\centering
+\caption{Original finite-source verification at $c\tau/h=0.5$. Errors compare sampled waveforms and continuous reconstructed crossings with the analytic reference.}
+\label{tab:grids}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Method & $h$ (m) & $\tau$ (s) & Max error (m) & Crossing error (s) & Start UTC\\
+\midrule
+Leapfrog & 4000 & 8.610 & 8.57e-03 & -16.538 & 06:13:00\\
+Leapfrog & 2000 & 4.305 & 2.50e-03 & -4.053 & 06:13:00\\
+Leapfrog & 1000 & 2.153 & 3.86e-04 & -0.072 & 06:13:00\\
+Leapfrog & 500 & 1.076 & 1.82e-04 & +0.215 & 06:13:00\\
+RK4 & 4000 & 8.610 & 1.06e-02 & -20.969 & 06:13:00\\
+RK4 & 2000 & 4.305 & 3.36e-03 & -5.745 & 06:13:00\\
+RK4 & 1000 & 2.153 & 4.93e-04 & -0.466 & 06:13:00\\
+RK4 & 500 & 1.076 & 2.13e-04 & +0.288 & 06:13:00\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+To evaluate Theorem~\ref{thm:crossing}, use a ten-second neighbourhood about
+the exact crossing. The minimum exact derivative is approximately
+$2.912\times10^{-4}$ m/s. Bound linear-interpolation error by
+$\|r''\|_\infty\tau^2/8$ and add the maximum nodal discrepancy across
+the neighbourhood. Table~\ref{tab:goal} reports the resulting error estimate;
+the coarsest grid fails the theorem's smallness hypothesis. Only applicable
+bounds are plotted in Figure~\ref{fig:goal}. Their numerical evaluation
+neglects floating-point enclosure error. At 500 m, actual crossing errors
+are about 0.22 and 0.29 s, far below minute-scale observation sampling.
+
+\begin{table}[H]
+\centering
+\caption{Local threshold error and a posteriori bound. ``Applicable'' requires $\varepsilon<ma$ for the declared ten-second neighbourhood.}
+\label{tab:goal}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllll}
+\toprule
+Method & $h$ (m) & Error (s) & Bound (s) & Applicable\\
+\midrule
+Leapfrog & 4000 & -16.750 & 19.911 & no\\
+Leapfrog & 2000 & -4.048 & 7.934 & yes\\
+Leapfrog & 1000 & -0.067 & 2.417 & yes\\
+Leapfrog & 500 & +0.216 & 0.424 & yes\\
+RK4 & 4000 & -20.780 & 24.092 & no\\
+RK4 & 2000 & -5.751 & 9.587 & yes\\
+RK4 & 1000 & -0.470 & 3.161 & yes\\
+RK4 & 500 & +0.288 & 0.562 & yes\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{goal_bound}
+\caption{Threshold error against the conditioned local bound. Coarse-grid failure of a hypothesis is reported rather than treated as a theorem violation.}
+\label{fig:goal}
+\end{figure}
+
+\FloatBarrier
+\section{Event results and model discrimination}
+\label{sec:results}
+\subsection{What the prescribed baseline explains}
+The 06:10 observation exceeds $5s$, but 06:11 falls below it. The selected
+run begins at 06:12 and is confirmed at 06:14. The exact model crosses the
+threshold at 06:12:29.5, giving a sampled start 06:13 and confirmation 06:15.
+Thus the baseline meets the declared two-minute criterion with a $+60$ s
+residual under this particular detector.
+
+Figure~\ref{fig:baselinewave} and Table~\ref{tab:baselinewave} expose the
+limitation hidden by the onset: the observed crest at 06:19 precedes the
+model crest at 06:24 by five minutes. At 06:25 the analytic prediction is
+$+1.998$ m while the observation is $-0.130$ m. Whole-window RMSE is
+about 1.083 m. The fine numerical solution nearly overlaps the analytic one.
+Proposition~\ref{prop:nonnegative} proves that the baseline cannot produce
+the observed negative trough. Its negative-observation error floor on these
+samples is 0.268581 m, for any member of the same nonnegative constant-depth,
+zero-initial-velocity class. Numerical undershoots are not counterexamples to
+that continuous statement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{waveform}
+\caption{Original prescribed baseline against 21418. The upper panel includes the first crest and negative trough; the lower panel resolves the selected early positive run.}
+\label{fig:baselinewave}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Original 06:08--06:40 comparison: crest over 06:12--06:25, signed anomaly at 06:25, minimum and RMSE over all 33 minute samples.}
+\label{tab:baselinewave}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Series & Crest UTC & Crest (m) & Min (m) & 06:25 (m) & RMSE (m)\\
+\midrule
+NOAA & 06:19:00 & 1.869 & -0.936 & -0.130 & 0.000\\
+Analytic & 06:24:00 & 2.049 & 0.000 & 1.998 & 1.083\\
+RK4 500 m & 06:24:00 & 2.049 & -0.000 & 1.998 & 1.083\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Source geometry dominates the improvement over point-centre transit.
+Table~\ref{tab:attribution} separates changes in location, origin, finite-source
+extent, release delay and UTC sampling. Finite extent advances the continuous
+threshold by 11.31 minutes relative to centre transit; the release delay adds
+1.09 minutes. These features answer different timing questions and should not
+be described as alternative discretisation errors.
+
+\begin{table}[H]
+\centering
+\caption{Attribution of baseline timing changes. A point-centre transit does not itself define a sustained threshold run.}
+\label{tab:attribution}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Step & Time UTC & Increment (s) & Increment (min)\\
+\midrule
+Catalogue point centre & 06:26:01 & -- & --\\
+Early coordinates & 06:23:06 & -174.54 & -2.91\\
+Minute origin & 06:22:43 & -23.00 & -0.38\\
+Finite rising crossing & 06:11:24 & -678.77 & -11.31\\
+Effective release & 06:12:30 & +65.32 & +1.09\\
+UTC sampled start & 06:13:00 & +30.47 & +0.51\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:assumptions} shows that catalogue location alone gives a
+four-minute residual. The baseline result is therefore conditional on the
+earlier source convention; its agreement does not resolve the correct source.
+
+\begin{table}[H]
+\centering
+\caption{One-input-at-a-time baseline sensitivities, with the explicitly combined catalogue row retained. Ranges are diagnostic scenarios, not measured probability distributions.}
+\label{tab:assumptions}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllll}
+\toprule
+Setting & Crossing & Start & Confirm & Error (min)\\
+\midrule
+Nominal & 06:12:30 & 06:13:00 & 06:15:00 & +1\\
+Catalogue position & 06:15:24 & 06:16:00 & 06:18:00 & +4\\
+Origin +23 s & 06:12:53 & 06:13:00 & 06:15:00 & +1\\
+Catalogue position and origin & 06:15:47 & 06:16:00 & 06:18:00 & +4\\
+Immediate release & 06:11:24 & 06:12:00 & 06:14:00 & +0\\
+Double delay & 06:13:35 & 06:14:00 & 06:16:00 & +2\\
+Half-width factor 0.8 & 06:14:45 & 06:15:00 & 06:17:00 & +3\\
+Half-width factor 1.2 & 06:10:14 & 06:11:00 & 06:13:00 & -1\\
+Double peak & 06:12:22 & 06:13:00 & 06:15:00 & +1\\
+Half peak & 06:12:40 & 06:13:00 & 06:15:00 & +1\\
+Stress drop 2 MPa & 06:09:58 & 06:10:00 & 06:12:00 & -2\\
+Stress drop 8 MPa & 06:14:32 & 06:15:00 & 06:17:00 & +3\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Detection and source identifiability}
+Table~\ref{tab:rules} varies the search start, threshold multiplier and
+persistence. Only six of nine settings in the nominal search window meet the
+two-minute criterion. Table~\ref{tab:sampling} decimates at every phase of
+each tested cadence. The two two-minute phases give residuals four and six
+minutes because they can skip a below-threshold interruption. This is a
+selection effect beyond merely rounding a fixed monotone crossing.
+
+\begin{table}[H]
+\centering
+\caption{Detector sensitivity summary. Each search start crosses three thresholds with three persistence durations; all 27 settings are archived.}
+\label{tab:rules}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllll}
+\toprule
+Search start (min) & Min $R$ & Max $R$ & Within 2 min & Cases\\
+\midrule
+0 & 1.0 & 25.0 & 4 & 9\\
+10 & 1.0 & 16.0 & 4 & 9\\
+20 & 1.0 & 4.0 & 6 & 9\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Sampling interval and phase sensitivity. Confirmation follows the associated start; the same timestamps are used for observed and modelled traces.}
+\label{tab:sampling}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Step (min) & Phase & Obs. & Confirmed & Model & Confirmed & $R$ (min)\\
+\midrule
+1 & 0 & 06:12:00 & 06:14:00 & 06:13:00 & 06:15:00 & 1\\
+2 & 0 & 06:10:00 & 06:12:00 & 06:14:00 & 06:16:00 & 4\\
+2 & 1 & 06:07:00 & 06:09:00 & 06:13:00 & 06:15:00 & 6\\
+3 & 0 & 06:09:00 & 06:12:00 & 06:15:00 & 06:18:00 & 6\\
+3 & 1 & 06:07:00 & 06:10:00 & 06:13:00 & 06:16:00 & 6\\
+3 & 2 & 06:14:00 & 06:17:00 & 06:14:00 & 06:17:00 & 0\\
+5 & 0 & 06:10:00 & 06:15:00 & 06:15:00 & 06:20:00 & 5\\
+5 & 1 & 06:16:00 & 06:21:00 & 06:16:00 & 06:21:00 & 0\\
+5 & 2 & 06:07:00 & 06:12:00 & 06:17:00 & 06:22:00 & 10\\
+5 & 3 & 06:13:00 & 06:18:00 & 06:13:00 & 06:18:00 & 0\\
+5 & 4 & 06:09:00 & 06:14:00 & 06:14:00 & 06:19:00 & 5\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Figure~\ref{fig:joint} is explained by Proposition~\ref{prop:identifiability}:
+one continuous threshold constrains a curve of width--depth combinations.
+Sampled picks thicken that curve into bands. Fitting more parameters to a single
+arrival cannot create independent information. Waveform samples add constraints,
+but their ability to identify a physical source still depends on the chosen
+source class, depth and observation model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{joint}
+\caption{Original width--depth scenario map. Colours show sampled residual; dashed contours use continuous crossing minus observed sampled time. The passing region has no probability interpretation.}
+\label{fig:joint}
+\end{figure}
+
+\subsection{Source calibration and extrapolation}
+Table~\ref{tab:sourceparams} gives the fitted sources and
+Table~\ref{tab:fitdiag} their numerical diagnostics. Both starting points
+converge to closely matching objectives within each family; this consistency
+does not prove global uniqueness. The negative amplitude of \Ds\ reaches
+its 8 m upper bound. Its smallest scaled data-Jacobian singular value is much
+smaller than its largest, and the bound limits any physical interpretation.
+
+\begin{table}[H]
+\centering
+\caption{Source parameters estimated from the twenty 21418 training samples only. Cpm and Dpm denote $C_{\pm}$ and $D_{\pm}$.}
+\label{tab:sourceparams}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Model & $A_+$ (m) & $A_-$ (m) & $d$ (km) & $w_+$ (km) & $w_-$ (km)\\
+\midrule
+C+ & 3.741 & 0.000 & 73.267 & 46.695 & 60.000\\
+D+ & 3.718 & 0.000 & 69.871 & 41.656 & 60.000\\
+Cpm & 3.739 & 1.796 & 73.177 & 46.749 & 77.262\\
+Dpm & 3.764 & 8.000 & 70.109 & 42.350 & 88.418\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Optimisation and local data-only sensitivity. The condition ratio is the largest divided by smallest scaled singular value, not a global identifiability certificate.}
+\label{tab:fitdiag}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Model & Function eval. & Scaled $s_{max}$ & Scaled $s_{min}$ & Condition ratio & Bound active\\
+\midrule
+C+ & 11 & 18.621 & 5.082 & 3.7 & no\\
+D+ & 21 & 18.668 & 4.661 & 4.0 & no\\
+Cpm & 38 & 19.143 & 1.330 & 14.4 & no\\
+Dpm & 28 & 21.921 & 0.347 & 63.2 & yes\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Figure~\ref{fig:sourceablation} shows how fitting shifts and narrows the
+positive lobe relative to \Bz. A signed lobe can represent a negative
+wave, but this ability does not determine its amplitude from an early partial
+record. Figure~\ref{fig:profile} displays the training SSE after fixing $d$
+and reoptimising the other source parameters. Its dependence on the admitted
+family and bounds precludes a probability confidence interpretation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{source_ablation}
+\caption{Equal-training-window source ablation and inferred initial profiles. The shaded interval is used for calibration. Parameter freedom is compared against a fitted positive family as well as the original baseline.}
+\label{fig:sourceablation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{source_profile}
+\caption{Profile training SSE for the variable-depth signed family. Only 21418 training data enter; the dashed line indicates the selected fitted separation.}
+\label{fig:profile}
+\end{figure}
+
+Table~\ref{tab:eventscore} reports every model, including failed extensions.
+The constant-depth signed fit lowers training RMSE from \TrainBase{} to
+\TrainSigned{} m and gives \TestSigned{} m on the later block. The positive
+constant-depth fit gives \TestPositive{} m there. Thus the negative lobe
+improves the training fit without improving this temporal score over its
+positive counterpart. The variable-depth signed fit yields
+\TestDepthSigned{} m on the later block, worse than both simple fitted
+families. Its high negative amplitude matches part of the early decline while
+producing a much deeper late trough.
+
+\begin{table}[H]
+\centering
+\caption{Unshifted event errors under the frozen calibration protocol. The 21418 train and time-holdout blocks contain 20 and 23 samples; each independent station block has 50.}
+\label{tab:eventscore}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Station & Model & Region & RMSE (m) & MAE (m) & Min (m)\\
+\midrule
+21418 & B0 & train & 1.206 & 0.787 & 0.000\\
+21418 & B0 & time holdout & 0.652 & 0.394 & -0.000\\
+21418 & C+ & train & 0.332 & 0.206 & -0.005\\
+21418 & C+ & time holdout & 0.250 & 0.176 & -0.000\\
+21418 & D+ & train & 0.358 & 0.244 & 0.000\\
+21418 & D+ & time holdout & 0.274 & 0.195 & 0.001\\
+21418 & Cpm & train & 0.287 & 0.182 & -0.626\\
+21418 & Cpm & time holdout & 0.267 & 0.197 & -0.898\\
+21418 & Dpm & train & 0.293 & 0.206 & -0.633\\
+21418 & Dpm & time holdout & 1.536 & 1.183 & -2.814\\
+21401 & B0 & station holdout & 0.809 & 0.463 & -0.001\\
+21401 & C+ & station holdout & 0.281 & 0.156 & -0.001\\
+21401 & D+ & station holdout & 0.269 & 0.151 & 0.000\\
+21401 & Cpm & station holdout & 0.333 & 0.201 & -0.886\\
+21401 & Dpm & station holdout & 1.180 & 0.732 & -2.895\\
+21413 & B0 & station holdout & 0.682 & 0.431 & -0.001\\
+21413 & C+ & station holdout & 0.364 & 0.210 & -0.001\\
+21413 & D+ & station holdout & 0.302 & 0.175 & -0.008\\
+21413 & Cpm & station holdout & 0.434 & 0.271 & -0.880\\
+21413 & Dpm & station holdout & 1.057 & 0.661 & -2.749\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Station transfer and visual comparison}
+
+Figure~\ref{fig:comparison} is the central transfer comparison, showing the
+observations, prescribed baseline and fitted positive variable-depth family.
+The remaining families are all scored in Table~\ref{tab:eventscore}. The positive
+variable-depth family reduces RMSE from \TransferOneBase{} to
+\TransferOneDepthPositive{} m at 21401 and from \TransferTwoBase{} to
+\TransferTwoDepthPositive{} m at 21413. These reductions are relative to
+the prescribed baseline; comparison with \Cp\ in Table~\ref{tab:eventscore}
+isolates the further effect of bathymetry after source fitting. The signed
+variable-depth fit gives \TransferOneDepthSigned{} and
+\TransferTwoDepthSigned{} m at the two stations and does not transfer well.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{model_comparison}
+\caption{Observed and computed records in a common three-panel layout. Panel (a) marks the only calibration interval and its subsequent time holdout. Panels (b,c) contain stations excluded from fitting. All model curves are unshifted 500 m leapfrog calculations with frozen source parameters; no station-specific rescaling is used.}
+\label{fig:comparison}
+\end{figure}
+
+Table~\ref{tab:arrivals} reports the onset and confirmation distinction.
+Several waveform-calibrated sources have later threshold picks than \Bz.
+The least-squares waveform objective does not explicitly minimise a sampled
+arrival. A favourable waveform score therefore need not preserve the original
+one-minute onset agreement. No-detector-output cases in interval-specific CSV
+scores are stored as missing rather than converted to zero error.
+
+\begin{table}[H]
+\centering
+\caption{Frozen-rule observed and modelled run starts. The observed confirmation is shown separately; C$\pm$ and D$\pm$ are the signed families.}
+\label{tab:arrivals}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Station & Observed start & Observed confirmation & B0 & C$\pm$ & D$\pm$\\
+\midrule
+21418 & 06:12:00 & 06:14:00 & 06:13:00 & 06:16:00 & 06:16:00\\
+21401 & 06:40:00 & 06:42:00 & 06:47:00 & 06:50:00 & 06:50:00\\
+21413 & 07:00:00 & 07:02:00 & 06:59:00 & 07:02:00 & 07:03:00\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Numerical separation and synthetic inverse check}
+Table~\ref{tab:eventresolution} compares the event integrators and spatial
+resolutions at fixed fitted parameters. The largest listed 500--250 m
+change is below 0.01 m, much smaller than the failed signed model's metre-scale
+prediction error. These are mesh comparisons rather than exact-error
+certificates. In particular, millimetre differences can still influence a
+six-millimetre detection threshold; a stable minute pick is not proof of a
+converged waveform. Enlarged-domain comparisons at fixed grid check the
+padding treatment separately: extending the left padding from 500 to 1000 km
+and the right padding from 1500 to 2000 km gives identical stored receiver
+samples at the checked 1000 m resolution for \Bz, \Cs\ and \Ds\ on all
+three routes. This finite-window check does not make Dirichlet boundaries
+nonreflecting for longer simulations.
+
+\begin{table}[H]
+\centering
+\caption{Maximum differences in sampled receiver elevation (m): RK4 versus leapfrog at 500 m, and leapfrog 500 versus 250 m. Fitted parameters are held fixed.}
+\label{tab:eventresolution}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Station & Model & LF--RK4, 500 m & LF 500--250 m\\
+\midrule
+21418 & B0 & 4.670e-05 & 2.200e-04\\
+21418 & C+ & 1.125e-03 & 3.359e-03\\
+21418 & D+ & 8.911e-04 & 1.551e-03\\
+21418 & Cpm & 1.092e-03 & 3.284e-03\\
+21418 & Dpm & 6.832e-04 & 1.679e-03\\
+21401 & B0 & 1.190e-04 & 3.343e-04\\
+21401 & C+ & 1.475e-03 & 1.990e-03\\
+21401 & D+ & 1.268e-03 & 2.535e-03\\
+21401 & Cpm & 1.488e-03 & 1.837e-03\\
+21401 & Dpm & 8.949e-04 & 3.635e-03\\
+21413 & B0 & 2.141e-04 & 5.443e-04\\
+21413 & C+ & 1.048e-03 & 2.549e-03\\
+21413 & D+ & 1.222e-03 & 7.551e-03\\
+21413 & Cpm & 1.144e-03 & 2.506e-03\\
+21413 & Dpm & 1.670e-03 & 7.307e-03\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+For an independent synthetic inverse check, generate continuum constant-depth
+observations analytically from $\theta=(4,1.8,60,55,45)$ and add
+independent normal noise of standard deviation 0.01 m with fixed seed
+20261203. Fitting uses a 1000 m semidiscrete model rather than the generator's
+discretisation. Table~\ref{tab:synthetic} shows parameter recovery to a few
+percent or better. This checks optimisation within a correctly specified
+model class; it does not remove real-data model discrepancy.
+
+\begin{table}[H]
+\centering
+\caption{Synthetic parameter recovery with an analytic continuum generator and noisy observations, avoiding a same-grid inverse crime. Length parameters are in kilometres, amplitudes in metres.}
+\label{tab:synthetic}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llll}
+\toprule
+Parameter & Truth & Recovered & Relative error\\
+\midrule
+$A_+$ & 4.000 & 4.008 & +0.19\%\\
+$A_-$ & 1.800 & 1.798 & -0.10\%\\
+$d$ & 60.000 & 59.983 & -0.03\%\\
+$w_+$ & 55.000 & 55.063 & +0.12\%\\
+$w_-$ & 45.000 & 44.453 & -1.22\%\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\FloatBarrier
+\section{Discussion and limitations}\label{sec:discussion}
+The baseline's sampled onset agreement coexists with a structural waveform
+failure. Grid convergence and analytic comparison establish that refinement
+alone cannot create the missing negative trough. Conversely, a source class
+that permits a negative trough can overpredict it when fitted before the
+entire wave is observed. The bound-active variable-depth signed fit illustrates
+this distinction directly. The observations support a diagnosis of source--path
+confounding, rather than a uniquely recovered physical deformation.
+
+Independent bathymetry improves the transfer errors of the fitted positive
+family in this experiment, but it changes travel time, impedance and the
+source-region propagation together. Endpoint continuation is especially
+uncertain behind the source centre. The data do not separate these effects
+from omitted two-dimensional spreading and refraction. Event-source studies
+use far richer geometries and observations \citep{fujii,satake,hossen}, while
+adaptive multidimensional shallow-water codes address propagation geometry
+\citep{levequetsunami,geoclaw}. Our one-dimensional ablation identifies useful
+questions for such models without reproducing their physical completeness.
+
+Three uncertainties remain separate. Discretisation uncertainty is measured
+against exact or manufactured waves and refined receiver traces. Observation
+uncertainty includes tidal processing, background choice and sampling
+\citep{dartprocessing}. Model uncertainty includes source shape, imposed
+release, transect geometry and missing physical dispersion
+\citep{saito,glimsdal}. The reported scenario ranges are not random samples
+from a probability model, so their variation is not combined into a confidence
+interval. Local singular values and profiles also do not quantify all these
+uncertainties.
+
+All fitted sources are selected using one short training block and two starts.
+The regularisation weight and finite bounds are declared, not optimised on the
+new stations. Performance may change with training duration or source family.
+The current experiment should not be extended by increasing a bound only to
+make a scored station fit. A separate, labelled experiment would be required.
+The most decisive next measurement would constrain the initial signed
+deformation or near-source velocity independently of the arrival record.
+It would distinguish a genuine negative source lobe from a compensating
+parameter for path and generation error.
+
+\section{Conclusions}\label{sec:conclusions}
+The same spatial operator and time updates pass separated convergence,
+high-mode stability, long-time phase, discrete energy and interface checks.
+The conservative variable-depth extension retains a matrix-energy analysis;
+RK4's fourth time order does not change the common second spatial order.
+For the original source, subsecond numerical threshold error is compatible
+with minute sampling and a waveform RMSE around 1.083 m.
+
+A nonnegative constant-depth zero-velocity source cannot reproduce negative
+observations, and one threshold time cannot identify source width and depth
+simultaneously. Bounded signed calibration improves the training record but
+does not uniformly improve temporal or station transfer. The positive
+variable-depth fit gives the best station-transfer RMSE among the tested
+families, while the signed variable-depth fit fails through an excessive
+late negative wave. These outcomes support incremental model discrimination
+with independent evaluation, rather than choosing complexity from training
+agreement alone.
+
+\clearpage
+\renewcommand{\bibsection}{\section{References}}
+\begin{thebibliography}{99}
+
+\bibitem{dartprocessing} G. Mungov, M. Eblé, R. Bouchard. DART® Tsunameter Retrospective and Real-Time Data: A Reflection on 10 Years of Processing in Support of Tsunami Research and Operations. \emph{Pure and Applied Geophysics} 170 (2013), 1369-1384. \href{https://doi.org/10.1007/s00024-012-0477-5}{doi:10.1007/s00024-012-0477-5}.
+
+\bibitem{tang} L. Tang, V. V. Titov, E. N. Bernard, Y. Wei, C. D. Chamberlin, et al.. Direct energy estimation of the 2011 Japan tsunami using deep-ocean pressure measurements. \emph{Journal of Geophysical Research: Oceans} 117 (2012), C08008. \href{https://doi.org/10.1029/2011jc007635}{doi:10.1029/2011jc007635}.
+
+\bibitem{ammon} C. J. Ammon, T. Lay, H. Kanamori, M. Cleveland. A rupture model of the 2011 off the Pacific coast of Tohoku Earthquake. \emph{Earth, Planets and Space} 63 (2011), 693-696. \href{https://doi.org/10.5047/eps.2011.05.015}{doi:10.5047/eps.2011.05.015}.
+
+\bibitem{fujii} Y. Fujii, K. Satake, S. Sakai, M. Shinohara, T. Kanazawa. Tsunami source of the 2011 off the Pacific coast of Tohoku Earthquake. \emph{Earth, Planets and Space} 63 (2011), 815-820. \href{https://doi.org/10.5047/eps.2011.06.010}{doi:10.5047/eps.2011.06.010}.
+
+\bibitem{satake} K. Satake, Y. Fujii, T. Harada, Y. Namegaya. Time and Space Distribution of Coseismic Slip of the 2011 Tohoku Earthquake as Inferred from Tsunami Waveform Data. \emph{Bulletin of the Seismological Society of America} 103 (2013), 1473-1492. \href{https://doi.org/10.1785/0120120122}{doi:10.1785/0120120122}.
+
+\bibitem{melgar} D. Melgar, B. W. Crowell, Y. Bock, J. S. Haase. Rapid modeling of the 2011 Mw 9.0 Tohoku-oki earthquake with seismogeodesy. \emph{Geophysical Research Letters} 40 (2013), 2963-2968. \href{https://doi.org/10.1002/grl.50590}{doi:10.1002/grl.50590}.
+
+\bibitem{okada} Y. Okada. Surface deformation due to shear and tensile faults in a half-space. \emph{Bulletin of the Seismological Society of America} 75 (1985), 1135-1154. \href{https://doi.org/10.1785/bssa0750041135}{doi:10.1785/bssa0750041135}.
+
+\bibitem{tanioka} Y. Tanioka, K. Satake. Tsunami generation by horizontal displacement of ocean bottom. \emph{Geophysical Research Letters} 23 (1996), 861-864. \href{https://doi.org/10.1029/96gl00736}{doi:10.1029/96gl00736}.
+
+\bibitem{stress} B. P. Allmann, P. M. Shearer. Global variations of stress drop for moderate to large earthquakes. \emph{Journal of Geophysical Research: Solid Earth} 114 (2009), B01310. \href{https://doi.org/10.1029/2008jb005821}{doi:10.1029/2008jb005821}.
+
+\bibitem{crack} B. P. Allmann, P. M. Shearer. Spatial and temporal stress drop variations in small earthquakes near Parkfield, California. \emph{Journal of Geophysical Research: Solid Earth} 112 (2007), B04305. \href{https://doi.org/10.1029/2006jb004395}{doi:10.1029/2006jb004395}.
+
+\bibitem{saito} T. Saito, Y. Ito, D. Inazu, R. Hino. Tsunami source of the 2011 Tohoku-Oki earthquake, Japan: Inversion analysis based on dispersive tsunami simulations. \emph{Geophysical Research Letters} 38 (2011), L00G19. \href{https://doi.org/10.1029/2011gl049089}{doi:10.1029/2011gl049089}.
+
+\bibitem{hossen} M. J. Hossen, P. R. Cummins, J. Dettmer, T. Baba. Tsunami waveform inversion for sea surface displacement following the 2011 Tohoku earthquake: Importance of dispersion and source kinematics. \emph{Journal of Geophysical Research: Solid Earth} 120 (2015), 6452-6473. \href{https://doi.org/10.1002/2015jb011942}{doi:10.1002/2015jb011942}.
+
+\bibitem{glimsdal} S. Glimsdal, G. K. Pedersen, C. B. Harbitz, F. Løvholt. Dispersion of tsunamis: does it really matter?. \emph{Natural Hazards and Earth System Sciences} 13 (2013), 1507-1526. \href{https://doi.org/10.5194/nhess-13-1507-2013}{doi:10.5194/nhess-13-1507-2013}.
+
+\bibitem{levequetsunami} R. J. LeVeque, D. L. George, M. J. Berger. Tsunami modelling with adaptively refined finite volume methods. \emph{Acta Numerica} 20 (2011), 211-289. \href{https://doi.org/10.1017/s0962492911000043}{doi:10.1017/s0962492911000043}.
+
+\bibitem{geoclaw} M. J. Berger, D. L. George, R. J. LeVeque, K. T. Mandli. The GeoClaw software for depth-averaged flows with adaptive refinement. \emph{Advances in Water Resources} 34 (2011), 1195-1206. \href{https://doi.org/10.1016/j.advwatres.2011.02.016}{doi:10.1016/j.advwatres.2011.02.016}.
+
+\bibitem{synolakis} C. E. Synolakis. The runup of solitary waves. \emph{Journal of Fluid Mechanics} 185 (1987), 523-545. \href{https://doi.org/10.1017/s002211208700329x}{doi:10.1017/s002211208700329x}.
+
+\bibitem{etopo} M. MacFerrin, C. Amante, K. Carignan, M. Love, E. Lim. The Earth Topography 2022 (ETOPO 2022)  global DEM dataset. \emph{Earth System Science Data} 17 (2025), 1835-1849. \href{https://doi.org/10.5194/essd-17-1835-2025}{doi:10.5194/essd-17-1835-2025}.
+
+\bibitem{langtangen} H. P. Langtangen, S. Linge. Finite Difference Computing with PDEs. Springer International Publishing, 2017. \href{https://doi.org/10.1007/978-3-319-55456-3}{doi:10.1007/978-3-319-55456-3}.
+
+\bibitem{levequefd} R. J. LeVeque. Finite Difference Methods for Ordinary and Partial Differential Equations. \emph{Society for Industrial and Applied Mathematics}  (2007). \href{https://doi.org/10.1137/1.9780898717839}{doi:10.1137/1.9780898717839}.
+
+\bibitem{levequefv} R. J. LeVeque. Finite Volume Methods for Hyperbolic Problems. \emph{Cambridge University Press}  (2002). \href{https://doi.org/10.1017/cbo9780511791253}{doi:10.1017/cbo9780511791253}.
+
+\bibitem{strikwerda} J. C. Strikwerda. Finite Difference Schemes and Partial Differential Equations, Second Edition. \emph{Society for Industrial and Applied Mathematics}  (2004). \href{https://doi.org/10.1137/1.9780898717938}{doi:10.1137/1.9780898717938}.
+
+\bibitem{cfl} R. Courant, K. Friedrichs, H. Lewy. On the Partial Difference Equations of Mathematical Physics. \emph{IBM Journal of Research and Development} 11 (1967), 215-234. \href{https://doi.org/10.1147/rd.112.0215}{doi:10.1147/rd.112.0215}.
+
+\bibitem{lax} P. D. Lax, R. D. Richtmyer. Survey of the stability of linear finite difference equations. \emph{Communications on Pure and Applied Mathematics} 9 (1956), 267-293. \href{https://doi.org/10.1002/cpa.3160090206}{doi:10.1002/cpa.3160090206}.
+
+\bibitem{strand} B. Strand. Summation by Parts for Finite Difference Approximations for d/dx. \emph{Journal of Computational Physics} 110 (1994), 47-67. \href{https://doi.org/10.1006/jcph.1994.1005}{doi:10.1006/jcph.1994.1005}.
+
+\bibitem{carpenter} M. H. Carpenter, D. Gottlieb, S. Abarbanel. Time-Stable Boundary Conditions for Finite-Difference Schemes Solving Hyperbolic Systems: Methodology and Application to High-Order Compact Schemes. \emph{Journal of Computational Physics} 111 (1994), 220-236. \href{https://doi.org/10.1006/jcph.1994.1057}{doi:10.1006/jcph.1994.1057}.
+
+\bibitem{hairer1} E. Hairer, S. P. Nørsett, G. Wanner. Solving Ordinary Differential Equations I. Springer Berlin Heidelberg, 1993. \href{https://doi.org/10.1007/978-3-540-78862-1}{doi:10.1007/978-3-540-78862-1}.
+
+\bibitem{hairer} E. Hairer, C. Lubich, G. Wanner. Geometric Numerical Integration. Springer-Verlag, 2006. \href{https://doi.org/10.1007/3-540-30666-8}{doi:10.1007/3-540-30666-8}.
+
+\bibitem{trefethen} L. N. Trefethen. Group Velocity in Finite Difference Schemes. \emph{SIAM Review} 24 (1982), 113-136. \href{https://doi.org/10.1137/1024038}{doi:10.1137/1024038}.
+
+\bibitem{hansen} P. C. Hansen. Rank-Deficient and Discrete Ill-Posed Problems. \emph{Society for Industrial and Applied Mathematics}  (1998). \href{https://doi.org/10.1137/1.9780898719697}{doi:10.1137/1.9780898719697}.
+
+\bibitem{engl} H. W. Engl, M. Hanke, A. Neubauer. Regularization of Inverse Problems. Springer Netherlands, 1996. \href{https://doi.org/10.1007/978-94-009-1740-8}{doi:10.1007/978-94-009-1740-8}.
+
+\bibitem{raue} A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, et al.. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics} 25 (2009), 1923-1929. \href{https://doi.org/10.1093/bioinformatics/btp358}{doi:10.1093/bioinformatics/btp358}.
+
+\bibitem{coleman} T. F. Coleman, Y. Li. An Interior Trust Region Approach for Nonlinear Minimization Subject to Bounds. \emph{SIAM Journal on Optimization} 6 (1996), 418-445. \href{https://doi.org/10.1137/0806023}{doi:10.1137/0806023}.
+
+\bibitem{numpy} C. R. Harris, K. J. Millman, S. J. van der Walt, R. Gommers, P. Virtanen, et al.. Array programming with NumPy. \emph{Nature} 585 (2020), 357-362. \href{https://doi.org/10.1038/s41586-020-2649-2}{doi:10.1038/s41586-020-2649-2}.
+
+\bibitem{scipy} P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, et al.. SciPy 1.0: fundamental algorithms for scientific computing in Python. \emph{Nature Methods} 17 (2020), 261-272. \href{https://doi.org/10.1038/s41592-019-0686-2}{doi:10.1038/s41592-019-0686-2}.
+
+\bibitem{matplotlib} J. D. Hunter. Matplotlib: A 2D Graphics Environment. \emph{Computing in Science \& Engineering} 9 (2007), 90-95. \href{https://doi.org/10.1109/mcse.2007.55}{doi:10.1109/mcse.2007.55}.
+
+\bibitem{noaa} NOAA National Centers for Environmental Information. March 11, 2011 DART Data. \url{https://www.ngdc.noaa.gov/hazard/dart/2011honshu_dart.html}. Accessed 3 December 2026.
+
+\bibitem{erddap} NOAA OceanWatch. ETOPO 2022, 60 arc-second global ice-surface grid. \url{https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_60s/index.html}. Accessed 3 December 2026.
+
+\end{thebibliography}
+\clearpage\appendix\section{Reproduction and evidence record}\label{app:reproduction}
+The code uses NumPy \citep{numpy}, SciPy \citep{scipy} and Matplotlib
+\citep{matplotlib}. With the archived inputs, computation is offline. From
+the complete project root run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m unittest discover -s code/tests -v
+python code/run_all.py
+\end{verbatim}
+The last command checks checksums, runs the baseline and extended experiments,
+and exports CSV, JSON, vector PDF figures, PNG previews and LaTeX tables to
+\texttt{code/results/}. It refreshes the sibling report's figures and generated
+tables when \texttt{main.tex} is present. The code-only archive writes all
+evidence into its own \texttt{results/} directory. Numerical values in the
+selected results and conclusions are exported macros, rather than manually
+transcribed values. Timings are remeasured and can differ by computer.
+
+For Overleaf, upload the report ZIP, select \texttt{main.tex}, and choose
+XeLaTeX. The bibliography is an included, numbered \LaTeX{} source and needs
+no separate bibliography processor. All included figures and tables are
+referenced in the text. The report has no Python compile-time dependency.
+
+Table~\ref{tab:evidenceindex} connects the report claims to their records.
+The base repository snapshot is commit
+\texttt{95505d9b7fa7e36b8dc27c67fe84ee17d366a111}. The completed package
+records its dependency versions and platform in
+\texttt{results/data/environment.json}. Thirty-five academic references,
+including twenty-seven journal articles, were matched to DOI registration
+metadata on 3 December 2026. Their authors, titles, years and links are
+archived in \texttt{reference\_audit.csv}; no unverified DOI is included.
+
+\begin{table}[H]\centering\small
+\caption{Reproduction evidence and corresponding experiment modules.}\label{tab:evidenceindex}
+\begin{tabular}{p{.31\linewidth}p{.61\linewidth}}\toprule
+Evidence & Implementation and saved outputs\\\midrule
+Common time updates and flux operator & \texttt{wave\_solver.py}; stage-boundary, summation-by-parts and detector regressions in \texttt{tests/}\\
+Baseline verification & \texttt{benchmarks.py}; \texttt{convergence.csv}, \texttt{phase.csv}, \texttt{stability.csv}\\
+Original receiver and sampling & \texttt{arrival.py}, \texttt{experiments.py}; \texttt{grids.csv}, \texttt{rules.csv}, \texttt{waveforms.csv}\\
+Variable-coefficient verification & \texttt{extension\_verification.py}; \texttt{variable\_mms.csv}, \texttt{interface.csv}, \texttt{variable\_energy.csv}\\
+Conditioned observable & \texttt{goal\_error.py}; \texttt{goal\_bound.csv}\\
+Calibration and station transfer & \texttt{extended\_models.py}, \texttt{event\_extension.py}; \texttt{fitted\_parameters.json}, \texttt{event\_scores.csv}, \texttt{transfer\_*.csv}\\
+Source and input traceability & \texttt{data/provenance.json}, \texttt{docs/experiment\_protocol.json}, \texttt{docs/reference\_audit.csv}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Question evolution and scope}\label{app:question}
+\begin{description}[style=nextline]
+\item[$Q_0$: initial question]
+Can constant-depth point-centre transit explain the tsunami arrival at 21418?
+\item[$Q_1$: after observable and source checks]
+Can a finite source explain a declared sustained positive onset under explicit
+sampling and release conventions? Centre transit and threshold crossing must
+be separated.
+\item[$Q_2$: after waveform and transfer evidence]
+Can a source--path model explain the signed waveform at later times and
+other stations after source calibration is frozen? The nonnegative source
+obstruction, profile sensitivity and failed signed transfer motivate this
+revision.
+\end{description}
+These are research-question revisions, not evidence of an external peer-review
+meeting. A historical tutorial peer challenge is not reconstructed here. The
+next decisive question is which independent source deformation or near-source
+measurement would constrain the signed lobe before later-wave observations
+become available. A narrower fallback remains the fully reproducible diagnosis
+of the verified constant-depth model and its conditioned threshold observable.
+
+\section{Computational assistance and limitations of attribution}
+Computational assistance was used to extend the shared solver, retrieve and
+archive public data, generate the numerical evidence, check DOI metadata, and
+prepare the mathematical exposition and report sources. Numerical statements
+are supported by the saved experiments and explicit proofs. No individual
+contribution statement, personal sign-off or undocumented peer review is
+included. The group should retain the actual course-required formulation and
+review records with its submission materials.
+
+\end{document}

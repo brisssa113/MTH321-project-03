@@ -1,76 +1,68 @@
-# MTH321 Project 3
+# MTH321 Project 3 — Tohoku tsunami wave models
 
-Project 3 workspace for the MTH321 coursework. The repository follows the directory structure of [Project 2](https://github.com/brisssa113/MTH321-project-02).
+Complete repository upload bundle, 3 December 2026. Based on repository commit
+`95505d9`, with verified variable-depth propagation, bounded source calibration
+and two station-transfer tests. Individual contribution statements are omitted.
 
-## Current status
+## Structure
 
-The repository contains the initial project structure. The topic, implementation, dependencies, numerical results and submission documents will be added as the project develops.
-
-## Repository layout
-
-```text
-MTH321-project-03/
-|-- README.md
-|-- requirements.txt
-|-- .gitignore
-|-- code/
-|   `-- tests/
-|-- data/
-|-- figures/
-|-- generated/
-|-- report/
-`-- slides/
-```
-
-| Location | Purpose |
+| Path | Contents |
 | --- | --- |
-| `code/` | Numerical methods, experiment scripts and the eventual reproduction entry point |
-| `code/tests/` | Automated checks for the implementation |
-| `data/` | Numerical result tables, input data when needed, and run metadata |
-| `figures/` | Figures used in the report and presentation |
-| `generated/` | Generated table fragments, report values and other report-ready exports |
-| `report/` | Report PDF and any report sources selected for submission |
-| `slides/` | Presentation PDF and editable presentation sources |
-| `requirements.txt` | Python dependencies, to be pinned when the implementation is chosen |
+| `code/src/` | Common integrators, observations, verification, calibration and export |
+| `code/tests/` | Six structural regression tests |
+| `code/data/` | Original NOAA DART records, ETOPO subset, provenance and DOI metadata |
+| `data/` | Computed CSV/JSON evidence and fitted parameters |
+| `generated/` | Generated LaTeX result tables and numeric macros |
+| `figures/` | Scientific figures in PDF/PNG and university crest |
+| `docs/` | Question memo, protocol, reference audit and validation record |
+| `main.tex` | Single-file manuscript: all prose, proofs, tables and bibliography |
+| `requirements.txt` | Pinned dependencies |
 
-The `.gitkeep` files retain otherwise empty directories on GitHub and can be removed when real files are added. Keep the repository guide and dependency list at the repository root.
+## Reproduce
 
-## Python environment
+Use Python 3.12, from the repository root:
 
-Once the required packages have been added to `requirements.txt`, run the following from the project root in PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s code/tests -v
+python code/run_all.py
 ```
 
-The experiment entry point and expected outputs will be documented here once implemented.
+After installing dependencies the computation is offline. Four input hashes are
+checked, seed 20261203 is fixed, and the entry point sets BLAS/OpenMP threads to
+one. Computation writes `code/results/` and exports result data, figures and
+LaTeX tables to root `data/`, `figures/` and `generated/`. Timings vary by machine.
 
-## Synchronising the local folder with GitHub
+The manuscript uses the requested single-file layout: tables and numerical
+macros are embedded in `main.tex`. Regeneration exports updated tables for
+comparison; it does not automatically replace embedded manuscript blocks.
+Figures are referenced directly from `figures/`.
 
-This is a Git repository. Local edits are uploaded with a commit and push; changes made on GitHub are downloaded with a pull.
+## Compile
 
-Before editing, download any remote changes:
+Upload `main.tex` and `figures/` to Overleaf, select `main.tex` and XeLaTeX,
+and compile twice. Contents and numbered References are included; Abstract
+and ICS are omitted. No `sections/` inputs or bibliography processor are needed.
 
-```powershell
-cd D:\MTH321-project-03
-git pull --ff-only
-```
+## Results and provenance
 
-After editing, review and upload the intended files:
+Calibration uses only DART 21418, 06:08–06:27 UTC. The later block and stations
+21401/21413 are evaluated without independent time shifts or amplitude factors.
+The signed variable-depth fit reaches its negative-amplitude bound and transfers
+poorly; failed extensions remain in the evidence. The original source is C1,
+so smooth convergence rates are not asserted at its front.
 
-```powershell
-git status
-git add README.md requirements.txt .gitignore code data figures generated report slides
-git diff --cached --stat
-git commit -m "Describe the project update"
-git push
-```
+`code/data/provenance.json` records input URLs, units, dates and SHA-256.
+`docs/reference_audit.csv` lists 35 DOI-verified academic sources (27 journal
+articles); two NOAA resources are additional bibliography entries.
+`docs/question_memo.pdf` is a current formulation, not a reconstructed historical
+submission. `docs/validation.json` records the earlier independent reproduction
+of the numerical results; this upload bundle only reorganises outputs and export
+paths. `SHA256SUMS.txt` inventories this bundle.
 
-## Submission checklist
+## Upload to the existing repository
 
-- Document the chosen problem, methods and reproduction commands in this README.
-- Pin the dependencies used for the submitted numerical results.
-- Include the final code, numerical results, report and slides in their corresponding directories.
-- Verify that the documented commands reproduce the reported numerical material.
-- Record the appropriate source commit in the report after finalising the code and data.
+Extract the ZIP and upload its internal files/folders at the repository root.
+Do not upload only the ZIP itself. `main.tex` is the sole current report entry;
+old split `sections/` sources and `report/tohoku_tsunami_report.tex` are obsolete.
+Preserve your existing local `.git/` directory. No remote push was performed.

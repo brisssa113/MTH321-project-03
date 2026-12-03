@@ -39,6 +39,8 @@ class Source:
     def trace(self,t):
         return self.profile(distance(self.location)-self.c*(t-self.origin-self.delay))
     def crossing(self,threshold):
+        if not 0 < threshold < self.peak:
+            raise ValueError('A rising transverse crossing requires 0 < threshold < peak')
         offset=2*self.width/np.pi*np.arccos(np.sqrt(threshold/self.peak))
         return self.origin+self.delay+(distance(self.location)-offset)/self.c
 
@@ -54,6 +56,8 @@ def raw():
     return t,y-centre,1.4826*np.nanmedian(abs(bg-centre))
 
 def detect(t,y,level,start=SEARCH,persist=120,cadence=60):
+    if len(t)!=len(y) or np.any(np.diff(t)<=0):
+        raise ValueError('Detector requires equal-length arrays and strictly increasing timestamps')
     first=None; prev=None
     for stamp,val in zip(t,y):
         if stamp<start: continue

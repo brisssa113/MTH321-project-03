@@ -1,0 +1,162 @@
+[
+  {
+    "label": "fig:bathymetry",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:routes",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:convergence",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:convergence",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:standing",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:variablemms",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:variableconv",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:varstability",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:varstability",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:phase",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:phase",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:routedispersion",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:varenergy",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:varenergy",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:interface",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:interface",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:cost",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:cost",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:grids",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:goal",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:goal",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:baselinewave",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:baselinewave",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:attribution",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:assumptions",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:rules",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:sampling",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:joint",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:sourceparams",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:fitdiag",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:sourceablation",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:profile",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:eventscore",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "fig:comparison",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:arrivals",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:eventresolution",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:synthetic",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:evidenceindex",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:models",
+    "first_body_reference_before_object": true
+  },
+  {
+    "label": "tab:stations",
+    "first_body_reference_before_object": true
+  }
+]

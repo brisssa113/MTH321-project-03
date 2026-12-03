@@ -1,2 +1,3 @@
-# Add the Python packages required by Project 3 here.
-# Pin package versions after the numerical workflow has been implemented and verified.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8

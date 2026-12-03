@@ -1,7 +1,0 @@
-\subsection{Complete regeneration}
-Extract the separate code ZIP into a new directory and run
-\begin{verbatim}
-python -m pip install -r requirements.txt
-python run_all.py
-\end{verbatim}
-The script checks the SHA-256 of the included NOAA file, solves all benchmark and event experiments, and exports machine-readable CSV records, ready-to-include tables and scientific figures under \texttt{results/}. Copy the contents of its \texttt{generated/} and \texttt{figures/} directories into the equally named Overleaf directories to refresh the report. Each timing entry is a new five-run median. See Appendix~\ref{app:additional} for the stage-to-evidence mapping. The report builds with XeLaTeX and has no Python dependency at compile time.

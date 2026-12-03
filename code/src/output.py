@@ -3,6 +3,9 @@ import csv
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family':'serif','mathtext.fontset':'cm','font.size':10,
+                     'axes.titlesize':10,'axes.labelsize':10,'legend.fontsize':8,
+                     'savefig.dpi':180})
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/"results"
 
@@ -24,6 +27,8 @@ def csvfile(key, header, rows):
         writer.writerows(rows)
 
 def save(fig,key):
-    fig.tight_layout()
+    if not fig.get_constrained_layout():
+        fig.tight_layout()
+    fig.savefig(OUT/"figures"/(key+".pdf"),bbox_inches="tight")
     fig.savefig(OUT/"figures"/(key+".png"),dpi=175,bbox_inches="tight")
     plt.close(fig)

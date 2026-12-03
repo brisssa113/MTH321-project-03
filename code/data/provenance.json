@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "station": 21418,
+      "url": "https://www.ngdc.noaa.gov/hazard/data/DART/20110311_honshu/dart21418_20110301to20110320_meter.txt",
+      "access_date": "2026-12-03",
+      "acquisition": "existing repository archive",
+      "file": "dart21418.txt",
+      "sha256": "137061048c0d92b459f9e4ce865193bddf063309841e1876070a63bf3a269333",
+      "units": "metres water column",
+      "time_standard": "UTC",
+      "agency": "NOAA/NCEI",
+      "processing": "11 March 2011; tenth column detided anomaly; pre-event 05:00-05:40 median; native missing flags 9999; no gap interpolation"
+    },
+    {
+      "station": 21401,
+      "url": "https://www.ngdc.noaa.gov/hazard/data/DART/20110311_honshu/dart21401_20110301to20110320_meter.txt",
+      "sha256": "718c43572bbcfa71ee0d46e0d081a06b46b567cb939086c0c75a9461b1ed3dca",
+      "bytes": 342675,
+      "access_date": "2026-12-03",
+      "file": "dart21401.txt",
+      "units": "metres water column",
+      "time_standard": "UTC",
+      "agency": "NOAA/NCEI",
+      "processing": "11 March 2011; tenth column detided anomaly; pre-event 05:00-05:40 median; native missing flags 9999; no gap interpolation"
+    },
+    {
+      "station": 21413,
+      "url": "https://www.ngdc.noaa.gov/hazard/data/DART/20110311_honshu/dart21413_20110301to20110320_meter.txt",
+      "sha256": "6a2716807cc3af2a25bc7ba109e697b6623cf4955a661a083ce2788399f0b007",
+      "bytes": 311475,
+      "access_date": "2026-12-03",
+      "file": "dart21413.txt",
+      "units": "metres water column",
+      "time_standard": "UTC",
+      "agency": "NOAA/NCEI",
+      "processing": "11 March 2011; tenth column detided anomaly; pre-event 05:00-05:40 median; native missing flags 9999; no gap interpolation"
+    },
+    {
+      "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.csv?z%5B(29.5):6:(43.5)%5D%5B(142.5):6:(153.0)%5D",
+      "access_date": "2026-12-03",
+      "product": "ETOPO 2022 v1, 60 arc-second surface; query stride 6 (0.1 degree)",
+      "file": "etopo_region.csv",
+      "sha256": "441e17a97eaf9df3f0a6cd2e3d386272edaac64cf63d6efd5b2351d362ccbb96",
+      "units": "metres elevation, positive up relative to EGM2008",
+      "agency": "NOAA/NCEI via NOAA OceanWatch ERDDAP",
+      "processing": "bilinear interpolation on supplied 0.1 degree subset onto great-circle route; depth=-elevation; no land clipping",
+      "license": "free use and redistribution; NOAA accuracy disclaimer in ERDDAP metadata"
+    }
+  ],
+  "DART_source_page": "https://www.ngdc.noaa.gov/hazard/dart/2011honshu_dart.html",
+  "DART_terms": "US government NOAA data; source attribution retained; see https://www.ngdc.noaa.gov/ngdcinfo/privacy.html"
+}

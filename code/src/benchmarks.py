@@ -15,6 +15,7 @@ def mode(method,n,step,T,semi=False):
 def run():
     conv=[]; cost=[]; standing=[]; phases=[]; stable=[]
     fig,axes=plt.subplots(1,2,figsize=(8,3))
+    phasefig,phaseaxes=plt.subplots(1,2,figsize=(9,3.2))
     for m in METHODS:
         for kind,ax in zip(("space","time"),axes):
             previous=None
@@ -68,6 +69,11 @@ def run():
             evolve(m,u0,freq*np.sin(k*x),dx,dt,200*n,periodic=True,observe=diagnostics)
             e0=energy[0] if m=="Leapfrog" else oh**2/4+np.mean(((np.roll(u0,-1)-u0)/dx)**2)/2
             lag=np.unwrap(angles)[-1]+200*np.pi
+            times=dt*np.arange(200*n+1)
+            line='-' if n==20 else '--'
+            color='#2474a5' if m=='Leapfrog' else '#c04a26'
+            phaseaxes[0].plot(times,np.unwrap(angles)+2*np.pi*times,line,color=color,label=f'{m}, {n} ppw')
+            phaseaxes[1].plot(times[1:],np.asarray(energy)/e0-1,line,color=color,label=f'{m}, {n} ppw')
             z=-1j*dt*oh
             advance=theta if m=="Leapfrog" else -np.angle(1+z+z*z/2+z**3/6+z**4/24)
             assert abs(lag-(200*np.pi-200*n*advance))<1e-8
@@ -82,6 +88,9 @@ def run():
     for ax,label in zip(axes,("Grid spacing","Time step")):
         ax.set_xlabel(label); ax.set_ylabel("RMS error"); ax.legend()
     save(fig,"convergence")
+    for ax,ylabel in zip(phaseaxes,['Phase lag (rad)','Relative discrete energy change']):
+        ax.set(xlabel='Physical periods',ylabel=ylabel);ax.legend(fontsize=7);ax.grid(alpha=.2)
+    save(phasefig,'phase_energy')
     csvfile("convergence",["method","study","N or inverse dt","error","order","half dt error"],conv)
     table("convergence",["Method","Study","$N$ or $1/\\tau$","RMS","Order","Half-step RMS"],
           [[m,k,n,f"{e:.4e}","--" if p is None else f"{p:.3f}","--" if h is None else f"{h:.4e}"] for m,k,n,e,p,h in conv])

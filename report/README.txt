@@ -1,0 +1,1 @@
+Upload this ZIP to Overleaf. Main document: main.tex. Compiler: XeLaTeX. Compile twice. All prose, mathematics, tables and bibliography are in main.tex. Figures are in figures/. No sections/ or generated/ inputs are required.
