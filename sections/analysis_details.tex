@@ -1,0 +1,130 @@
+
+\subsection{Consistency and Truncation Error}
+For a sufficiently smooth grid function, Taylor expansion at $x_j$ gives
+\begin{align}
+ u(x_j+h)&=u+h u_x+\frac{h^2}{2}u_{xx}
+ +\frac{h^3}{6}u_{xxx}+\frac{h^4}{24}u_{xxxx}+O(h^5),\\
+ u(x_j-h)&=u-h u_x+\frac{h^2}{2}u_{xx}
+ -\frac{h^3}{6}u_{xxx}+\frac{h^4}{24}u_{xxxx}+O(h^5).
+\end{align}
+Using symmetric expansion through sixth order yields
+\begin{equation}
+ D_hu=u_{xx}+\frac{h^2}{12}u_{xxxx}+O(h^4).
+\end{equation}
+The corresponding centred time operator satisfies
+\begin{equation}
+ \frac{u(t+\tau)-2u(t)+u(t-\tau)}{\tau^2}
+ =u_{tt}+\frac{\tau^2}{12}u_{tttt}+O(\tau^4).
+\end{equation}
+Substitution of an exact PDE solution into leapfrog gives residual
+\begin{equation}
+ {\cal T}_j^n=
+ \frac{\tau^2}{12}u_{tttt}
+ -\frac{c^2h^2}{12}u_{xxxx}+O(\tau^4+h^4).
+\end{equation}
+Under smoothness and a stable refinement regime, the global error
+is second-order in time and space. Taylor start-up supplies the
+second time level with the accuracy needed for the second-order method.
+
+For the fixed-grid linear system $Y_t=B_hY$, the exact step is
+$e^{\tau B_h}Y^n$. RK4 applies $R(\tau B_h)Y^n$.
+The two power series agree through degree four, giving a one-step
+defect $O(\tau^5)$ and fourth-order accumulated time error on a fixed
+time interval at fixed $h$. The constants depend on the spatial
+operator and the smoothness of the represented solution. This is why
+temporal order is measured with a fixed grid and a semi-discrete
+reference rather than by refining $h$ and $\tau$ simultaneously.
+
+\subsection{Boundary Treatment}
+For homogeneous Dirichlet data, only interior unknowns are advanced.
+The first and last interior rows are
+\begin{align}
+ (D_hu)_1&=(u_2-2u_1)/h^2,\\
+ (D_hu)_{J-1}&=(-2u_{J-1}+u_{J-2})/h^2.
+\end{align}
+Endpoint values and velocities remain zero. Every RK4 stage uses these
+same endpoint constraints. For a periodic grid, the first neighbour
+of $u_0$ is $u_{N-1}$ and the last neighbour of $u_{N-1}$ is $u_0$.
+Only $N$ distinct points are stored, avoiding a repeated endpoint in
+the error and energy sums.
+
+The finite-domain pulse check uses $[-4,4]$, initial support $[-0.2,0.2]$,
+receiver $x=1$, and final time $2$. The outward pulse does not reach
+the nearest boundary before time $3.8$. Thus physical reflection
+cannot affect the measured interval. The enlarged-domain check also
+tests implementation effects, including tiny discrete tails outside
+the continuum domain of dependence.
+
+\subsection{Discrete Structure}
+Define $\langle a,b\rangle_h=h\sum_j a_jb_j$. On periodic or homogeneous
+Dirichlet grids, summation by parts gives
+\begin{equation}
+ \langle u,D_hv\rangle_h
+ =-\langle D_+u,D_+v\rangle_h.
+\end{equation}
+Thus $D_h$ is symmetric and negative semidefinite on the periodic grid.
+Its nullspace consists of constants. On the Dirichlet interior grid
+it is negative definite. The semi-discrete first-order matrix is
+\begin{equation}
+ B_h=\begin{pmatrix}0&I\\c^2D_h&0\end{pmatrix}.
+\end{equation}
+Every nonzero Fourier mode has eigenvalues $\pm i\Omega_h$.
+The periodic zero mode satisfies $\overline u_{tt}=0$, so a nonzero
+mean initial velocity gives linear mean displacement in the exact
+problem as well. All Fourier verification modes have zero mean.
+
+\begin{proposition}[Leapfrog discrete energy]
+For the unforced leapfrog recurrence and periodic boundaries, the
+half-step energy in the report is invariant in exact arithmetic.
+It is nonnegative when $\nu\le1$ and controls the discrete velocity
+strictly when $\nu<1$.
+\end{proposition}
+\begin{proof}
+Take the discrete inner product of
+$u^{n+1}-2u^n+u^{n-1}=\tau^2c^2D_hu^n$
+with $u^{n+1}-u^{n-1}$. The left side becomes the difference
+of squared increments. Summation by parts transforms the right side
+into the difference of the cross-products of neighbouring time-level
+spatial gradients. Dividing by $2\tau^2$ gives the energy identity.
+
+For positivity, put $w=(u^{n+1}-u^n)/\tau$ and
+$m=(u^{n+1}+u^n)/2$. The invariant can be rewritten as
+\begin{equation}
+ E^{n+1/2}=\frac12\|w\|_h^2+
+ \frac{c^2}{2}\|D_+m\|_h^2-
+ \frac{c^2\tau^2}{8}\|D_+w\|_h^2.
+\end{equation}
+The bound $\|D_+w\|_h\le2\|w\|_h/h$ then implies
+\begin{equation}
+ E^{n+1/2}\ge
+ \frac{1-\nu^2}{2}\|w\|_h^2+\frac{c^2}{2}\|D_+m\|_h^2.
+\end{equation}
+Strict positivity of the velocity coefficient explains the margin
+below the limiting Courant number used in the computations.
+\end{proof}
+
+\subsection{Dispersion and Long-Time Error}
+For a Fourier mode $u_j^n=z^n e^{ikjh}$, substitution into the
+centred stencil yields
+\begin{equation}
+ D_he^{ikjh}=-\frac{4\sin^2(kh/2)}{h^2}e^{ikjh}.
+\end{equation}
+For a stable leapfrog branch, set $z=e^{-i\theta}$. Then
+$\sin(\theta/2)=\nu\sin(kh/2)$ and $\omega_{\rm LF}=\theta/\tau$.
+Expanding at small $kh$ gives
+\begin{equation}
+ \frac{\omega_{\rm LF}}{ck}
+ =1+\frac{\nu^2-1}{24}(kh)^2+O((kh)^4).
+\end{equation}
+RK4 follows the semi-discrete frequency to fourth order in time,
+but the spatial frequency already obeys
+\begin{equation}
+ \frac{\Omega_h}{ck}=1-\frac{(kh)^2}{24}+O((kh)^4).
+\end{equation}
+At $\nu=0.5$, the leading leapfrog phase-speed deficit has coefficient
+$1/32$, compared with $1/24$ for the spatially dominated RK4 result.
+This partial cancellation explains why leapfrog can have less phase
+lag in the particular long-time test despite its lower temporal order.
+After time $T$, the phase discrepancy accumulates as
+$(ck-\omega_{\rm num})T$. Stability controls growth while this
+dispersion relation controls phase fidelity.

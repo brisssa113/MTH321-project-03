@@ -1,0 +1,64 @@
+\subsection{\MemberTwo{} --- Individual Contribution Statement}
+\noindent Project 3 \hfill \ReportGroup{} \hfill Student ID 2362073\par
+\smallskip
+\noindent\emph{Draft based on the agreed work allocation and archived results.
+The member confirms the description of their own work before signing.}
+
+\subsection*{Owned contributions}
+\begin{description}[leftmargin=3.4cm,style=nextline]
+\item[Model and analysis]
+Own the first-order formulation for RK4 and the numerical phase comparison.
+The assigned decision is to use the same spatial stencil in both methods and
+separate phase lag from energy loss. Section~\ref{sec:discretisation} gives
+the amplification analysis and the phase relation.
+\item[Implementation]
+Own the four-stage RK4 update and the matched-accuracy timing comparison.
+The assigned decisions are to use stage-wise boundary enforcement and take
+the median over repeated runs under common error targets. Evidence appears
+in \texttt{wave\_solver.py}, \texttt{experiments.py} and
+\texttt{timing.tex}.
+\item[Verification]
+Own the spatial and temporal refinement studies. Use the exact
+semi-discrete mode at fixed $N$ to measure time convergence. Repeat the
+spatial runs at half the time step. See the refinement tables, the
+time-step halving table and the full-grid Fourier cross-check.
+\item[Communication/review]
+Review the distinction between stability, phase accuracy and dissipation.
+The review evidence is the phase and energy figure and the corresponding
+interpretation in Sections~\ref{sec:results} and~\ref{sec:interpretation}.
+\end{description}
+
+\subsection*{Claim I can defend}
+Classical RK4 has fourth-order time error for the tested smooth mode on a
+fixed spatial grid. The reference is the exact solution of that same
+semi-discrete system at $N=40$ and $T=1$. An error ratio far from 16 under
+step halving, before round-off, would challenge the result. The finest-pair
+observed order is 4.000. The distinct spatial study measures order two.
+
+\clearpage
+\noindent\textbf{\MemberTwo{} --- Individual Contribution Statement (continued)}
+\subsection*{AI claim audit}
+\textbf{Suggestion.} Codex helped set up the RK4 refinement and discrete
+phase diagnostics.\par
+\textbf{Plausible failure.} Comparison with the continuous wave at fixed
+$N$ could leave a spatial error floor and obscure the time slope.\par
+\textbf{Check and evidence.} The reproducible check evaluates the known
+semi-discrete wave and compares the scalar phase result with a separate
+full-grid probe. See \texttt{convergence.tex} and
+\texttt{phase.tex}. The member should verify which check
+they personally performed before signing.\par
+\textbf{Disposition.} Keep the fourth-order claim for temporal refinement
+against the semi-discrete reference and report spatial order separately.
+
+\subsection*{Team process and declaration}
+\textbf{Teammates' contributions.} \MemberOne{} owns the modelling and
+leapfrog stability analysis. \MemberThree{} owns the NOAA data and
+arrival sensitivity study.\par\smallskip
+\textbf{Role rotation.} Confirm and record a rotation that actually occurred.\par
+\noindent\hrulefill\par\smallskip
+\textbf{Limitation for review.} Matched-accuracy timings depend on the
+hardware and the tested grid candidates. Confirm any personal attribution.
+\par\medskip
+I can explain the submitted work and have accurately represented my
+contribution and AI use.\par\bigskip
+\noindent Signature\quad\hrulefill\quad Date\quad\hrulefill

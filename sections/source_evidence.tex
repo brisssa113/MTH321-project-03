@@ -1,0 +1,18 @@
+\subsubsection{Which input controls which physical quantity?}
+\begin{table}[H]\centering\caption{Input provenance. Ranges without a measured event uncertainty are diagnostic scenarios.}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.24\linewidth}p{.46\linewidth}@{}}\toprule
+Input & Nominal & Evidence, use and range tested\\\midrule
+Location and origin & $38.0^\circ$ N, $142.9^\circ$ E, 05:46 & Early bulletin \cite{ptwc}. Test catalogue location ($38.322^\circ$ N, $142.369^\circ$ E) and +23 s separately.\\
+Magnitude & $M_w=9.0$ & Early seismic/GPS data replay \cite{melgar}. Fixed to specify moment; historical real-time publication is not established.\\
+Receiver and depth & 21418; 5500 m & NOAA station metadata \cite{noaa}. Constant depth along the route is assumed. Diagnostic range 4500--6500 m.\\
+Stress drop & 4 MPa & Global median extrapolated to this large event \cite{stress}. Test 2 and 8 MPa.\\
+Directional width & $w=a=163.295$ km & Circular crack scaling \cite{crack}. Directional projection is assumed. Width factor 0.6--1.5.\\
+Rigidity, dip & 30 GPa, $15^\circ$ & Fixed elastic and geometric assumptions converting moment to uplift. Test half and double the peak.\\
+Release delay & $a/v_r=65.3$ s & $v_r=2.5$ km/s is a rupture time-scale assumption. Zero, nominal and double delays.\\
+Detection & $5s$, 120 s & Pre-event noise scale; multiplier, duration, window, cadence and sampling phase varied.\\\bottomrule
+\end{tabular}\end{table}
+The crack radius estimates an equivalent fault area. Taking its radius as the half-width toward 21418 additionally assumes a circular horizontal footprint and a source centred at the bulletin location. The directional factor changes only the extent toward the receiver. Varying stress drop instead changes fault area, mean slip and release time together.
+
+Moment divided by shear modulus and fault area gives mean slip. The sine of dip supplies a vertical scale. Equating this scale to the initial \emph{peak} of the cosine-squared profile is a closure: the mean over the segment of length $2w$ is $A/2$ and the line integral is $Aw$. Matching the displacement scale to the spatial mean would double the peak. The amplitude perturbation tests this normalisation. The transect supplies no independent displaced-water volume.
+
+A rupture front moving one radius motivates $a/v_r$ as a duration. Simultaneously releasing the whole pulse at that epoch reduces a distributed rupture history to one effective delay. At the source edges, both $f$ and $f'$ match the zero exterior; $f''$ has a jump. The truncated source is $C^1$. Smooth Fourier-mode convergence orders do not automatically apply to its front or to its sampled arrival.

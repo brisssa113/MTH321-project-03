@@ -1,0 +1,13 @@
+The 05:55 UTC bulletin places the preliminary epicentre at $38.0^\circ$N, $142.9^\circ$E and reports the earthquake origin to the minute \cite{ptwc}. We take $t_0=05{:}46{:}00$ UTC. DART 21418 lies at $38.718^\circ$N, $148.698^\circ$E in $H=5500$ m of water \cite{noaa}. Their great-circle separation on a sphere of radius 6371 km is $L=511.714$ km, giving $c=232.282$ m/s. Melgar et al.\ obtained $M_w=9.0$ using static offsets available in a simulated replay 157 s after rupture initiation \cite{melgar}. We combine this published magnitude with the bulletin location. The event source and amplitude are specified independently of the receiver pick.
+
+For seismic moment $M_0$ in N m, source radius $a$ in metres, shear modulus $\mu=30$ GPa and stress drop $\Delta\sigma=4$ MPa, set
+\[
+ M_0=10^{1.5M_w+9.1},\qquad
+ a=\left(\frac{7M_0}{16\Delta\sigma}\right)^{1/3},\qquad
+ A=\frac{M_0}{\mu\pi a^2}\sin(15^\circ).
+\]
+The equivalent circular-crack scaling follows \cite{crack}. The nominal stress drop is a global median extrapolated to this event \cite{stress}. The dip, rigidity and conversion from mean slip to peak uplift are modelling assumptions. With assumed rupture speed $v_r=2.5$ km/s, set $t_r=t_0+a/v_r$. This gives $a=163.295$ km, release delay 65.3 s and peak initial uplift $A=4.100$ m. Define $f(x)=A\cos^2(\pi x/(2a))$ for $|x|<a$ and zero elsewhere. Initialise $\eta(x,t_r)=f(x)$ and $\eta_t(x,t_r)=0$. The receiver lies outside the source and sees the right-going branch
+\[
+ \eta(L,t)=\tfrac12 f\!\left(L-c(t-t_r)\right),\quad t\ge t_r.
+\]
+Before release its modelled anomaly is zero. The exact expression gives a continuous reference for both numerical schemes.

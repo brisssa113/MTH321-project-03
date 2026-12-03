@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+% Full TeX Live (Overleaf) includes the standard Computer Modern setup.
+% Small offline installations can use the metric-compatible Latin Modern fonts.
+\IfFileExists{type1cm.sty}{%
+  \usepackage[OT1]{fontenc}
+  \renewcommand{\rmdefault}{cmr}
+  \renewcommand{\sfdefault}{cmss}
+  \renewcommand{\ttdefault}{cmtt}
+}{%
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\usepackage{listings,xcolor,enumitem,float,caption,subcaption,bm}
+\usepackage{algorithm,algpseudocode,longtable}
+\usepackage{array}
+\setcounter{tocdepth}{3}
+\definecolor{lecture}{RGB}{70,130,180}
+\definecolor{seminar}{RGB}{205,92,92}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,
+keywordstyle=\color{blue}\bfseries,commentstyle=\color{green!40!black},
+stringstyle=\color{red!70!black},numbers=left,numberstyle=\tiny\color{gray},
+frame=single,breaklines=true,showstringspaces=false,tabsize=4,captionpos=b}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\algrenewcommand{\algorithmicrequire}{\textbf{Input:}}
+\algrenewcommand{\algorithmicensure}{\textbf{Output:}}
+
+% Overleaf: upload the ZIP with this file and its PNG figures. Use XeLaTeX.
+% Member details are shared by the cover and the review record.
+\newcommand{\ReportGroup}{Group N}
+\newcommand{\MemberOne}{Suning Peng}
+\newcommand{\MemberTwo}{Kainan Zhao}
+\newcommand{\MemberThree}{Rengerile Na}
+\newcommand{\ReportMembers}{%
+  \MemberOne{} 2361786\\[0.5em]
+  \MemberTwo{} 2362073\\[0.5em]
+  \MemberThree{} 2359838%
+}
+\newcommand{\ReportDate}{20 November 2026}
+
+\captionsetup{font=normalsize,labelsep=colon}
+\captionsetup[table]{position=top}
+\newcommand{\rtab}[2]{\begin{table}[H]\centering\caption{#2}\small\input{generated/#1.tex}\end{table}}
+\DeclareMathSizes{10}{10}{8}{6}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\large\bfseries\itshape MTH321\par}
+{\Large\bfseries\itshape Numerical Analysis Of Partial Differential Equations\par}
+\vspace{1.5cm}
+{\Huge\bfseries Numerical Analysis of the\\
+2011 Tohoku Tsunami at\\
+DART 21418\par}
+\vspace{2cm}
+{\Large\bfseries Project 3 --- \ReportGroup\\[0.5em]\ReportMembers\par}
+\vfill
+\includegraphics[width=0.45\textwidth]{xjtlu_logo.png}\par
+\vfill
+{\large Xi'an Jiaotong-Liverpool University\\
+School of Mathematics and Physics\\[0.8em]
+\ReportDate\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
+\tableofcontents
+\setcounter{tocdepth}{3}
+\clearpage
+
+\begin{abstract}
+We test a finite-source shallow-water wave against the sustained positive onset of the 2011 Tohoku tsunami at DART 21418. The source magnitude comes from a published replay of early geodetic and seismic measurements. At native one-minute cadence the model selects 06:13 UTC and the observation selects 06:12. The finite leading signal advances the continuous crossing by 11.31 minutes relative to centre transit; the imposed release delay adds 1.09 minutes. Using the catalogue location alone increases the sampled residual to four minutes. Leapfrog and classical RK4 resolve the nominal minute. Two-minute sampling gives four- and six-minute errors on its two phases. The model crest is five minutes late, and it misses the observed negative trough. The one-minute agreement is conditional on the source and measurement choices at this station.
+\end{abstract}
+\noindent\textbf{Keywords:} shallow-water wave equation, tsunami travel time,
+DART 21418, leapfrog, Runge--Kutta, sensitivity analysis.
+
+\section{Question and continuous model}\label{sec:model}
+\subsection{Problem Background}
+The 11 March 2011 Tohoku earthquake generated a tsunami recorded by NOAA's
+Deep-ocean Assessment and Reporting of Tsunamis (DART) network
+\cite{noaa,nctr}. Tang et al.\ used deep-ocean pressure measurements and
+numerical source functions to estimate the event's energy \cite{tang}.
+Here a reduced model isolates travel-time and discretisation effects.
+This report considers three questions.
+\begin{description}
+\item[Arrival-time adequacy (principal)] Can a finite-source wave with independently specified source parameters reproduce the sampled arrival at DART 21418 within two minutes?
+
+\item[Arrival sensitivity] How sensitive is arrival-time inference
+to depth, source-time definition, geometry, sampling interval and
+detection threshold?
+\item[Numerical phase (secondary)] At long propagation distances, how much do
+the phase predictions of stable leapfrog and RK4 simulations differ?
+\end{description}
+\input{sections/problem_statement.tex}
+
+\subsection{Mathematical Model}
+Let $\eta(x,t)$ denote the surface elevation relative to equilibrium,
+and let $x$ measure distance along the idealised one-dimensional path.
+For constant depth $H$ and $g=9.81\,\mathrm{m\,s^{-2}}$,
+\begin{equation}
+ \eta_{tt}=c^2\eta_{xx},\qquad c=\sqrt{gH}.
+\end{equation}
+\input{sections/finite_source.tex}
+\input{sections/source_evidence.tex}
+The verification tests use a smooth periodic travelling wave and a Dirichlet standing wave.
+
+On the finite simulation interval $[x_{\ell},x_r]$, use homogeneous
+Dirichlet boundaries placed beyond the physical region of dependence
+of the receiver and initial support over the reported time window.
+The receiver trace is checked on an enlarged domain at the same resolution.
+Periodic boundaries are used for the separate Fourier-mode experiments.
+\input{sections/model_details.tex}
+
+\section{Discretisation and analysis}\label{sec:discretisation}
+\subsection{Discrete Scheme}
+On a uniform grid of spacing $h$, define
+\begin{equation}
+ (D_h u)_j=\frac{u_{j+1}-2u_j+u_{j-1}}{h^2}
+           =u_{xx}(x_j)+\frac{h^2}{12}u_{xxxx}(x_j)+O(h^4).
+\end{equation}
+Both methods use this second-order spatial approximation, following
+the finite-difference framework in \cite{fdm}. Write
+$\tau$ for the time step and $\nu=c\tau/h$ for the Courant number.
+
+\subsection{Leapfrog}
+Centred differences in time give
+\begin{equation}
+ u^{n+1}=2u^n-u^{n-1}+\tau^2c^2D_hu^n.
+\end{equation}
+For prescribed initial velocity $v^0$, initialise with
+$u^1=u^0+\tau v^0+\tfrac12\tau^2c^2D_hu^0$.
+The centred time difference has $O(\tau^2)$ truncation error
+for smooth solutions. For a Fourier mode with wavenumber $k$,
+the discrete spatial angular frequency is
+$\Omega_h(k)=2c|\sin(kh/2)|/h$. The leapfrog amplification factors
+satisfy $z+z^{-1}=2-(\tau\Omega_h)^2$. For nonzero modes with
+$0<\tau\Omega_h<2$, both factors lie on the unit circle and are distinct.
+The production runs use $\nu<1$. At the limiting Nyquist mode with
+$\nu=1$, the repeated root $z=-1$ permits linear growth for general
+start-up data. The stability tests use a high-frequency mode just below
+and above the predicted limit.
+
+\subsection{Classical RK4}
+With $v=u_t$, define $Y=(u,v)^\mathsf{T}$ and
+$F(Y)=(v,c^2D_hu)^\mathsf{T}$. Apply
+\begin{align}
+ K_1&=F(Y^n),&
+ K_2&=F(Y^n+\tfrac{\tau}{2}K_1),\\
+ K_3&=F(Y^n+\tfrac{\tau}{2}K_2),&
+ K_4&=F(Y^n+\tau K_3),\\
+ Y^{n+1}&=Y^n+\tfrac{\tau}{6}(K_1+2K_2+2K_3+K_4).
+\end{align}
+RK4 is fourth-order in time for the smooth semi-discrete system.
+For $R(z)=1+z+z^2/2+z^3/6+z^4/24$,
+$|R(iy)|^2=1+y^6(y^2-8)/576$. The oscillatory modes therefore
+satisfy the absolute-stability condition $\tau\Omega_h\le 2\sqrt{2}$.
+The grid-wide bound is $\nu\le\sqrt{2}$. Production runs use a strict margin.
+Mean-zero high-frequency modes test either side of the bound.
+
+\input{sections/analysis_details.tex}
+
+\input{sections/implementation_details.tex}
+
+\section{Verification design}\label{sec:verification}
+\subsection{Reference solutions and error norms}
+On a periodic interval of length $P$, choose $k=2\pi m/P$ for a
+nonzero integer $m$. The exact travelling wave is
+$u(x,t)=\cos(kx-ckt)$ for spatial convergence, with $v(x,0)=ck\sin(kx)$.
+The spatial study uses small $\tau$ and repeats every run at half that step.
+For temporal convergence, a fixed grid is compared against the exact
+semi-discrete travelling mode
+$u_j(t)=\cos(kx_j-\Omega_h t)$, initialised with
+$v_j(0)=\Omega_h\sin(kx_j)$ for $k>0$. This isolates the time integrator
+from the spatial dispersion of the stencil.
+
+Errors at a common final time are measured using
+$E_h=(h\sum_j |u_j-u_{\mathrm{ref},j}|^2)^{1/2}$, counting each periodic
+node once. On successive halvings, estimate order as
+$\log_2(E_{\rm coarse}/E_{\rm fine})$. Expected spatial order is two
+for both methods. Expected temporal orders are two for leapfrog and
+four for RK4. Temporal orders use resolutions with errors above round-off.
+
+The finite-source study measures numerical error in the receiver trace and its threshold crossing. The same spatial stencil and time updates serve the benchmarks and the event, with periodic or Dirichlet boundary treatment as specified. All reported numerical tables are generated by the single reproduction entry point.
+\section{Results}\label{sec:results}
+\input{sections/evidence.tex}
+\section{Interpretation and limitations}\label{sec:interpretation}
+The nominal setup meets the requested two-minute criterion for one sampled sustained run at one station. A comparable change in width, location or effective depth can move the pick into a different minute. The archive uses fitted tides, and the detector's search window was selected after inspection. Neither the finite source geometry nor its amplitude follows uniquely from this observation. Uniform depth, symmetric uplift, simultaneous release and the single propagation direction also constrain the first-wave shape. The magnitude is a published retrospective replay input. The experiment is not evidence of an operational pre-arrival issue time.
+\section{Reproducibility and AI claim audit}\label{sec:reproducibility}
+\input{sections/reproducibility.tex}
+
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/conclusions_details.tex}
+
+\section{References}
+\begingroup
+\let\SavedSection\section
+\def\section*#1{}
+\begin{thebibliography}{99}
+\let\section\SavedSection
+\bibitem{noaa} NOAA National Centers for Environmental Information.
+\emph{March 11, 2011 DART Data}.
+\url{https://www.ngdc.noaa.gov/hazard/dart/2011honshu_dart.html}.
+\bibitem{nctr} NOAA Center for Tsunami Research.
+\emph{Tohoku (East Coast of Honshu) Tsunami, March 11, 2011}.
+\url{https://nctr.pmel.noaa.gov/honshu20110311/}.
+\bibitem{tang} L. Tang et al.
+Direct energy estimation of the 2011 Japan tsunami using deep-ocean
+pressure measurements. \emph{Journal of Geophysical Research: Oceans},
+117, C08008, 2012. DOI: \href{https://doi.org/10.1029/2011JC007635}{10.1029/2011JC007635}.
+\bibitem{ptwc} NOAA Pacific Tsunami Warning Center. International bulletin no.~1, 05:55 UTC, 11 March 2011. \href{https://highboldtage.wordpress.com/2011/03/10/7-9-earthquake-offshore-honshu-japan/}{Archived bulletin text}. S. A. Weinstein et al., \href{https://ftp.soest.hawaii.edu/ptwc/AGU_2011_Stu_et_al\%20FINAL.pdf}{PTWC response chronology}.
+\bibitem{melgar} D. Melgar et al. Rapid modeling of the 2011 Mw 9.0 Tohoku-oki earthquake with seismogeodesy. \emph{Geophysical Research Letters}, 2013. DOI: \href{https://doi.org/10.1002/grl.50590}{10.1002/grl.50590}.
+\bibitem{crack} B. P. Allmann and P. M. Shearer. Spatial and temporal stress drop variations in small earthquakes near Parkfield, California. \emph{JGR}, 2007. DOI: \href{https://doi.org/10.1029/2006JB004395}{10.1029/2006JB004395}.
+\bibitem{stress} B. P. Allmann and P. M. Shearer. Global variations of stress drop for moderate to large earthquakes. \emph{JGR}, 2009. DOI: \href{https://doi.org/10.1029/2008JB005821}{10.1029/2008JB005821}.
+\bibitem{fdm} H. P. Langtangen and S. Linge.
+\emph{Finite Difference Computing with PDEs: A Modern Software Approach}.
+Springer, 2017. DOI: \href{https://doi.org/10.1007/978-3-319-55456-3}{10.1007/978-3-319-55456-3}.
+\bibitem{ammon} C. J. Ammon, T. Lay, H. Kanamori and M. Cleveland.
+A rupture model of the 2011 off the Pacific coast of Tohoku Earthquake.
+\emph{Earth, Planets and Space}, 63, 693--696, 2011.
+DOI: \href{https://doi.org/10.5047/eps.2011.05.015}{10.5047/eps.2011.05.015}.
+\bibitem{numpy} C. R. Harris et al.
+Array programming with NumPy. \emph{Nature}, 585, 357--362, 2020.
+DOI: \href{https://doi.org/10.1038/s41586-020-2649-2}{10.1038/s41586-020-2649-2}.
+\bibitem{matplotlib} J. D. Hunter.
+Matplotlib: A 2D graphics environment.
+\emph{Computing in Science \& Engineering}, 9(3), 90--95, 2007.
+DOI: \href{https://doi.org/10.1109/MCSE.2007.55}{10.1109/MCSE.2007.55}.
+\bibitem{etopo} NOAA National Centers for Environmental Information.
+\emph{ETOPO 2022 Global Relief Model}, 60 arc-second ice-surface grid.
+\url{https://www.ncei.noaa.gov/products/etopo-global-relief-model}.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section{Appendix}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\appendix
+\section{Individual Contribution Statements}\label{app:ics}
+\input{sections/ics/suning_peng.tex}
+\clearpage
+\input{sections/ics/kainan_zhao.tex}
+\clearpage
+\input{sections/ics/rengerile_na.tex}
+
+\clearpage
+\section{Additional derivations and results}\label{app:additional}
+\input{sections/supplementary_details.tex}
+\clearpage
+\input{sections/team_review.tex}
+\clearpage
+\input{sections/question_evolution.tex}
+
+\clearpage
+\section{Team AI use log and claim audit}\label{app:ai}
+\input{sections/claim_audit.tex}
+\end{document}
