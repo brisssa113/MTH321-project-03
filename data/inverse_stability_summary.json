@@ -1,0 +1,9 @@
+{
+  "total_cases": 192,
+  "reference_cases": 8,
+  "fully_audited_cases": 16,
+  "perturbation_cases": 96,
+  "total_optimizations": 2128,
+  "converged_optimizations": 2128,
+  "elapsed_seconds": 134.32000439998228
+}

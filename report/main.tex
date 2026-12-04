@@ -50,7 +50,7 @@ One-Dimensional Wave Model\\for the 2011 Tohoku Tsunami\par}
 Kainan Zhao 2362073\par\vspace{3mm}Rengerile Na 2359838\par}
 \vspace{12mm}\includegraphics[height=65mm]{xjtlu_logo.png}\par\vfill
 {\large Xi'an Jiaotong--Liverpool University\\School of Mathematics and Physics\par}
-\vspace{3mm}{\large 3 December 2026\par}
+\vspace{3mm}{\large 4 December 2026\par}
 \end{titlepage}\hypersetup{pageanchor=true}\setcounter{page}{1}
 \clearpage
 \phantomsection
@@ -102,6 +102,13 @@ nonnegativity and identifiability arguments. The mathematical results are
 classical or elementary consequences adapted to this experiment, rather than
 new general numerical-analysis theorems.
 
+The inverse analysis also exploits the source's separable amplitude structure.
+A constrained variable-projection implementation is checked against analytic
+joint optimisation, multiple initialisations and population searches. A
+conditional amplitude-stability proof and controlled bound, prior and data
+perturbations distinguish reproducible computation from dependence on the
+chosen model and observations.
+
 \section{Observations and evaluation protocol}\label{sec:data}
 \subsection{Archived observations}
 The final NOAA event catalogue gives 05:46:23 UTC, $38.322^\circ$N,
@@ -134,7 +141,8 @@ Station & Latitude ($^\circ$N) & Longitude ($^\circ$E) & Depth (m) & Distance (k
 \end{table}
 
 \subsection{Calibration and evaluation separation}\label{sec:protocol}
-Only the twenty minute samples at 21418 in 06:08--06:27 UTC enter calibration.
+The reference calibration uses only the twenty minute samples at 21418 in
+06:08--06:27 UTC.
 The twenty-three samples in 06:28--06:50 form a temporal evaluation block.
 Stations 21401 and 21413 are excluded from fitting. Their evaluation windows
 are the constant-depth pulse-centre transit plus or minus 25 minutes, rounded
@@ -147,6 +155,64 @@ freezes the source family, bounds, interval, loss, two starting values and
 detector. The previously inspected 21418 record and detector make its later
 block an exploratory time holdout. The two new stations provide a stronger
 transfer challenge; they do not establish operational validity.
+
+Three controlled experiments retain the original twenty-sample calibration block,
+source bounds, two starting values, release time and regularisation weight.
+They add a zero-anomaly benchmark, independent refitting on three spatial
+grids, and a crossed source--depth comparison. These are exploratory analyses
+of previously inspected records. Primary scores use the existing 500 m forward
+grid. The inverse-grid and crossed experiments use a common 250 m forward grid.
+For the station-window sensitivity check, the nominal half-width is changed
+from 25 to 15 and 35 minutes around the same prescribed centre transit. All
+models and the zero-anomaly benchmark are scored on identical valid timestamps
+within each window, without time shifts or amplitude rescaling.
+
+Two further experiments vary the regularisation strength and the amount of
+training data separately. The first retains 06:08--06:27 and tests
+$\lambda\in\{0,10^{-4},10^{-3},10^{-2},10^{-1},1\}\ \mathrm{m^2}$, with
+the original 06:28--06:50 temporal evaluation block. The second fixes
+$\lambda=10^{-3}\ \mathrm{m^2}$ and ends training at 06:21, 06:24, 06:27
+or 06:30, giving 14, 17, 20 or 23 observations. Every duration case is
+evaluated on the same twenty observations in 06:31--06:50, strictly after
+all four training blocks. Both experiments retain the two fifty-observation
+station windows. Thus changing the training endpoint does not silently change
+the forecast target. Their temporal scores belong to different evaluation
+blocks and must be compared within each experiment.
+
+All four calibrated families are independently fitted for each setting on a
+500 m exact semidiscrete grid and propagated on the same 250 m grid. Bounds,
+prior, starts and release remain fixed. This gives forty reported cases and
+thirty-six distinct fits, because the reference setting occurs in both
+experiments. These are exploratory follow-ups of inspected observations.
+Every setting is reported, without selecting a new regularisation weight on
+the scored stations. Sections~\ref{sec:regularisation-sensitivity}
+and~\ref{sec:duration-sensitivity} interpret the results.
+
+The completed inverse audit adds twenty-four-start joint and separable
+searches, plus a finite-budget differential-evolution search, for each family
+and each of the four training endpoints. Its further controlled cases vary
+only one negative-amplitude bound or prior, fix amplitudes for profile
+calculations, or perturb training data. The bound values are 6, 8, 12 and
+16 m; the prior centres are 0, 2 and 4 m at weights $10^{-3}$ and
+$10^{-1}\ \mathrm{m^2}$. Parameter scales remain fixed when bounds change.
+Six reproducible perturbation directions have RMS 0.005 or 0.02 m at each
+of the eight 06:27 and 06:30 reference fits. They are deterministic stress
+scenarios, without a sampling-distribution interpretation. Each stress case
+uses four starts; other bound, prior and profile cases use twelve. All
+initialisations, termination records and scenario scores are retained.
+Section~\ref{sec:inverse-audit} reports the numerical audit. Its sensitivity
+comparisons use exact 500 m semidiscrete maps; all eight selected reference
+sources also receive independent 250 m time-stepping checks. The earlier
+two-start calculations remain explicitly identified controls.
+
+Two final controlled experiments distinguish source-region assumptions and
+model discrepancy. Three positive depth continuations retain the measured
+forward transects, and twelve actual-record fits compare fixed versus refitted
+sources. Eight synthetic controls cross known constant/variable generators
+with both fitted families, with zero or 0.01 m noise. Their separate full-wave
+calibration uses 06:08--06:45 at 21418; event calibration windows remain
+unchanged. Settings, raw elevations, all optimisation attempts and evaluation
+signals are archived with the \texttt{source\_structure\_*} records.
 
 Arrival means the first positive run above $\delta=5s$ spanning 120 seconds.
 Search begins at 06:06:23 UTC. Missing data, a failed exceedance or a gap longer
@@ -335,7 +401,7 @@ The objective is
  J(\theta)=\sum_{i\in\mathcal T}[\eta_h(t_i;\theta)-y_i]^2
  +\lambda\|D^{-1}(\theta-\theta_0)\|_2^2,
 \end{equation}
-where $\lambda=10^{-3}\ \mathrm{m^2}$,
+where the reference fit uses $\lambda=10^{-3}\ \mathrm{m^2}$,
 $\theta_0=(4,2,60,60,60)$ and $D=\operatorname{diag}(8,8,160,160,160)$
 in stored units. Only active parameters enter the positive-family penalty.
 Regularisation and singular-value diagnostics address sensitivity
@@ -351,6 +417,80 @@ reoptimises the remaining parameters. Profile methods expose shallow
 directions \citep{raue}; this deterministic SSE profile has no confidence-level
 interpretation.
 
+For the follow-up experiments, let $z=D^{-1}(\theta-\theta_0)$ on active
+parameters and let $G$ be the data Jacobian with respect to $z$. A linearisation
+of the residual $r$ gives the unconstrained local normal equations
+\begin{equation}\label{eq:ridge-normal}
+ (G^{\mathsf T}G+\lambda I)\Delta z
+ =-G^{\mathsf T}r-\lambda z.
+\end{equation}
+This follows by differentiating
+$\|r+G\Delta z\|^2+\lambda\|z+\Delta z\|^2$.
+In a singular direction with data singular value $s_j$, the coefficient
+matrix has eigenvalue $s_j^2+\lambda$. Regularisation therefore controls
+directions with little data sensitivity, but supplies information from the
+declared prior. It penalises distance from $A_-=2$ m, rather than distance
+from zero. Equation~\eqref{eq:ridge-normal} is a local unconstrained
+calculation; bound-active fits satisfy constrained optimality conditions.
+
+The reported effective data rank counts singular values satisfying
+$s_j>10^{-6}s_1$ after the same column scaling. Penalty rows are excluded.
+The rank is conditional on the fitted source, sampling block and numerical
+threshold. It measures local data sensitivity in the ambient active parameter
+space, including directions restricted by a bound. Full rank alone does not
+establish global uniqueness, useful parameter precision or physical validity.
+
+\subsubsection{Separable inversion and conditional stability}\label{sec:separable-method}
+The source is linear in its amplitudes. Write $a=(A_+,A_-)$ and
+$\phi=(d,w_+,w_-)$ for the signed family. At fixed $\phi$, the receiver
+matrix gives a two-column design $B(\phi)$ and the objective becomes
+\begin{equation}\label{eq:separable}
+ F(a,\phi)=\|B(\phi)a-y\|^2
+ +\lambda\|D_a^{-1}(a-a_0)\|^2
+ +\lambda\|D_\phi^{-1}(\phi-\phi_0)\|^2.
+\end{equation}
+Eliminating linear parameters is the variable-projection principle
+\citep{golubpereyra}. Here the amplitudes also satisfy finite box constraints.
+The implementation enumerates free, lower-bound and upper-bound states,
+solves least squares on each feasible face and keeps the smallest objective.
+There are at most nine faces for a signed source and three for a positive
+source. Each free-face least-squares solve uses a singular-value factorisation.
+The outer search then has three geometry variables for signed sources and
+two for positive sources, rather than five and three jointly fitted variables.
+
+\begin{proposition}[Unique and stable amplitude inversion at fixed geometry]
+\label{prop:amplitude-stability}
+Fix the geometry, prior, positive diagonal scale $D_a$, a nonempty finite closed
+amplitude box and $\lambda>0$. The amplitude minimiser in
+Equation~\eqref{eq:separable} exists and is unique. For two data vectors
+$y$ and $\widetilde y$, their minimisers satisfy
+\begin{equation}\label{eq:amplitude-bound}
+ \|D_a^{-1}(\widetilde a-a)\|
+ \le \frac{\|\widetilde y-y\|}{2\sqrt\lambda}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $u=D_a^{-1}(a-a_0)$, $C=BD_a$ and $v=y-Ba_0$.
+The transformed feasible set is convex and compact. The Hessian of
+$\|Cu-v\|^2+\lambda\|u\|^2$ is
+$2(C^{\mathsf T}C+\lambda I)\succeq2\lambda I$, giving existence and
+uniqueness. Adding the two constrained first-order variational inequalities,
+with $\Delta u=\widetilde u-u$ and $\Delta y=\widetilde y-y$, gives
+\[
+ \|C\Delta u\|^2+\lambda\|\Delta u\|^2
+ \le\langle C\Delta u,\Delta y\rangle.
+\]
+If $b=\|\Delta y\|$ and $q=\|C\Delta u\|$, then
+$\lambda\|\Delta u\|^2\le qb-q^2\le b^2/4$, proving the bound.
+\end{proof}
+This is a conditional amplitude result. It does not assert uniqueness or
+the same bound when the geometry, prior or amplitude box also changes.
+The outer problem remains nonlinear and nonconvex. Its numerical reliability
+is tested separately using analytic joint derivatives, variable projection,
+multiple starts and an independent population search. Within each amplitude
+active set, the reduced residual derivative includes the implicit response of
+the free amplitudes; it is checked against centred differences.
+
 \subsection{Norms and observables}
 Spatial errors use $\|e\|_{2,h}=(h\sum_j e_j^2)^{1/2}$ and the node maximum.
 RMS equals this norm on the unit periodic interval. Event RMSE and MAE average
@@ -358,6 +498,21 @@ over the stated observed timestamps, in metres. Arrival residual is model
 minus observation, without later phase alignment. An exact continuous crossing,
 its interpolated numerical approximation, a sampled run start and its
 confirmation are distinct observables.
+
+Define the zero-anomaly benchmark by $p_i^{(0)}=0$ relative to the same
+pre-event station background used for the observed anomaly $y_i$. Its error is
+$E_0=(M^{-1}\sum_i y_i^2)^{1/2}$. In addition to RMSE and MAE, report
+\begin{equation}
+ \mathrm{NRMSE}=\frac{\mathrm{RMSE}}{E_0},\qquad
+ S=1-\frac{\sum_i(p_i-y_i)^2}{\sum_i y_i^2}
+  =1-\mathrm{NRMSE}^2.
+\end{equation}
+Positive $S$ indicates improvement over the zero-anomaly benchmark, while
+negative $S$ indicates greater squared error. The window-extremum diagnostics compare the largest and smallest values in the declared
+window, together with their timestamps. These window extrema may belong to
+different oscillations as the window changes. The earliest timestamp is used
+when an extremum is tied. For the zero series, all values are equal, so its
+extremum timestamps carry no physical timing information.
 
 \section{Stability, convergence and observable error}
 \label{sec:theory-extension}
@@ -1455,6 +1610,79 @@ Station & Model & Region & RMSE (m) & MAE (m) & Min (m)\\
 \end{adjustbox}
 \end{table}
 
+\subsection{Baseline-relative waveform skill}
+Table~\ref{tab:planaskill} and Figure~\ref{fig:planaskill} compare held-out
+scores against the zero-anomaly benchmark. At station 21401, $D_+$ has RMSE 0.2694 m, compared with 0.2226 m
+for zero anomaly, giving $S=-0.465$. At 21413 the corresponding errors are
+0.3020 m and 0.2697 m, giving $S=-0.254$. Thus the improvement over $B_0$
+coexists with negative skill at both transferred stations. At 21418, the
+positive constant-depth fit has essentially zero skill on the later block,
+and the signed variable-depth fit has $S=-36.703$. Successful training
+therefore provides limited evidence for waveform prediction outside that block.
+
+The largest positive values of $D_+$ exceed the observed window crests by
+1.056 m at 21401 and 1.084 m at 21413. Their times are one and two minutes
+early, respectively. These diagnostics distinguish fairly close crest timing
+from the remaining amplitude discrepancy. The window-sensitivity experiment
+in Figure~\ref{fig:planawindows} retains negative station skill for every
+tested source--path model at nominal durations of 30, 50 and 70 minutes.
+For $D_+$, skill ranges from $-0.469$ to $-0.456$ at 21401 and from
+$-0.261$ to $-0.253$ at 21413. The zero-relative failure is consequently
+robust to these three window choices.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out waveform scores against the zero-anomaly benchmark on identical timestamps. Forward simulations use 500 m spacing. The near-zero skill of $C_+$ in the later 21418 block rounds to zero at the displayed precision.}\label{tab:planaskill}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllrr}
+\toprule
+Station & Region & Model & RMSE (m) & NRMSE & Skill\\
+\midrule
+21418 & time holdout & Zero & 0.2502 & 1.000 & +0.000\\
+21418 & time holdout & B0 & 0.6517 & 2.605 & -5.785\\
+21418 & time holdout & C+ & 0.2502 & 1.000 & -0.000\\
+21418 & time holdout & D+ & 0.2736 & 1.094 & -0.196\\
+21418 & time holdout & Cpm & 0.2672 & 1.068 & -0.140\\
+21418 & time holdout & Dpm & 1.5363 & 6.140 & -36.703\\
+21401 & station holdout & Zero & 0.2226 & 1.000 & +0.000\\
+21401 & station holdout & B0 & 0.8086 & 3.633 & -12.197\\
+21401 & station holdout & C+ & 0.2810 & 1.262 & -0.593\\
+21401 & station holdout & D+ & 0.2694 & 1.210 & -0.465\\
+21401 & station holdout & Cpm & 0.3328 & 1.495 & -1.235\\
+21401 & station holdout & Dpm & 1.1803 & 5.303 & -27.117\\
+21413 & station holdout & Zero & 0.2697 & 1.000 & +0.000\\
+21413 & station holdout & B0 & 0.6817 & 2.528 & -5.390\\
+21413 & station holdout & C+ & 0.3643 & 1.351 & -0.825\\
+21413 & station holdout & D+ & 0.3020 & 1.120 & -0.254\\
+21413 & station holdout & Cpm & 0.4342 & 1.610 & -1.593\\
+21413 & station holdout & Dpm & 1.0569 & 3.919 & -14.362\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{plan_a_skill}
+\caption{Held-out skill relative to zero anomaly on the original evaluation
+windows, using the 500 m forward grid. The symmetric-log horizontal scale
+resolves both small and large negative values, with a linear interval of
+$[-0.1,0.1]$. Labels give the actual skill values. The zero benchmark has
+$S=0$ by definition.}
+\label{fig:planaskill}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{plan_a_window_sensitivity}
+\caption{Sensitivity of station RMSE to the nominal evaluation duration.
+The windows have half-widths of 15, 25 and 35 minutes around the same
+constant-depth centre transit and contain 30, 50 and 70 valid minute samples.
+The source parameters remain fixed. Every tested model has larger RMSE than
+zero anomaly on each of these station windows.}
+\label{fig:planawindows}
+\end{figure}
+
 \subsection{Station transfer and visual comparison}
 
 Figure~\ref{fig:comparison} is the central transfer comparison, showing the
@@ -1463,8 +1691,9 @@ The remaining families are all scored in Table~\ref{tab:eventscore}. The positiv
 variable-depth family reduces RMSE from \TransferOneBase{} to
 \TransferOneDepthPositive{} m at 21401 and from \TransferTwoBase{} to
 \TransferTwoDepthPositive{} m at 21413. These reductions are relative to
-the prescribed baseline; comparison with \Cp\ in Table~\ref{tab:eventscore}
-isolates the further effect of bathymetry after source fitting. The signed
+the prescribed baseline. Both the source and depth differ between the fitted
+families. Section~\ref{sec:crossed-attribution} evaluates their separate
+and interacting effects using fixed-source comparisons. The signed
 variable-depth fit gives \TransferOneDepthSigned{} and
 \TransferTwoDepthSigned{} m at the two stations and does not transfer well.
 
@@ -1499,6 +1728,78 @@ Station & Observed start & Observed confirmation & B0 & C$\pm$ & D$\pm$\\
 \end{tabular}
 \end{adjustbox}
 \end{table}
+
+\subsection{Crossed source--depth attribution}\label{sec:crossed-attribution}
+Let $\theta_C$ and $\theta_D$ denote sources calibrated with constant and
+variable depth, respectively, at the original 1000 m fitting resolution.
+Evaluate all four combinations $C(\theta_C)$, $C(\theta_D)$,
+$D(\theta_C)$ and $D(\theta_D)$ on the same 250 m forward grid.
+For each evaluation block let $E$ be its unshifted RMSE. The identity
+\begin{align}
+ E(D,\theta_D)-E(C,\theta_C)
+ &=\bigl[E(D,\theta_C)-E(C,\theta_C)\bigr]\nonumber\\
+ &\quad+\bigl[E(D,\theta_D)-E(D,\theta_C)\bigr]
+\end{align}
+separates the depth change at a fixed constant-depth source from refitting
+under variable-depth propagation. This attribution follows the stated order
+of changes. The additional difference
+\begin{equation}
+ I=\bigl[E(D,\theta_D)-E(C,\theta_D)\bigr]
+   -\bigl[E(D,\theta_C)-E(C,\theta_C)\bigr]
+\end{equation}
+measures how the depth effect depends on which source is held fixed.
+
+Table~\ref{tab:planacross} and Figure~\ref{fig:planacross} display the crossed
+results. For positive sources at 21401, the sequence
+$C(\theta_C)\to D(\theta_C)\to D(\theta_D)$ changes RMSE from
+0.2810 to 0.2954 to 0.2695 m. Switching depth at fixed source increases
+error by 0.0144 m, while refitting decreases it by 0.0258 m. The total
+improvement of 0.0114 m therefore depends on the refitted source. At 21413,
+the sequence 0.3644, 0.3251 and 0.3019 m gives error reductions of
+0.0393 m from the depth change and 0.0233 m from refitting.
+
+The signed-source result is more diagnostic. At 21413,
+$C(\theta_C)$, $D(\theta_C)$ and $D(\theta_D)$ have errors
+0.4343, 0.3159 and 1.0569 m. Variable-depth propagation improves this
+constant-depth-fitted source, while the source refitted under variable depth
+has much greater error. The latter source also gives RMSE 1.2553 m under
+constant-depth propagation. A similar persistence of large error occurs at
+21401. These crossed results associate the failed extension with the selected
+signed source as well as with propagation. They motivate examining partial-record
+source constraints, regularisation and source--path compensation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Crossed source--depth RMSE in metres on the common 250 m evaluation grid. $C$ and $D$ select propagation, while $\theta_C$ and $\theta_D$ select sources fitted with constant or variable depth. Each row uses identical observation timestamps.}\label{tab:planacross}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Station & Region & Family & $C(\theta_C)$ & $C(\theta_D)$ & $D(\theta_C)$ & $D(\theta_D)$\\
+\midrule
+21418 & train & positive & 0.3322 & 0.3478 & 0.3693 & 0.3583\\
+21418 & time holdout & positive & 0.2502 & 0.2502 & 0.2787 & 0.2736\\
+21401 & station holdout & positive & 0.2810 & 0.2684 & 0.2954 & 0.2695\\
+21413 & station holdout & positive & 0.3644 & 0.3429 & 0.3251 & 0.3019\\
+21418 & train & signed & 0.2873 & 0.8537 & 0.3625 & 0.2934\\
+21418 & time holdout & signed & 0.2672 & 1.4401 & 0.2761 & 1.5363\\
+21401 & station holdout & signed & 0.3328 & 1.2104 & 0.3587 & 1.1803\\
+21413 & station holdout & signed & 0.4343 & 1.2553 & 0.3159 & 1.0569\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{plan_a_cross}
+\caption{Crossed source--depth evaluation at 250 m. Rows within each matrix
+select the propagation model. Columns select sources fitted with constant
+or variable depth. The top panels use positive sources and the bottom panels
+use signed sources. The 21418 panels show its later time holdout. Cell values
+are unshifted RMSE in metres on identical timestamps. All source parameters
+are fitted using only the original 21418 training block.}
+\label{fig:planacross}
+\end{figure}
 
 \subsection{Numerical separation and synthetic inverse check}
 Table~\ref{tab:eventresolution} compares the event integrators and spatial
@@ -1544,6 +1845,65 @@ Station & Model & LF--RK4, 500 m & LF 500--250 m\\
 \end{adjustbox}
 \end{table}
 
+\subsubsection{Independent inverse-grid refinement}
+Each fitted family is recalibrated independently at $h=2000$, 1000 and 500 m
+using its exact semidiscrete receiver map and the same objective, starts and
+training samples. Every fitted source is then advanced on the common 250 m
+grid. This separates the effect of the fitting discretisation from changes in
+the evaluation grid. Relative to the 500 m fit, parameter changes are measured
+by $\max_j|\theta_j(h)-\theta_j(500)|/D_j$, with the same parameter scales
+$D_j$ as in the inverse objective.
+
+Table~\ref{tab:planainverse} and Figure~\ref{fig:planainverse} show modest
+parameter changes and stable station error rankings over the tested grids. From the 1000 m fit to the 500 m fit,
+the largest RMSE change across all training and held-out blocks is 0.00436 m.
+The largest pointwise prediction change over those blocks is 0.0368 m, which
+also shows why stability of an aggregate score alone cannot certify a
+millimetre-scale threshold. The negative amplitude of $D_{\pm}$ remains at
+8 m for all three fitting grids. Its station RMSE remains approximately
+1.18 m at 21401 and 1.06 m at 21413, whereas $D_+$ remains near 0.27 m and
+0.30 m. The persistent failure of the signed family therefore survives this
+inverse-grid refinement. The experiment supplies finite-grid stability evidence
+for the reported ranking. Uniqueness of the recovered source and an
+asymptotic convergence rate require additional analysis.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Independent refitting and evaluation on a common 250 m grid. Parameter and maximum pointwise trace changes are relative to the 500 m fit. The maximum trace change is taken over the declared training and held-out blocks.}\label{tab:planainverse}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Model & Fit $h$ (m) & Scaled $\theta$ change & Trace change (m) & 21401 RMSE & 21413 RMSE & Bound active\\
+\midrule
+C+ & 2000 & 7.347e-03 & 5.568e-02 & 0.2824 & 0.3668 & no\\
+C+ & 1000 & 1.175e-03 & 1.489e-02 & 0.2810 & 0.3644 & no\\
+C+ & 500 & 0.000e+00 & 0.000e+00 & 0.2807 & 0.3634 & no\\
+D+ & 2000 & 7.229e-03 & 4.247e-02 & 0.2725 & 0.3058 & no\\
+D+ & 1000 & 2.889e-03 & 2.757e-02 & 0.2695 & 0.3019 & no\\
+D+ & 500 & 0.000e+00 & 0.000e+00 & 0.2691 & 0.3014 & no\\
+Cpm & 2000 & 1.268e-02 & 5.690e-02 & 0.3325 & 0.4350 & no\\
+Cpm & 1000 & 6.710e-03 & 1.263e-02 & 0.3328 & 0.4343 & no\\
+Cpm & 500 & 0.000e+00 & 0.000e+00 & 0.3337 & 0.4348 & no\\
+Dpm & 2000 & 7.691e-03 & 3.398e-02 & 1.1872 & 1.0640 & yes\\
+Dpm & 1000 & 3.617e-03 & 3.678e-02 & 1.1803 & 1.0569 & yes\\
+Dpm & 500 & 0.000e+00 & 0.000e+00 & 1.1835 & 1.0598 & yes\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{plan_a_inverse_grid}
+\caption{Independent source refitting on 2000, 1000 and 500 m grids. Top left,
+scaled parameter change from the 500 m fit. Top right, data-only training SSE
+on each fitting grid. Bottom panels, station RMSE after every source is
+evaluated on the same 250 m forward grid. The zero parameter change at
+500 m is fixed by the reference definition.}
+\label{fig:planainverse}
+\end{figure}
+
+\subsubsection{Synthetic inverse validation}
 For an independent synthetic inverse check, generate continuum constant-depth
 observations analytically from $\theta=(4,1.8,60,55,45)$ and add
 independent normal noise of standard deviation 0.01 m with fixed seed
@@ -1572,6 +1932,538 @@ $w_-$ & 45.000 & 44.453 & -1.22\%\\
 \end{adjustbox}
 \end{table}
 
+\subsection{Regularisation sensitivity}\label{sec:regularisation-sensitivity}
+The regularisation sweep isolates whether the reference penalty materially
+controls the large negative lobe. Table~\ref{tab:regularisation-sensitivity}
+reports both signed families; Figure~\ref{fig:regularisation-sensitivity}
+includes the positive controls. The grid here is 500 m for fitting and 250 m
+for evaluation, so its reference values differ slightly from the original
+1000 m fits. All thirty-six distinct fits across the two sensitivity
+experiments meet the solver's stopping criteria within the original limit of
+250 evaluations per start. This establishes successful numerical termination,
+without a global-optimality or small-parameter-uncertainty claim.
+
+For \Ds, $A_-=8$ m for $\lambda=0,10^{-4},10^{-3}$ and $10^{-2}$.
+At the reference weight, the data SSE is $1.7211\ \mathrm{m^2}$ and the
+penalty is $0.000612\ \mathrm{m^2}$, only $0.0355\%$ of the total objective.
+Removing this small penalty barely changes the fit or its failed transfer.
+At $\lambda=0.1$ and $1\ \mathrm{m^2}$, the amplitude leaves the bound,
+falling to 7.004 and 4.335 m. Between the reference weight and
+$1\ \mathrm{m^2}$, training RMSE rises from 0.2934 to 0.3027 m, while
+temporal RMSE falls from 1.5407 to 0.7834 m. The corresponding station
+errors fall from 1.1835 to 0.6743 m at 21401 and from 1.0598 to 0.5829 m
+at 21413. The larger penalty suppresses an extreme extrapolation at a
+modest cost in training fit; these changes do not validate the resulting
+deformation as a physical source.
+
+\Cs\ is less sensitive over this sweep. Its negative amplitude changes
+from 1.821 to 1.855 m and its temporal RMSE from about 0.270 to 0.274 m.
+Increasing the weight draws parameters toward the declared prior, so it need
+not reduce every amplitude or every prediction error. The positive-family
+control curves also change little. Every one of the twenty-four settings
+has negative skill at both transfer stations, including the stronger-penalty
+\Ds\ cases. Thus penalty choice contributes to the most severe signed-source
+failure, but this sweep does not resolve the cross-station limitation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Regularisation sweep for signed sources. All errors are RMSE in metres. Training uses 06:08--06:27; the 21418 evaluation block is 06:28--06:50. Station windows are unchanged. The bound column refers to $A_-=8$ m. All rows have effective data rank $5/5$. Weights are in $\mathrm{m^2}$. The positive-family controls and full diagnostics are saved with the experiment.}\label{tab:regularisation-sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrl}
+\toprule
+Model & $\lambda$ & $A_-$ & Train & 21418 & 21401 & 21413 & Bound\\
+\midrule
+\Cs & $0$ & 1.821 & 0.287 & 0.270 & 0.334 & 0.435 & no\\
+\Ds & $0$ & 8.000 & 0.293 & 1.541 & 1.183 & 1.060 & yes\\
+\Cs & $10^{-4}$ & 1.821 & 0.287 & 0.270 & 0.334 & 0.435 & no\\
+\Ds & $10^{-4}$ & 8.000 & 0.293 & 1.541 & 1.183 & 1.060 & yes\\
+\Cs & $10^{-3}$ & 1.821 & 0.287 & 0.270 & 0.334 & 0.435 & no\\
+\Ds & $10^{-3}$ & 8.000 & 0.293 & 1.541 & 1.183 & 1.060 & yes\\
+\Cs & $10^{-2}$ & 1.821 & 0.287 & 0.270 & 0.334 & 0.435 & no\\
+\Ds & $10^{-2}$ & 8.000 & 0.293 & 1.541 & 1.183 & 1.060 & yes\\
+\Cs & $10^{-1}$ & 1.825 & 0.287 & 0.270 & 0.334 & 0.435 & no\\
+\Ds & $10^{-1}$ & 7.004 & 0.294 & 1.338 & 1.046 & 0.930 & no\\
+\Cs & $1$ & 1.855 & 0.287 & 0.274 & 0.336 & 0.437 & no\\
+\Ds & $1$ & 4.335 & 0.303 & 0.783 & 0.674 & 0.583 & no\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{source_sensitivity_regularization}
+\caption{Regularisation sensitivity with a fixed twenty-observation training
+block. Top left, negative amplitudes of the signed families and their 8 m
+upper bound. Other panels, all four families evaluated at 21418 in
+06:28--06:50 and at the two stations in their original fifty-observation
+windows. Dotted horizontal lines show zero-anomaly RMSE in the corresponding
+block. The horizontal scale is linear from zero to $10^{-4}$ and logarithmic
+above it. Sources are fitted at 500 m and evaluated at 250 m.}
+\label{fig:regularisation-sensitivity}
+\end{figure}
+
+
+\subsection{Training duration and source information}\label{sec:duration-sensitivity}
+Table~\ref{tab:duration-sensitivity} and Figure~\ref{fig:duration-sensitivity}
+report the duration experiment after the full search audit in
+Section~\ref{sec:inverse-audit}. Every endpoint is evaluated on the same
+06:31--06:50 block, whose zero-anomaly RMSE is 0.2149 m. The earlier
+two-start calculations are retained as controls in the
+\texttt{source\_sensitivity\_*} records; the final audited comparisons use
+the \texttt{inverse\_stability\_*} records. Training RMSE involves different
+observations and sample counts, so it is not a fixed-data comparison.
+
+The broader search changes an important interpretation of the earliest
+record. With training ending at 06:21, both original signed two-start fits
+had effective data rank $3/5$, with negative amplitude and width at their
+prior values. The audit finds lower objectives with $A_-=8$ m and local
+rank $5/5$. Training RMSE falls from 0.1184 to 0.0787 m for \Cs\ and
+from 0.1605 to 0.1103 m for \Ds. The resulting common-block errors are
+1.2309 and 1.9636 m. Thus the earlier rank deficiency describes particular
+local fits, rather than every solution for that record. A smaller training
+objective and local full rank alone do not establish a reliable prediction.
+At 06:24, the selected signed fits still have effective rank $3/5$.
+
+At the two principal endpoints, the independent searches reproduce the
+reference fits. For \Ds, extending training from 06:27 to 06:30 changes
+$A_-$ from 8 to 2.541 m and common-block RMSE from 1.5967 to 0.4404 m.
+For \Cs, the corresponding errors are 0.1972 and 0.1842 m on the exact
+500 m evaluation grid. Independent 250 m time stepping gives 0.1973 and
+0.1841 m; the latter has skill $S=0.266$. These improvements are conditional
+on the family and available record. The four audited endpoints still show
+nonmonotone prediction quality.
+
+To separate sample count from the relative penalty weight, a second sweep
+uses $N^{-1}\sum r_i^2+\alpha\|z\|^2$, with
+$\alpha=10^{-3}/20\ \mathrm{m^2}$. This is equivalent to the summed loss
+with $\lambda_N=10^{-3}N/20\ \mathrm{m^2}$. The raw and normalised sweeps
+retain identical target timestamps. Across all four families, endpoints and
+three evaluation blocks, their RMSE difference is at most
+$1.42\times10^{-4}$ m. The principal duration effects therefore persist
+after this control. No endpoint or weight is selected from station scores.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Audited duration experiment for signed sources. Amplitudes and RMSE values are in metres. Raw training uses the summed-loss weight $10^{-3}\ \mathrm{m^2}$; later raw and normalised columns evaluate the same 06:31--06:50 block using exact 500 m maps. Normalised weights satisfy $\lambda_N=10^{-3}N/20\ \mathrm{m^2}$. Rank is the data-only effective rank at relative threshold $10^{-6}$ for the selected raw fit. All four families and station scores are retained in the CSV records.}\label{tab:duration-sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllllll}
+\toprule
+Model & End & $N$ & $A_-$ & Train & Later raw & Later norm. & Rank\\
+\midrule
+\Cs & 06:21 & 14 & 8.000 & 0.079 & 1.2309 & 1.2310 & 5/5\\
+\Cs & 06:24 & 17 & 1.997 & 0.267 & 0.2028 & 0.2029 & 3/5\\
+\Cs & 06:27 & 20 & 1.821 & 0.287 & 0.1972 & 0.1972 & 5/5\\
+\Cs & 06:30 & 23 & 0.949 & 0.289 & 0.1842 & 0.1842 & 5/5\\
+\Ds & 06:21 & 14 & 8.000 & 0.110 & 1.9636 & 1.9636 & 5/5\\
+\Ds & 06:24 & 17 & 2.000 & 0.260 & 0.2909 & 0.2909 & 3/5\\
+\Ds & 06:27 & 20 & 8.000 & 0.293 & 1.5967 & 1.5967 & 5/5\\
+\Ds & 06:30 & 23 & 2.541 & 0.305 & 0.4404 & 0.4404 & 5/5\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{inverse_stability_duration}
+\caption{Audited training-duration comparison for signed families. Solid
+curves retain $\lambda=10^{-3}\ \mathrm{m^2}$ in the summed loss; dashed
+curves retain the same average-loss weight by using
+$\lambda_N=10^{-3}N/20\ \mathrm{m^2}$. Top, negative amplitude; bottom,
+RMSE on the identical 06:31--06:50 block. Dotted lines mark the 8 m bound
+or the zero-anomaly RMSE. All curves use exact 500 m receiver maps. The
+normalised and raw curves almost coincide.}
+\label{fig:duration-sensitivity}
+\end{figure}
+
+\subsection{Completed inverse-stability audit}\label{sec:inverse-audit}
+The audit separates numerical optimisation reliability, sensitivity to imposed
+constraints, and sensitivity to input observations. It contains 192 declared
+cases, including 96 input-perturbation cases, and 2128 recorded optimisation
+runs. All local solves reach a solver stopping criterion; population-search
+budget termination is recorded separately. Every attempt is retained, and
+the selected fit minimises the converged training objective. Predictive
+accuracy is then assessed independently of that selection.
+
+\subsubsection{Independent algorithms and multiple starts}
+Joint optimisation uses the analytic source Jacobian. Variable projection
+uses the exact small amplitude solve and its differentiated residual from
+Section~\ref{sec:separable-method}. Both algorithms use the original two
+starts plus twenty-two Latin-hypercube starts, with fixed seed 20261204.
+Each family and endpoint also receives an independent differential-evolution
+search in the reduced geometry space, with population multiplier 10 and
+at most 100 generations, followed by local polishing. The stopping tolerances
+for the local solves match the reference tolerances, with a maximum of
+600 evaluations per start. All these searches use training data only.
+
+Table~\ref{tab:inverse-solvers} and Figure~\ref{fig:inverse-multistart}
+summarise the eight principal 06:27 and 06:30 fits. For every one, the
+best joint, projected and population-search objectives agree to a relative
+gap below $6\times10^{-11}$, using $\max(1,J_\star)$ as the denominator.
+Variable projection reaches the near-best objective in all 24 positive-family
+starts. For signed families its hit counts are 18--23 of 24, compared with
+7--17 for joint optimisation. The reduced formulation therefore improves
+the observed attraction to the best basin, although it does not eliminate
+all local minima. A numerical certificate of global optimality is not claimed.
+Indeed, at the shorter 06:21 \Cs\ case, one finite-budget population run
+misses the best basin recovered by both multistart local methods. This is why
+algorithm agreement and broad starts are used together.
+
+At the sixteen audited family--endpoint fits, analytic data Jacobians are
+checked against centred differences at scaled steps $10^{-5}$ and $10^{-6}$.
+The eight principal fits retain the same ranks at relative singular-value
+thresholds $10^{-4}$, $10^{-6}$ and $10^{-8}$; centred differences reproduce
+those ranks. The saved spectra and derivative errors distinguish numerical
+differentiation error from the local sensitivity of the inverse map.
+
+Among the attained converged solutions within $0.1\%$ of the best objective,
+the maximum pointwise prediction-envelope width over all eight principal
+cases and three evaluation blocks is $1.97\times10^{-5}$ m on the 500 m
+map. This measures agreement among the attained solutions, rather than a
+bound over every feasible near-optimal parameter vector. Independent 250 m
+time stepping changes their evaluation RMSE by at most $2.77\times10^{-4}$ m.
+Together, these checks make solver choice, initialisation and this grid change
+small compared with the observed model discrepancy at the principal fits.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Algorithm agreement at the eight principal fits. The objective $J_\star$ is in $\mathrm{m^2}$. A hit is a converged start with $J-J_\star\le10^{-6}\max(1,J_\star)$. Joint and variable-projection (VP) hit counts each use all 24 starts. Method gap is the maximum of the three algorithms' best objective gaps divided by $\max(1,J_\star)$; the third method is a separately initialised population search with local polishing.}\label{tab:inverse-solvers}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Model & End & $J_\star$ & Joint hits & VP hits & Method gap\\
+\midrule
+\Cp & 06:27 & 2.2032626 & 22/24 & 24/24 & $3.71\times10^{-12}$\\
+\Dp & 06:27 & 2.5652767 & 23/24 & 24/24 & $4.95\times10^{-11}$\\
+\Cs & 06:27 & 1.6454663 & 15/24 & 23/24 & $3.75\times10^{-12}$\\
+\Ds & 06:27 & 1.7217471 & 17/24 & 18/24 & $5.71\times10^{-11}$\\
+\Cp & 06:30 & 2.7199098 & 22/24 & 24/24 & $4.16\times10^{-12}$\\
+\Dp & 06:30 & 3.2668327 & 23/24 & 24/24 & $3.14\times10^{-11}$\\
+\Cs & 06:30 & 1.9226210 & 7/24 & 22/24 & $3.04\times10^{-11}$\\
+\Ds & 06:30 & 2.1415914 & 15/24 & 19/24 & $3.72\times10^{-12}$\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{inverse_stability_multistart}
+\caption{Objective gaps for all twenty-four starts of each local method at
+the two principal endpoints. Each curve is sorted independently by objective;
+its horizontal position does not pair starting points across curves. Values
+are $(J-J_\star)/\max(1,J_\star)$, floored at $10^{-12}$ only for display.
+The dotted line is the $10^{-6}$ near-best hit criterion. All objective
+values and starts are retained in the trial CSV; the separate population
+search contributes to the reference best objective.}
+\label{fig:inverse-multistart}
+\end{figure}
+
+\subsubsection{Constraint sensitivity and amplitude profiles}
+Table~\ref{tab:inverse-bounds} and Figure~\ref{fig:inverse-constraints}
+test the amplitude box and prior separately. For \Cs, the fitted negative
+amplitudes remain 1.8210 m at 06:27 and 0.9491 m at 06:30 for upper bounds
+6, 8, 12 and 16 m. For \Ds\ at 06:27, upper bounds 6 and 8 m are active;
+upper bounds 12 and 16 m instead give 8.4860 m, agreeing within
+$10^{-5}$ m. The large amplitude therefore reaches an interior plateau under
+the two enlarged boxes rather than increasing indefinitely with the tested
+bound. The objective falls only from 1.721747 to 1.720766
+$\mathrm{m^2}$ when the original 8 m restriction is relaxed. This is a
+constraint diagnostic, not an independent justification for that deformation.
+At 06:30, \Ds\ remains at 2.5412 m across all four bounds.
+
+Changing the negative-amplitude prior from 0 to 4 m at the reference weak
+weight changes the 06:30 fitted amplitude from 0.949106 to 0.949181 m
+for \Cs\ and from 2.540908 to 2.541526 m for \Ds. These small changes,
+together with the bound tests, support amplitude robustness of the later fit
+within this parameterisation. At the stronger weight $0.1\ \mathrm{m^2}$,
+the 06:27 \Ds\ amplitude varies from 6.658 to 7.391 m with the prior.
+Prior sensitivity and input-data sensitivity are consequently distinct
+questions and should not be inferred from one another.
+
+Figure~\ref{fig:inverse-profiles} fixes $A_-$ at nine declared values and
+reoptimises the nuisance parameters with twelve starts. The unrestricted
+best-fit point is also shown. These computed profiles distinguish the
+interior amplitude minima of \Cs, the original bound-active 06:27 \Ds\
+fit, and the later interior \Ds\ fit. They are deterministic objective
+profiles at the tested amplitudes, with no likelihood or confidence-level
+interpretation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fitted negative amplitude in metres as its upper bound changes. Only the bound changes within a row; the reference weight remains $10^{-3}\ \mathrm{m^2}$. Each additional bound uses twelve projected starts. The unrestricted 12 m and 16 m cases provide a check on whether an interior amplitude plateau is reached within the tested boxes.}\label{tab:inverse-bounds}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Model & End & 6 m & 8 m & 12 m & 16 m\\
+\midrule
+\Cs & 06:27 & 1.8210 & 1.8210 & 1.8210 & 1.8210\\
+\Ds & 06:27 & 6.0000 & 8.0000 & 8.4860 & 8.4860\\
+\Cs & 06:30 & 0.9491 & 0.9491 & 0.9491 & 0.9491\\
+\Ds & 06:30 & 2.5412 & 2.5412 & 2.5412 & 2.5412\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{inverse_stability_constraints}
+\caption{One-factor constraint experiments for the two signed families.
+Top, only the negative-amplitude upper bound changes; the dotted diagonal
+marks equality of fitted amplitude and bound. Bottom, only the negative
+prior centre changes at each of two declared weights. Solid and dashed
+curves distinguish training through 06:27 and 06:30. All other source bounds,
+parameter scales, data and numerical grids are retained.}
+\label{fig:inverse-constraints}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{inverse_stability_profiles}
+\caption{Computed negative-amplitude profiles at the reference weak weight.
+The ordinate is the excess penalised objective divided by training sample
+count. Each fixed-amplitude point uses twelve starts for the nuisance
+geometry. The unrestricted best-fit amplitude is included at zero excess and
+marked by a faint vertical line. Lines join the computed points for display;
+they do not constitute a confidence region or a continuous global profile.}
+\label{fig:inverse-profiles}
+\end{figure}
+
+\subsubsection{Perturbed observations and predictive stability}
+For each principal source, six fixed random directions are normalised to
+unit RMS and multiplied by 0.005 or 0.02 m. Both levels use the same
+directions, making their response comparable. The entire geometry and
+amplitude vector is refitted with four starts per perturbation, including
+the unperturbed best fit. Bounds, prior and regularisation remain fixed.
+Table~\ref{tab:inverse-input} and Figure~\ref{fig:inverse-input}
+report maxima over all six directions, rather than selected perturbations.
+
+At 0.02 m input RMS, the largest scaled parameter-vector change among all
+eight principal cases is $\|D^{-1}\Delta\theta\|=0.01719$. The largest
+RMS change of the common later trace is 0.02797 m, for the 06:27 \Ds\
+fit; the 06:30 value is 0.02605 m. For \Cs, the corresponding maxima
+are 0.00604 and 0.00400 m. At 0.005 m input RMS, the largest common-block
+trace change is 0.00640 m. The approximately fourfold response as the
+perturbation level increases fourfold is consistent with local numerical
+stability in these tested directions. The perturbations exceed the archived
+pre-event MAD scale, but they are imposed stresses rather than draws from
+an established observation-error model. The results do not give confidence
+intervals or a universal nonlinear perturbation bound.
+
+Proposition~\ref{prop:amplitude-stability} supplies a rigorous guarantee for
+the inner amplitude problem at fixed geometry. The multistart and stress
+experiments supply empirical evidence for the full fitted source under the
+declared conditions. They show that the principal fitted solutions can be
+computed reproducibly and respond moderately to the stated input changes.
+The remaining large station errors therefore cannot be explained by the
+observed solver disagreement or these tested perturbations. All eight selected
+principal sources still have negative skill at both transfer stations on the
+250 m evaluation grid. Numerical stability of a conditional inverse solution
+and predictive adequacy of its source--path model are separate findings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Maximum response over six declared perturbation directions at each input RMS level. The $\Delta z$ columns give $\|D^{-1}\Delta\theta\|$, which is dimensionless; $\Delta p$ gives the RMS change of the common later prediction in metres. Full geometry and amplitudes are refitted for every scenario. All scores use the exact 500 m semidiscrete map.}\label{tab:inverse-input}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllll}
+\toprule
+Model & End & $\Delta z$, 5 mm & $\Delta z$, 20 mm & $\Delta p$, 5 mm & $\Delta p$, 20 mm\\
+\midrule
+\Cp & 06:27 & 0.00147 & 0.00589 & $2.49\times10^{-6}$ & $8.34\times10^{-6}$\\
+\Dp & 06:27 & 0.00223 & 0.00815 & 0.00013 & 0.00050\\
+\Cs & 06:27 & 0.00160 & 0.00639 & 0.00150 & 0.00604\\
+\Ds & 06:27 & 0.00346 & 0.01513 & 0.00640 & 0.02797\\
+\Cp & 06:30 & 0.00119 & 0.00473 & $2.16\times10^{-6}$ & $7.06\times10^{-6}$\\
+\Dp & 06:30 & 0.00182 & 0.00853 & 0.00013 & 0.00059\\
+\Cs & 06:30 & 0.00189 & 0.00750 & 0.00100 & 0.00400\\
+\Ds & 06:30 & 0.00420 & 0.01719 & 0.00635 & 0.02605\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{inverse_stability_perturbations}
+\caption{Full-source refitting under imposed training-data perturbations.
+Columns show the two input RMS levels. Top, maximum
+$\|D^{-1}\Delta\theta\|$ over six directions. Bottom, maximum RMS change
+of the predicted 06:31--06:50 trace over the same directions. Comparisons
+use the exact 500 m semidiscrete receiver, with the unperturbed fit as
+reference. Labels specify the source family and training endpoint. The
+bars are finite stress-test maxima, not uncertainty intervals.}
+\label{fig:inverse-input}
+\end{figure}
+
+
+\subsection{Source-region continuation and geographic scope}\label{sec:source-continuation}
+The measured forward transects do not determine the coefficient behind the
+source centre. This is a different question from moving the remote numerical
+boundary. A new subset of the same ETOPO product \citep{etopo,erddap}
+covers $35$--$42^\circ$N and $138$--$143.5^\circ$E, with the same
+$0.1^\circ$ sampling as the archived forward grid. Extending each great circle
+backward and sampling at 1 km spacing first encounters nonpositive interpolated
+depth at approximately 169, 233 and 146 km for routes to 21418, 21401 and
+21413. These are coarse-grid geographic diagnostics, not surveyed shoreline
+positions. At $x=-100$ km the depths are about 342, 534 and 401 m, compared
+with $H(0)=1660$ m. Thus the flat continuation is an explicit approximation;
+inserting all backward topography into a positive-depth wave solver would
+also cross land. The raw elevations are retained without clipping.
+
+To isolate coefficient sensitivity without introducing an unverified shoreline
+scheme, compare three positive continuation scenarios. For $x<0$, set
+\[
+ H_\kappa(x)=H(0)\{1+(\kappa-1)[3u^2-2u^3]\},\qquad
+ u=\min(-x/100\,000,1),\quad \kappa\in\{1/4,1,2\}.
+\]
+For $x\ge0$, retain the archived measured transect exactly. The shallow
+asymptote is comparable to the independently sampled depths at $-100$ km;
+the deeper scenario is a declared stress case. These coefficients are
+controlled ocean-only scenarios, not reconstructions through the coastal
+terrain. They remain positive and preserve the conservative flux and energy
+arguments. No depth is fitted to a station trace.
+
+For each coefficient, independently fit the positive and signed variable-depth
+families through 06:27 and 06:30. All twelve cases retain the source box,
+prior, weight and search methods from the completed audit. Each has twenty-four
+joint starts, twenty-four projected starts and one population search with
+polishing. Sources are fitted at 500 m. A crossed comparison then holds the
+flat-continuation source fixed or refits it under the new coefficient.
+Scores use exact 500 m maps on the common 06:31--06:50 block and original
+station windows. Independent 250 m time stepping checks every refitted case
+at all three receivers; the maximum pointwise difference is 0.0090 m.
+
+Table~\ref{tab:source-continuation} gives all six signed-source cases, and
+Figure~\ref{fig:source-continuation} shows the declared 06:27 comparison.
+The positive control's training RMSE changes by less than $10^{-5}$ m across
+the coefficient scenarios at each endpoint. The 06:27 signed fit remains
+at the 8 m amplitude bound in all three scenarios. At 06:30 the negative
+amplitude ranges from 2.367 to 2.682 m, while the common-block RMSE ranges
+from 0.397 to 0.480 m. Hence numerical repeatability under a fixed
+coefficient coexists with systematic dependence on source-region assumptions.
+Refitting does not uniformly improve the held-out score. Every refitted
+family still has greater RMSE than zero anomaly at both transfer stations.
+The continuation test quantifies a contributor to source--path uncertainty
+without removing the observed cross-station limitation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Signed-source continuation controls. All amplitudes and errors are in metres. Factor is $\kappa$. At 21418, fixed and refit columns use the same 06:31--06:50 block. Fixed retains the source fitted with $\kappa=1$; refit recalibrates only on the declared training samples. Station columns use the original fifty-sample windows. All comparisons use exact 500 m receiver maps; positive controls and independent fine-grid checks are archived.}\label{tab:source-continuation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Factor & End & $A_-$ & 21418 fixed & 21418 refit & 21401 refit & 21413 refit\\
+\midrule
+0.25 & 06:27 & 8.000 & 1.710 & 1.710 & 1.251 & 1.131\\
+0.25 & 06:30 & 2.682 & 0.449 & 0.480 & 0.465 & 0.404\\
+1 & 06:27 & 8.000 & 1.597 & 1.597 & 1.183 & 1.060\\
+1 & 06:30 & 2.541 & 0.440 & 0.440 & 0.441 & 0.377\\
+2 & 06:27 & 8.000 & 1.515 & 1.515 & 1.127 & 1.013\\
+2 & 06:30 & 2.367 & 0.429 & 0.397 & 0.407 & 0.354\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{source_structure_continuation}
+\caption{Source-region coefficient controls and their waveform consequences.
+Left, the three positive depth scenarios on the 21418 route, identical on
+$x\ge0$. Other panels, signed sources refitted through 06:27 and propagated
+without time shifts or amplitude rescaling. Receiver 21413 is excluded from
+fitting. The full display provides context; scores use the declared common
+later block or original station window. No scenario is selected by its
+evaluation score.}
+\label{fig:source-continuation}
+\end{figure}
+
+\subsection{Known-truth model-discrepancy controls}\label{sec:model-discrepancy}
+The previous synthetic recovery check uses a correctly specified model. The
+new experiment crosses two generating families with two fitted families.
+Both generators use the known signed source
+$\theta_\mathrm{true}=(4,1.8,60,55,45)$, in the stored metre/kilometre
+units. Family $C$ uses the route's constant-depth equation; family $D$ uses
+the archived variable-depth equation with its reference flat continuation.
+These are prescribed mathematical truths, not inferred event deformations.
+The constant-depth generator is the continuum d'Alembert solution. The
+variable-depth generator uses the conservative solver with RK4 at 125 m;
+comparison with 250 m changes the sampled traces by at most 0.00232 m.
+Neither generator uses the 500 m inverse discretisation.
+
+For each generator, fit both assumed families to the same 38 minute samples
+at 21418 in 06:08--06:45, covering both lobes. The longer synthetic calibration
+is chosen to reduce confounding with the partial-record problem; it does not
+replace the event protocol. Evaluate the fitted sources at the original two
+fifty-sample station windows. Repeat with no added noise and with independent
+Gaussian noise of standard deviation 0.01 m. A fixed seed determines one
+realisation per station, shared between generators and competing fits.
+All eight declared cases are retained, with the same source bounds,
+regularisation, multistart and population-search budgets. Transfer predictions
+use independent 250 m time stepping. They are compared with the known
+noise-free signals, so the displayed transfer error isolates reconstruction
+and propagation error; noisy-data errors are also archived.
+
+Table~\ref{tab:model-discrepancy} reports the complete crossed experiment.
+Parameter bias means $\|D^{-1}(\widehat\theta-\theta_\mathrm{true})\|$.
+Without noise, correctly specified fits give bias below $1.6\times10^{-4}$
+and transfer RMSE below 0.00030 m. With 0.01 m noise, their scaled biases
+are about 0.0044 and station errors remain below 0.0045 m. Assuming the
+wrong propagation family instead gives bias 0.868--1.000 and transfer RMSE
+about 0.161--0.269 m in the noisy controls. Similar discrepancies persist
+without noise. They are much larger than the generator-refinement differences.
+
+Figure~\ref{fig:model-discrepancy} compares every noisy generator--fit pairing
+at the calibration receiver and station 21413. In this experiment the wrong
+family is already distinguishable in calibration, with training RMSE
+0.153--0.214 m. It therefore demonstrates systematic model discrepancy,
+rather than a hidden failure behind an excellent training fit. The reciprocal
+controls show that the advantage belongs to matching the generating equation;
+neither fitted family is universally superior. Together with the real-data
+audit, this supports separating verified inversion from assumptions about the
+physical source and path. It does not identify a unique missing mechanism
+in the 2011 event.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All eight synthetic generator--fit controls. $C$ and $D$ denote constant and variable depth. Noise standard deviation $\sigma$ and all RMSE values are in metres; scaled parameter bias is dimensionless. Training scores compare against the calibration observations on the fitting grid; station scores compare independent 250 m predictions against the noise-free truth. Matching and mismatched equations use identical observations and search budgets.}\label{tab:model-discrepancy}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lllllll}
+\toprule
+Truth & Fit & $\sigma$ & Scaled bias & Train obs. & 21401 truth & 21413 truth\\
+\midrule
+C & C & 0.00 & 0.0001 & 0.0007 & 0.0002 & 0.0002\\
+C & D & 0.00 & 0.9980 & 0.1529 & 0.1606 & 0.2587\\
+C & C & 0.01 & 0.0044 & 0.0091 & 0.0043 & 0.0042\\
+C & D & 0.01 & 0.9996 & 0.1566 & 0.1611 & 0.2577\\
+D & C & 0.00 & 0.8678 & 0.2117 & 0.1922 & 0.2661\\
+D & D & 0.00 & 0.0002 & 0.0003 & 0.0003 & 0.0001\\
+D & C & 0.01 & 0.8675 & 0.2139 & 0.1934 & 0.2692\\
+D & D & 0.01 & 0.0044 & 0.0088 & 0.0044 & 0.0042\\
+\bottomrule
+\end{tabular}
+
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{source_structure_synthetic}
+\caption{Known-truth crossed-model experiment with 0.01 m calibration noise.
+Rows distinguish constant and variable generating families; columns distinguish
+the calibration receiver and the station excluded from fitting. Both competing
+fits use the same observations, source class, loss and search budget. Curves
+are evaluated against the noise-free generating signal using 250 m time
+stepping. Both zero-noise and noisy controls, including station 21401, appear
+in Table~\ref{tab:model-discrepancy} and the archived records.}
+\label{fig:model-discrepancy}
+\end{figure}
+
 \FloatBarrier
 \section{Discussion and limitations}\label{sec:discussion}
 The baseline's sampled onset agreement coexists with a structural waveform
@@ -1582,15 +2474,31 @@ entire wave is observed. The bound-active variable-depth signed fit illustrates
 this distinction directly. The observations support a diagnosis of source--path
 confounding, rather than a uniquely recovered physical deformation.
 
-Independent bathymetry improves the transfer errors of the fitted positive
-family in this experiment, but it changes travel time, impedance and the
-source-region propagation together. Endpoint continuation is especially
-uncertain behind the source centre. The data do not separate these effects
-from omitted two-dimensional spreading and refraction. Event-source studies
-use far richer geometries and observations \citep{fujii,satake,hossen}, while
-adaptive multidimensional shallow-water codes address propagation geometry
-\citep{levequetsunami,geoclaw}. Our one-dimensional ablation identifies useful
-questions for such models without reproducing their physical completeness.
+The crossed experiment shows that bathymetry and source recalibration have
+station-dependent effects. For positive sources at 21401, the overall
+improvement requires refitting, while the depth change alone increases the error
+at the constant-depth-fitted source. At 21413 both changes improve the
+positive-family score. The best reference station-transfer family still has
+negative skill relative to zero anomaly. The signed source fitted with
+variable depth also retains large errors when propagated with constant depth.
+Together with its active amplitude bound and its persistence under inverse-grid
+refinement, this supports further investigation of source--path compensation.
+Endpoint continuation behind the source, limited training duration, omitted
+spreading and refraction remain possible contributors. The present experiments
+quantify controlled model comparisons conditional on these assumptions.
+
+The continuation controls quantify the effect of the unmeasured source
+region while preserving all forward transects. They retain the main
+cross-station finding, but show that the later negative amplitude changes
+with that coefficient assumption. The independent geographic check also
+limits an ocean-only interpretation of backward transects. In the synthetic
+crossed-model controls, the same inversion recovers known sources accurately
+when the propagation equation matches, while an incorrect equation produces
+large systematic bias even without noise. This is a controlled explanation
+of how model discrepancy differs from numerical failure, rather than a
+unique attribution of the event residuals.
+
+Event-source studies use richer geometries and observations \citep{fujii,satake,hossen}, while adaptive multidimensional shallow-water codes address propagation geometry \citep{levequetsunami,geoclaw}.
 
 Three uncertainties remain separate. Discretisation uncertainty is measured
 against exact or manufactured waves and refined receiver traces. Observation
@@ -1602,11 +2510,26 @@ from a probability model, so their variation is not combined into a confidence
 interval. Local singular values and profiles also do not quantify all these
 uncertainties.
 
-All fitted sources are selected using one short training block and two starts.
-The regularisation weight and finite bounds are declared, not optimised on the
-new stations. Performance may change with training duration or source family.
-The current experiment should not be extended by increasing a bound only to
-make a scored station fit. A separate, labelled experiment would be required.
+The completed inverse audit resolves the principal numerical questions within
+the declared family. The small amplitude subproblem has a unique conditional
+solution and a proved perturbation bound. Independent algorithms reproduce
+the principal objective minima, while the reduced formulation increases the
+frequency of reaching their best basins. Full-source perturbation responses
+are modest in the tested directions. The later signed amplitudes are also
+insensitive to the tested weak prior and upper bounds. Conversely, the 06:27
+variable-depth amplitude is truncated by the original box and reaches an
+interior plateau only when that box is enlarged. Stability under a fixed box
+does not establish that the box or source model is physically correct.
+
+The duration reanalysis also corrects an inference that would follow from the
+two-start controls alone. At 06:21 a wider search finds a lower-objective,
+full-rank signed source; at 06:24 the selected signed fits retain weak-data
+directions. Rank therefore depends on both record and fitted geometry. The
+normalised-loss control shows that the main duration differences persist
+after correcting the relative penalty weight. No regularisation, source bound
+or endpoint is selected using station scores. These checks close the stated
+numerical audit; alternative source families, independent event-generation data and
+multidimensional propagation address a different question of model adequacy.
 The most decisive next measurement would constrain the initial signed
 deformation or near-source velocity independently of the arrival record.
 It would distinguish a genuine negative source lobe from a compensating
@@ -1622,17 +2545,40 @@ with minute sampling and a waveform RMSE around 1.083 m.
 
 A nonnegative constant-depth zero-velocity source cannot reproduce negative
 observations, and one threshold time cannot identify source width and depth
-simultaneously. Bounded signed calibration improves the training record but
-does not uniformly improve temporal or station transfer. The positive
-variable-depth fit gives the best station-transfer RMSE among the tested
-families, while the signed variable-depth fit fails through an excessive
-late negative wave. These outcomes support incremental model discrimination
-with independent evaluation, rather than choosing complexity from training
-agreement alone.
+simultaneously. Source calibration, independently refined inverse grids and
+crossed source--depth comparisons separate several contributors to waveform
+discrepancy. The constant-depth signed family achieves positive skill on the
+common later block at 21418, while all eight principal fitted sources retain
+negative skill at both transfer stations. Conditional temporal prediction
+therefore does not establish station transfer.
+
+The inverse audit adds a separable constrained solver, a unique-amplitude
+stability result, independent multistart and population searches, and controlled
+constraint and data perturbations. At the principal endpoints, the three
+algorithms' best objectives agree within $6\times10^{-11}$ relative gap.
+Changing the input record by 0.02 m RMS in the declared directions gives a
+maximum common-block prediction change below 0.028 m, with constraints and
+prior fixed. The later signed amplitudes remain stable over the tested
+negative-amplitude bounds and weak priors; the shorter variable-depth fit
+reveals a mild objective truncation at 8 m and an interior plateau near
+8.486 m when that constraint is relaxed. Loss normalisation preserves the
+principal duration effects. These results establish reproducible, conditionally
+stable numerical inversion for the stated tests and distinguish it from the
+remaining physical source--path discrepancy.
+
+The final source-continuation and known-truth controls strengthen this
+separation. The station-transfer limitation persists across the tested
+continuations. Correctly specified synthetic fits recover the known source
+and transfer to the other receivers with millimetre-scale errors, while
+mismatched equations retain much larger systematic errors.
+These controlled results support the numerical procedure within its declared
+model class and make its physical assumptions explicit.
 
 \clearpage
 \renewcommand{\bibsection}{\section{References}}
 \begin{thebibliography}{99}
+
+\bibitem{golubpereyra} G. H. Golub, V. Pereyra. The Differentiation of Pseudo-Inverses and Nonlinear Least Squares Problems Whose Variables Separate. \emph{SIAM Journal on Numerical Analysis} 10(2) (1973), 413--432. \href{https://doi.org/10.1137/0710036}{doi:10.1137/0710036}.
 
 \bibitem{dartprocessing} G. Mungov, M. Eblé, R. Bouchard. DART® Tsunameter Retrospective and Real-Time Data: A Reflection on 10 Years of Processing in Support of Tsunami Research and Operations. \emph{Pure and Applied Geophysics} 170 (2013), 1369-1384. \href{https://doi.org/10.1007/s00024-012-0477-5}{doi:10.1007/s00024-012-0477-5}.
 
@@ -1706,7 +2652,7 @@ agreement alone.
 
 \bibitem{noaa} NOAA National Centers for Environmental Information. March 11, 2011 DART Data. \url{https://www.ngdc.noaa.gov/hazard/dart/2011honshu_dart.html}. Accessed 3 December 2026.
 
-\bibitem{erddap} NOAA OceanWatch. ETOPO 2022, 60 arc-second global ice-surface grid. \url{https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_60s/index.html}. Accessed 3 December 2026.
+\bibitem{erddap} NOAA OceanWatch. ETOPO 2022, 60 arc-second global ice-surface grid. \url{https://oceanwatch.pifsc.noaa.gov/erddap/info/ETOPO_2022_v1_60s/index.html}. Accessed 3--4 December 2026.
 
 \end{thebibliography}
 \clearpage\appendix\section{Reproduction and evidence record}\label{app:reproduction}
@@ -1720,13 +2666,35 @@ python code/run_all.py
 \end{verbatim}
 The last command checks checksums, runs the baseline and extended experiments,
 and exports CSV, JSON, vector PDF figures, PNG previews and LaTeX tables to
-\texttt{code/results/}. It refreshes the sibling report's figures and generated
-tables when \texttt{main.tex} is present. The code-only archive writes all
-evidence into its own \texttt{results/} directory. Numerical values in the
-selected results and conclusions are exported macros, rather than manually
-transcribed values. Timings are remeasured and can differ by computer.
+\texttt{code/results/}. The additional controlled experiments also copy their
+data, tables and figures to the existing repository output folders, with PDF
+figures placed in \texttt{report/figures/}. The manuscript embeds the selected
+numerical macros and table bodies as a checked snapshot. Regenerated tables
+provide the comparison record for updating that snapshot. Timings are
+remeasured and can differ by computer.
 
-For Overleaf, upload the report ZIP, select \texttt{main.tex}, and choose
+Individual follow-up studies can be reproduced from the repository root with
+\begin{verbatim}
+python code/run_plan_a.py
+python code/run_source_sensitivity.py
+python code/run_inverse_stability.py
+python code/run_source_structure.py
+\end{verbatim}
+All four are included in the full runner. The follow-up calculations used
+Python 3.13.5, NumPy 2.1.3 and SciPy 1.15.3; their metadata records retain
+versions, seeds, input hashes and declared settings. The inverse and source
+structure protocols are archived in
+\path{data/inverse_stability_protocol.json} and
+\path{data/source_structure_protocol.json}. The original two-start results
+remain labelled controls. Final duration comparisons use the independently
+searched fits. Complete trial records, derivative checks, perturbation vectors,
+synthetic truth/noise signals and receiver scores are retained under the
+corresponding experiment prefixes. Compact tables are regenerated from those
+records. The additional raw ETOPO source-region subset and its source URL and
+checksum are archived in \texttt{code/data/}; the forward subset is unchanged.
+
+For Overleaf, upload \texttt{main.tex} and the \texttt{figures/} directory
+from the report folder, select \texttt{main.tex}, and choose
 XeLaTeX. The bibliography is an included, numbered \LaTeX{} source and needs
 no separate bibliography processor. All included figures and tables are
 referenced in the text. The report has no Python compile-time dependency.
@@ -1735,27 +2703,31 @@ Table~\ref{tab:evidenceindex} connects the report claims to their records.
 The base repository snapshot is commit
 \texttt{95505d9b7fa7e36b8dc27c67fe84ee17d366a111}. The completed package
 records its dependency versions and platform in
-\texttt{results/data/environment.json}. Thirty-five academic references,
-including twenty-seven journal articles, were matched to DOI registration
-metadata on 3 December 2026. Their authors, titles, years and links are
+\texttt{results/data/environment.json}. Thirty-six academic references,
+including twenty-eight journal articles, were matched to DOI registration
+metadata on 3--4 December 2026. Their authors, titles, years and links are
 archived in \texttt{reference\_audit.csv}; no unverified DOI is included.
 
-\begin{table}[H]\centering\small
+\begin{table}[H]\centering\footnotesize
 \caption{Reproduction evidence and corresponding experiment modules.}\label{tab:evidenceindex}
-\begin{tabular}{p{.31\linewidth}p{.61\linewidth}}\toprule
+\begin{tabular}{>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}}\toprule
 Evidence & Implementation and saved outputs\\\midrule
 Common time updates and flux operator & \texttt{wave\_solver.py}; stage-boundary, summation-by-parts and detector regressions in \texttt{tests/}\\
 Baseline verification & \texttt{benchmarks.py}; \texttt{convergence.csv}, \texttt{phase.csv}, \texttt{stability.csv}\\
 Original receiver and sampling & \texttt{arrival.py}, \texttt{experiments.py}; \texttt{grids.csv}, \texttt{rules.csv}, \texttt{waveforms.csv}\\
 Variable-coefficient verification & \texttt{extension\_verification.py}; \texttt{variable\_mms.csv}, \texttt{interface.csv}, \texttt{variable\_energy.csv}\\
+Additional controlled experiments & \texttt{plan\_a.py}\newline \texttt{plan\_a\_metrics.csv}\newline \texttt{plan\_a\_inverse\_scores.csv}\newline \texttt{plan\_a\_cross\_decomposition.csv}\\
+Regularisation and training duration & \texttt{source\_sensitivity.py}\newline \texttt{source\_sensitivity\_parameters.csv}\newline \texttt{source\_sensitivity\_scores.csv}\newline \texttt{source\_sensitivity\_fits.json}\\
+Completed inverse audit & \texttt{inverse\_solver.py}, \texttt{inverse\_stability.py}\newline \texttt{inverse\_stability\_trials.csv}\newline \texttt{inverse\_stability\_parameters.csv}\newline \texttt{inverse\_stability\_scores.csv}\newline \texttt{inverse\_stability\_perturbations.csv}\\
 Conditioned observable & \texttt{goal\_error.py}; \texttt{goal\_bound.csv}\\
 Calibration and station transfer & \texttt{extended\_models.py}, \texttt{event\_extension.py}; \texttt{fitted\_parameters.json}, \texttt{event\_scores.csv}, \texttt{transfer\_*.csv}\\
-Source and input traceability & \texttt{data/provenance.json}, \texttt{docs/experiment\_protocol.json}, \texttt{docs/reference\_audit.csv}\\\bottomrule
+Source and model-discrepancy controls & \texttt{source\_structure.py}\newline \texttt{source\_structure\_parameters.csv}\newline \texttt{source\_structure\_synthetic\_scores.csv}\newline \texttt{source\_structure\_protocol.json}\\
+Source and input traceability & \path{code/data/provenance.json}\newline \path{code/data/experiment_protocol.json}\newline \path{report/reference_audit.csv}\\\bottomrule
 \end{tabular}
 \end{table}
 
 \section{Question evolution and scope}\label{app:question}
-\begin{description}[style=nextline]
+\begin{description}[style=nextline,itemsep=3pt,topsep=3pt]
 \item[$Q_0$: initial question]
 Can constant-depth point-centre transit explain the tsunami arrival at 21418?
 \item[$Q_1$: after observable and source checks]
@@ -1768,20 +2740,17 @@ other stations after source calibration is frozen? The nonnegative source
 obstruction, profile sensitivity and failed signed transfer motivate this
 revision.
 \end{description}
-These are research-question revisions, not evidence of an external peer-review
-meeting. A historical tutorial peer challenge is not reconstructed here. The
-next decisive question is which independent source deformation or near-source
-measurement would constrain the signed lobe before later-wave observations
-become available. A narrower fallback remains the fully reproducible diagnosis
-of the verified constant-depth model and its conditioned threshold observable.
+These revisions document the research process without reconstructing a
+peer-review meeting. The controls distinguish data sensitivity from model
+assumptions. Independent source measurements remain needed for physical
+interpretation; the verified baseline provides a reproducible narrower scope.
 
+\enlargethispage{2\baselineskip}
 \section{Computational assistance and limitations of attribution}
-Computational assistance was used to extend the shared solver, retrieve and
-archive public data, generate the numerical evidence, check DOI metadata, and
-prepare the mathematical exposition and report sources. Numerical statements
-are supported by the saved experiments and explicit proofs. No individual
-contribution statement, personal sign-off or undocumented peer review is
-included. The group should retain the actual course-required formulation and
-review records with its submission materials.
+Computational assistance supported solver extensions, public-data archiving,
+experiments, DOI checks and report preparation. Saved calculations and explicit
+proofs support numerical claims. This document supplies no individual
+contribution statement, personal sign-off or undocumented peer review. The
+group should retain its actual course-required declarations and review records.
 
 \end{document}

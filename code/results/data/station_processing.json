@@ -1,0 +1,44 @@
+[
+  {
+    "station": 21418,
+    "window": [
+      22080,
+      24600
+    ],
+    "n": 43,
+    "background_m": -0.01617,
+    "MAD_scale_m": 0.0012009059999999998,
+    "distance_m": 511713.9293438884,
+    "observed_onset": 22320,
+    "observed_confirmation": 22440,
+    "max_gap_seconds": 60
+  },
+  {
+    "station": 21401,
+    "window": [
+      23640,
+      26580
+    ],
+    "n": 50,
+    "background_m": 0.0178,
+    "MAD_scale_m": 0.0016605119999999992,
+    "distance_m": 967410.9141199838,
+    "observed_onset": 24000,
+    "observed_confirmation": 24120,
+    "max_gap_seconds": 60
+  },
+  {
+    "station": 21413,
+    "window": [
+      24300,
+      27240
+    ],
+    "n": 50,
+    "background_m": 0.04406,
+    "MAD_scale_m": 0.0016456859999999997,
+    "distance_m": 1185643.6820460276,
+    "observed_onset": 25200,
+    "observed_confirmation": 25320,
+    "max_gap_seconds": 60
+  }
+]

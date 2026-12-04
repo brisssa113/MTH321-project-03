@@ -1,0 +1,2722 @@
+[
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 0.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 0,
+    "theta": [
+      3.7332606583750008,
+      0.0,
+      73.09688130286018,
+      46.88261886545173,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.1016240149766454,
+      "success": true,
+      "optimality": 3.96351594134666e-05,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        18.394811643760423,
+        10.525039482335695,
+        5.07008436880211
+      ],
+      "start_costs": [
+        1.10162401497827,
+        1.1016240149766454
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353333980563307,
+        18.394808360418317,
+        9.803952250792777
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.33190721820663155,
+    "data_SSE_m2": 2.203248029953291,
+    "penalty_m2": 0.0,
+    "penalty_fraction": 0.0,
+    "scaled_prior_distance": 0.12055437346873212,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 0.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 1,
+    "theta": [
+      3.695315171408863,
+      0.0,
+      70.07941257356606,
+      42.09297348531295,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2826293995724645,
+      "success": true,
+      "optimality": 4.335199467456496e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.5775766257692,
+        11.082102254297014,
+        4.783433034053665
+      ],
+      "start_costs": [
+        1.2826293995724645,
+        1.2826293996117453
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.2850105583229,
+        18.57441209351827,
+        10.310695074253186
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.35813815763926415,
+    "data_SSE_m2": 2.565258799144929,
+    "penalty_m2": 0.0,
+    "penalty_fraction": 0.0,
+    "scaled_prior_distance": 0.1339585544486543,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 0.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 2,
+    "theta": [
+      3.735540744911831,
+      1.8210104337137174,
+      73.036317561071,
+      46.82500909115112,
+      76.18959878126698
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8227205368253947,
+      "success": true,
+      "optimality": 1.0814105922382454e-05,
+      "nfev": 30,
+      "scaled_data_singular_values": [
+        19.033145255145442,
+        10.536305197147914,
+        5.068444602071233,
+        3.838716249737683,
+        1.3632204756445043
+      ],
+      "start_costs": [
+        0.8227205368263483,
+        0.8227205368253947
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.349450120019791,
+        3.281272369739304,
+        19.007761369852627,
+        9.817685412938644,
+        2.606412161318516
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28683105425065025,
+    "data_SSE_m2": 1.6454410736507894,
+    "penalty_m2": 0.0,
+    "penalty_fraction": 0.0,
+    "scaled_prior_distance": 0.1589048770437488,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 0.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 3,
+    "theta": [
+      3.736191166229942,
+      7.999999999999999,
+      70.38426697965906,
+      42.92928669598641,
+      88.92002624993027
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8605676007181959,
+      "success": true,
+      "optimality": 9.718982899969144e-05,
+      "nfev": 36,
+      "scaled_data_singular_values": [
+        21.904574182840054,
+        11.30535601435717,
+        6.524680688702945,
+        4.855122610380738,
+        0.34295038334787925
+      ],
+      "start_costs": [
+        0.860567600747909,
+        0.8605676007181959
+      ],
+      "at_bounds": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352510885997427,
+        0.9031717055265023,
+        21.538034046051596,
+        10.537122654957878,
+        7.602286186327324
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.2933543251288782,
+    "data_SSE_m2": 1.7211352014363919,
+    "penalty_m2": 0.0,
+    "penalty_fraction": 0.0,
+    "scaled_prior_distance": 0.7822106147208733,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": true,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 0.0001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 4,
+    "theta": [
+      3.7332609507198806,
+      0.0,
+      73.09687837868839,
+      46.8826280463255,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.1016247416483889,
+      "success": true,
+      "optimality": 3.988256787573759e-05,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        18.39481069770479,
+        10.525039077594055,
+        5.07008456213783
+      ],
+      "start_costs": [
+        1.1016247416500318,
+        1.1016247416483889
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353334607262762,
+        18.39480741431782,
+        9.803951510223834
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3319072182073301,
+    "data_SSE_m2": 2.203248029962565,
+    "penalty_m2": 1.4533342125060411e-06,
+    "penalty_fraction": 6.596321585567243e-07,
+    "scaled_prior_distance": 0.12055431193060002,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 0.0001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 5,
+    "theta": [
+      3.6953150642068024,
+      0.0,
+      70.07941579921261,
+      42.09299179116507,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2826302968217624,
+      "success": true,
+      "optimality": 4.325057781138145e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.577574440676823,
+        11.082103013238921,
+        4.783434608950584
+      ],
+      "start_costs": [
+        1.2826302968217624,
+        1.2826302968612264
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.285011995831412,
+        18.574409999556046,
+        10.310695579527211
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3581381576400579,
+    "data_SSE_m2": 2.565258799156299,
+    "penalty_m2": 1.794487226111017e-06,
+    "penalty_fraction": 6.99534086539819e-07,
+    "scaled_prior_distance": 0.13395847215129833,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 0.0001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 6,
+    "theta": [
+      3.7355405267054933,
+      1.8210054418094619,
+      73.0363217214268,
+      46.82501681758129,
+      76.18941610488659
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8227217993524636,
+      "success": true,
+      "optimality": 1.885701755008912e-05,
+      "nfev": 23,
+      "scaled_data_singular_values": [
+        19.033138976780233,
+        10.536303797319556,
+        5.06844480717807,
+        3.8387060221615803,
+        1.363212501992963
+      ],
+      "start_costs": [
+        0.8227217993524636,
+        0.822721799376907
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.349450665712607,
+        3.2812617806807904,
+        19.007755336452117,
+        9.817683664618956,
+        2.6064044071856753
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28683105425053235,
+    "data_SSE_m2": 1.6454410736494365,
+    "penalty_m2": 2.525055490818496e-06,
+    "penalty_fraction": 1.5345743195366168e-06,
+    "scaled_prior_distance": 0.15890423187626238,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 0.0001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 7,
+    "theta": [
+      3.7362027522623977,
+      7.999999999999999,
+      70.38434650240812,
+      42.92905105965892,
+      88.92010580726269
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8605981934031609,
+      "success": true,
+      "optimality": 8.241060284341479e-05,
+      "nfev": 31,
+      "scaled_data_singular_values": [
+        21.904646670554897,
+        11.305376827339147,
+        6.5246834535006455,
+        4.8551086869345035,
+        0.3429496384721079
+      ],
+      "start_costs": [
+        0.8605981934374987,
+        0.8605981934031609
+      ],
+      "at_bounds": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.0001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352492048626523,
+        0.9031702317338586,
+        21.538113121998855,
+        10.537147559766678,
+        7.60227681074423
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.2933543251270929,
+    "data_SSE_m2": 1.7211352014154429,
+    "penalty_m2": 6.118539087919783e-05,
+    "penalty_fraction": 3.5548175297257774e-05,
+    "scaled_prior_distance": 0.7822109106832877,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": true,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 8,
+    "theta": [
+      3.7332635582570197,
+      0.0,
+      73.09685216633578,
+      46.88271188289249,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.1016312816620246,
+      "success": true,
+      "optimality": 4.211452661143721e-05,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        18.394802119453104,
+        10.525034724656342,
+        5.0700867333277255
+      ],
+      "start_costs": [
+        1.1016312816637313,
+        1.1016312816620246
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353340272155496,
+        18.394798835548205,
+        9.803944289848106
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3319072182189169,
+    "data_SSE_m2": 2.2032480301163946,
+    "penalty_m2": 1.4533207654513545e-05,
+    "penalty_fraction": 6.596221392963433e-06,
+    "scaled_prior_distance": 0.12055375421161112,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 9,
+    "theta": [
+      3.695314242965842,
+      0.0,
+      70.07944557797785,
+      42.09315662816597,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2826383720158474,
+      "success": true,
+      "optimality": 4.326298535866041e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.577555211431307,
+        11.08211084471009,
+        4.783448628678245
+      ],
+      "start_costs": [
+        1.2826383720158474,
+        1.282638372055533
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.285025231248645,
+        18.574391617433243,
+        10.310700901307184
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3581381576541913,
+    "data_SSE_m2": 2.565258799358768,
+    "penalty_m2": 1.7944672926507997e-05,
+    "penalty_fraction": 6.99521911944105e-06,
+    "scaled_prior_distance": 0.13395772813282553,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 10,
+    "theta": [
+      3.735542696997714,
+      1.8210480061836045,
+      73.03623928403884,
+      46.825113722779236,
+      76.18862648287572
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8227331618066984,
+      "success": true,
+      "optimality": 1.844166352660936e-05,
+      "nfev": 25,
+      "scaled_data_singular_values": [
+        19.03315727604015,
+        10.536296120089881,
+        5.0684463452509965,
+        3.8387094608408154,
+        1.3632157158544553
+      ],
+      "start_costs": [
+        0.8227331618066984,
+        0.8227331618770304
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.349457229291467,
+        3.28122760077089,
+        19.00777216803725,
+        9.817671975307634,
+        2.6064650603212987
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28683105432439443,
+    "data_SSE_m2": 1.6454410744968746,
+    "penalty_m2": 2.5249116522317387e-05,
+    "penalty_fraction": 1.5344657110253737e-05,
+    "scaled_prior_distance": 0.1588997058597573,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 11,
+    "theta": [
+      3.736208755296534,
+      7.999999999999999,
+      70.38422250501563,
+      42.92901286757714,
+      88.91960074342272
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.860873527250289,
+      "success": true,
+      "optimality": 8.69879369586185e-05,
+      "nfev": 30,
+      "scaled_data_singular_values": [
+        21.904648138983106,
+        11.305373625829514,
+        6.524675699196363,
+        4.855103026355594,
+        0.34294402133144664
+      ],
+      "start_costs": [
+        0.8608735272699453,
+        0.860873527250289
+      ],
+      "at_bounds": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352488720338744,
+        0.903155808714308,
+        21.538119639740774,
+        10.537141163824252,
+        7.602260651361764
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.29335432516259713,
+    "data_SSE_m2": 1.7211352018320554,
+    "penalty_m2": 0.0006118526685226904,
+    "penalty_fraction": 0.00035536733861302796,
+    "scaled_prior_distance": 0.7822101178856551,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": true,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 0.01,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 12,
+    "theta": [
+      3.7332997157611647,
+      0.0,
+      73.09665877614589,
+      46.883296598738326,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.10169667861825,
+      "success": true,
+      "optimality": 4.3351793311258514e-05,
+      "nfev": 17,
+      "scaled_data_singular_values": [
+        18.3948300412471,
+        10.525046699845605,
+        5.070105798621543
+      ],
+      "start_costs": [
+        1.101696678619313,
+        1.10169667861825
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.01,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353379931750757,
+        18.39482675352467,
+        9.803941311541658
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.33190721867295736,
+    "data_SSE_m2": 2.203248036144367,
+    "penalty_m2": 0.00014532109213308544,
+    "penalty_fraction": 6.595331317298125e-05,
+    "scaled_prior_distance": 0.12054919831051779,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 0.01,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 13,
+    "theta": [
+      3.6953059482646653,
+      0.0,
+      70.07974299482994,
+      42.094804683701156,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2827191190218847,
+      "success": true,
+      "optimality": 4.3120242159634414e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.57736335475111,
+        11.08218779322117,
+        4.78358864997506
+      ],
+      "start_costs": [
+        1.2827191190218847,
+        1.2827191190637721
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.01,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.2851574828335,
+        18.57420821666565,
+        10.310752659761182
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.35813815848338704,
+    "data_SSE_m2": 2.565258811237433,
+    "penalty_m2": 0.00017942680633663722,
+    "penalty_fraction": 6.994002181609954e-05,
+    "scaled_prior_distance": 0.13395029165202935,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 0.01,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 14,
+    "theta": [
+      3.7355804478241956,
+      1.821399144887616,
+      73.03562491310049,
+      46.82564065606325,
+      76.18059447057932
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8228467524375891,
+      "success": true,
+      "optimality": 8.63644271420488e-06,
+      "nfev": 34,
+      "scaled_data_singular_values": [
+        19.0334700225821,
+        10.536311849946362,
+        5.068458475878712,
+        3.8386786421573307,
+        1.363193932143742
+      ],
+      "start_costs": [
+        0.8228467524616911,
+        0.8228467524375891
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.01,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.3494931615406465,
+        3.2808538321963665,
+        19.008074234129108,
+        9.817671883327174,
+        2.606959658380205
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28683106087782306,
+    "data_SSE_m2": 1.645441149685949,
+    "penalty_m2": 0.0002523551892294738,
+    "penalty_fraction": 0.0001533427630855323,
+    "scaled_prior_distance": 0.15885691336214292,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 0.01,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 15,
+    "theta": [
+      3.736259662847198,
+      7.999999999999999,
+      70.3829649045145,
+      42.92882379625651,
+      88.91452077087543
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8636268345134562,
+      "success": true,
+      "optimality": 5.424668606236342e-05,
+      "nfev": 20,
+      "scaled_data_singular_values": [
+        21.904600425634985,
+        11.305332868110249,
+        6.524592970187365,
+        4.855059933680834,
+        0.34288772658731875
+      ],
+      "start_costs": [
+        0.8636268345134562,
+        0.8636268345746025
+      ],
+      "at_bounds": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.01,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352471535420087,
+        0.9030114378728546,
+        21.53811833183847,
+        10.537066963853526,
+        7.602099558841403
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.29335433088520096,
+    "data_SSE_m2": 1.7211352689820791,
+    "penalty_m2": 0.006118400044833442,
+    "penalty_fraction": 0.003542270689330989,
+    "scaled_prior_distance": 0.7822020228069883,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": true,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 0.1,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 16,
+    "theta": [
+      3.7336042920154084,
+      0.0,
+      73.09429003160466,
+      46.890550691876584,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.102350340480351,
+      "success": true,
+      "optimality": 6.249708714637736e-05,
+      "nfev": 17,
+      "scaled_data_singular_values": [
+        18.394467665820166,
+        10.524858547434365,
+        5.0703092761398025
+      ],
+      "start_costs": [
+        1.1023503404828474,
+        1.102350340480351
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.1,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353872001531322,
+        18.39446433111124,
+        9.803525736578047
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3319072693716259,
+    "data_SSE_m2": 2.2032487092345803,
+    "penalty_m2": 0.0014519717261214193,
+    "penalty_fraction": 0.000658579978071545,
+    "scaled_prior_distance": 0.12049778944534291,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 0.1,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 17,
+    "theta": [
+      3.69523140785094,
+      0.0,
+      70.08260002955598,
+      42.11115282586022,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2835260964157031,
+      "success": true,
+      "optimality": 2.8456983640051213e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.57549284551445,
+        11.082965052188607,
+        4.784976669467568
+      ],
+      "start_costs": [
+        1.2835260964157031,
+        1.2835260965008344
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.1,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.286468902001209,
+        18.57242064548703,
+        10.31128268647506
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3581382355021395,
+    "data_SSE_m2": 2.565259914571719,
+    "penalty_m2": 0.0017922782596872613,
+    "penalty_fraction": 0.000698185360115493,
+    "scaled_prior_distance": 0.1338759970901155,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 0.1,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 18,
+    "theta": [
+      3.7359407188753027,
+      1.8249115823265225,
+      73.02935862966697,
+      46.831300245051764,
+      76.10115569975153
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8239793046231574,
+      "success": true,
+      "optimality": 4.178507947408847e-06,
+      "nfev": 25,
+      "scaled_data_singular_values": [
+        19.036424554791154,
+        10.536381238944639,
+        5.068582727212394,
+        3.838419472179231,
+        1.363005665236963
+      ],
+      "start_costs": [
+        0.8239793046324668,
+        0.8239793046231574
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.1,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.349878750984147,
+        3.277178276520729,
+        19.01092028197797,
+        9.817561166974903,
+        2.6119176766878494
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.2868317044567031,
+    "data_SSE_m2": 1.6454485336307494,
+    "penalty_m2": 0.0025100756155651944,
+    "penalty_fraction": 0.0015231423905198473,
+    "scaled_prior_distance": 0.1584321815656527,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 0.1,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 19,
+    "theta": [
+      3.74017974053189,
+      7.004309920934699,
+      70.28325584737047,
+      42.80884191399146,
+      90.42432964802377
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8873826036044834,
+      "success": true,
+      "optimality": 8.734982481254542e-06,
+      "nfev": 36,
+      "scaled_data_singular_values": [
+        21.31763109512861,
+        11.291726482950132,
+        6.002435837010601,
+        4.843213278994336,
+        0.3779993062321975
+      ],
+      "start_costs": [
+        0.8873826036090551,
+        0.8873826036044834
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.1,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.342659903836897,
+        0.9761114735483664,
+        21.064614846018685,
+        10.520950139233236,
+        6.7810617225213266
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.29413828134956255,
+    "data_SSE_m2": 1.7303465711054886,
+    "penalty_m2": 0.04441863610347831,
+    "penalty_fraction": 0.02502789435078682,
+    "scaled_prior_distance": 0.6664730760014114,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "C+",
+    "regularization": 1.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 20,
+    "theta": [
+      3.736546206936262,
+      0.0,
+      73.07053150740903,
+      46.96353767572556,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.1088563774397677,
+      "success": true,
+      "optimality": 5.4994346855210856e-05,
+      "nfev": 17,
+      "scaled_data_singular_values": [
+        18.390204525408564,
+        10.522689513841927,
+        5.072329226955405
+      ],
+      "start_costs": [
+        1.1088563774429328,
+        1.1088563774397677
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 1.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.3588205127311435,
+        18.390200695739296,
+        9.799033673531392
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.331912354361604,
+    "data_SSE_m2": 2.2033162195572595,
+    "penalty_m2": 0.014396535322276067,
+    "penalty_fraction": 0.0064916140697662515,
+    "scaled_prior_distance": 0.11998556297436816,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "D+",
+    "regularization": 1.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 21,
+    "theta": [
+      3.695115042764445,
+      0.0,
+      70.10543404454602,
+      42.260255944970346,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2915485839179317,
+      "success": true,
+      "optimality": 4.570547567704762e-05,
+      "nfev": 23,
+      "scaled_data_singular_values": [
+        18.56231686614066,
+        11.097108508157651,
+        4.796043455384934
+      ],
+      "start_costs": [
+        1.2915485839179317,
+        1.2915485839371803
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 1.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.298430104197384,
+        18.56002365881666,
+        10.322923883933322
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3581454162084408,
+    "data_SSE_m2": 2.565362783022346,
+    "penalty_m2": 0.01773438481351719,
+    "penalty_fraction": 0.006865550794736531,
+    "scaled_prior_distance": 0.13317051029983024,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Cpm",
+    "regularization": 1.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 22,
+    "theta": [
+      3.739389103178149,
+      1.8548404626147867,
+      72.96848540548116,
+      46.888998688244655,
+      75.38391055311087
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8349987958326879,
+      "success": true,
+      "optimality": 1.7558789416635922e-05,
+      "nfev": 28,
+      "scaled_data_singular_values": [
+        19.06235412885207,
+        10.536613150801646,
+        5.069849362615745,
+        3.8371902357742536,
+        1.361650402282338
+      ],
+      "start_costs": [
+        0.8349987958455647,
+        0.8349987958326879
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 1.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353807877867192,
+        3.2443903749743677,
+        19.03585888179719,
+        9.81592389350877,
+        2.657409678927015
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28688656683272973,
+    "data_SSE_m2": 1.6460780445814063,
+    "penalty_m2": 0.02391954708396936,
+    "penalty_fraction": 0.014323102741792588,
+    "scaled_prior_distance": 0.15465945520390714,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "regularization",
+    "model": "Dpm",
+    "regularization": 1.0,
+    "train_end": 23220,
+    "time_window": [
+      23280,
+      24600
+    ],
+    "case": 23,
+    "theta": [
+      3.7536863659183846,
+      4.335251376536632,
+      69.87719262566301,
+      42.32488454712703,
+      94.70024946491749
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.9908804469234691,
+      "success": true,
+      "optimality": 2.1406116799757615e-05,
+      "nfev": 31,
+      "scaled_data_singular_values": [
+        19.927660230879738,
+        11.234306913689485,
+        4.8124729528845025,
+        4.241016166526731,
+        0.48305079646205556
+      ],
+      "start_costs": [
+        0.9908804469234691,
+        0.9908804470233878
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 1.0,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.3034346793299285,
+        1.1966511954700287,
+        19.871868006343412,
+        10.460838463238288,
+        4.3835150246812775
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3027006539120508,
+    "data_SSE_m2": 1.8325537175756632,
+    "penalty_m2": 0.14920717627127492,
+    "penalty_fraction": 0.0752902011209022,
+    "scaled_prior_distance": 0.38627344753590676,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "C+",
+    "regularization": 0.001,
+    "train_end": 22860,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 24,
+    "theta": [
+      3.7324536798245544,
+      0.0,
+      73.10053259000578,
+      46.88337380198106,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 0.0982143029634964,
+      "success": true,
+      "optimality": 1.107024387142296e-06,
+      "nfev": 10,
+      "scaled_data_singular_values": [
+        18.390247483329077,
+        10.522588456506467,
+        5.06965905349765
+      ],
+      "start_costs": [
+        0.0982143029634964,
+        0.09821430296357245
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353370800429628,
+        18.3902440897647,
+        9.801077238392113
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 14,
+    "training_RMSE_m": 0.11844651079415523,
+    "data_SSE_m2": 0.19641406287033905,
+    "penalty_m2": 1.4543056653755053e-05,
+    "penalty_fraction": 7.403736632514876e-05,
+    "scaled_prior_distance": 0.12059459628754123,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "D+",
+    "regularization": 0.001,
+    "train_end": 22860,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 25,
+    "theta": [
+      3.6372601220612015,
+      0.0,
+      70.5507136650395,
+      44.727381143687325,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 0.1804413618322308,
+      "success": true,
+      "optimality": 5.485979521419538e-06,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        17.812629744669813,
+        10.772590493811583,
+        4.939236641303068
+      ],
+      "start_costs": [
+        0.180441361832391,
+        0.1804413618322308
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.458352785293377,
+        17.806007130667957,
+        9.948383402852008
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 14,
+    "training_RMSE_m": 0.1605497715308489,
+    "data_SSE_m2": 0.36086720794050886,
+    "penalty_m2": 1.5515723952760563e-05,
+    "penalty_fraction": 4.2993811937605074e-05,
+    "scaled_prior_distance": 0.12456212888659443,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Cpm",
+    "regularization": 0.001,
+    "train_end": 22860,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 26,
+    "theta": [
+      3.7324536823465833,
+      2.0,
+      73.10053260351792,
+      46.883373791338464,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.09821430296349665,
+      "success": true,
+      "optimality": 1.1191103393805521e-06,
+      "nfev": 10,
+      "scaled_data_singular_values": [
+        18.390247189415494,
+        10.522588431455574,
+        5.069659070978327,
+        1.6512343655319133e-19,
+        0.0
+      ],
+      "start_costs": [
+        0.09821430296349665,
+        0.09821430296357199
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353370786190534,
+        0.0,
+        18.39024379585457,
+        9.80107722976273,
+        0.0
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 14,
+    "training_RMSE_m": 0.11844651079415427,
+    "data_SSE_m2": 0.1964140628703359,
+    "penalty_m2": 1.4543056657404059e-05,
+    "penalty_fraction": 7.403736634372533e-05,
+    "scaled_prior_distance": 0.12059459630267046,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Dpm",
+    "regularization": 0.001,
+    "train_end": 22860,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 27,
+    "theta": [
+      3.63726012020252,
+      2.0,
+      70.55071367163484,
+      44.727381140068175,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.1804413618322321,
+      "success": true,
+      "optimality": 5.490949763780189e-06,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        17.812629733876232,
+        10.772590491038445,
+        4.939236656376216,
+        4.558069374465798e-18,
+        0.0
+      ],
+      "start_costs": [
+        0.18044136183239984,
+        0.1804413618322321
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.458352772274152,
+        0.0,
+        17.806007117806583,
+        9.94838341947846,
+        0.0
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 14,
+    "training_RMSE_m": 0.1605497715308426,
+    "data_SSE_m2": 0.36086720794048066,
+    "penalty_m2": 1.551572398358452e-05,
+    "penalty_fraction": 4.299381202301743e-05,
+    "scaled_prior_distance": 0.12456212901032368,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "C+",
+    "regularization": 0.001,
+    "train_end": 23040,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 28,
+    "theta": [
+      3.7349809332882886,
+      0.0,
+      73.10201993594009,
+      46.839597924580616,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 0.604181521741468,
+      "success": true,
+      "optimality": 2.1133429220746215e-05,
+      "nfev": 17,
+      "scaled_data_singular_values": [
+        18.414588146982943,
+        10.534221829198028,
+        5.069556522464553
+      ],
+      "start_costs": [
+        0.6041815217432307,
+        0.604181521741468
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.35041781402264,
+        18.414584798955662,
+        9.815424075078706
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 17,
+    "training_RMSE_m": 0.2666070555308887,
+    "data_SSE_m2": 1.2083484750004563,
+    "penalty_m2": 1.4568482479561447e-05,
+    "penalty_fraction": 1.20563787167554e-05,
+    "scaled_prior_distance": 0.1206999688465637,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "D+",
+    "regularization": 0.001,
+    "train_end": 23040,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 29,
+    "theta": [
+      3.7434802810370695,
+      0.0,
+      70.51495351961553,
+      43.22448044120814,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 0.5754796054017463,
+      "success": true,
+      "optimality": 6.55326065608447e-05,
+      "nfev": 23,
+      "scaled_data_singular_values": [
+        18.72535076124496,
+        11.327167378227182,
+        4.887456342196019
+      ],
+      "start_costs": [
+        0.5754796054017463,
+        0.5754796054154894
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.356654551405858,
+        18.725278731774345,
+        10.572965089053959
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 17,
+    "training_RMSE_m": 0.2601970826387037,
+    "data_SSE_m2": 1.150942870832771,
+    "penalty_m2": 1.6339970721633267e-05,
+    "penalty_fraction": 1.4196828669737324e-05,
+    "scaled_prior_distance": 0.12782789492764585,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Cpm",
+    "regularization": 0.001,
+    "train_end": 23040,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 30,
+    "theta": [
+      3.734979657572771,
+      1.9973482033216432,
+      73.10201681711504,
+      46.83962998276785,
+      58.03235051175967
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.60418167742907,
+      "success": true,
+      "optimality": 5.474946516895988e-06,
+      "nfev": 22,
+      "scaled_data_singular_values": [
+        18.414573417928743,
+        10.534215126592903,
+        5.069556962997334,
+        1.4013883497859354e-05,
+        7.203507622866592e-23
+      ],
+      "start_costs": [
+        0.60418167742907,
+        0.6041816774765602
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.350420004528221,
+        3.581026762288735e-07,
+        18.414570070036778,
+        9.81541569168085,
+        1.4009554105062289e-05
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 17,
+    "training_RMSE_m": 0.2666070731879385,
+    "data_SSE_m2": 1.2083486350552595,
+    "penalty_m2": 1.4719802880677665e-05,
+    "penalty_fraction": 1.2181603175483377e-05,
+    "scaled_prior_distance": 0.1213251947481547,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Dpm",
+    "regularization": 0.001,
+    "train_end": 23040,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 31,
+    "theta": [
+      3.743480281620129,
+      2.0,
+      70.51495348631417,
+      43.224480357469744,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.5754796054017544,
+      "success": true,
+      "optimality": 6.550419689024527e-05,
+      "nfev": 23,
+      "scaled_data_singular_values": [
+        18.72535077047915,
+        11.327167302813223,
+        4.887456286260679,
+        3.259592333610839e-18,
+        0.0
+      ],
+      "start_costs": [
+        0.5754796054017544,
+        0.5754796054155635
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.356654489709964,
+        0.0,
+        18.725278741216993,
+        10.572965019127366,
+        0.0
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 17,
+    "training_RMSE_m": 0.26019708263869673,
+    "data_SSE_m2": 1.1509428708327094,
+    "penalty_m2": 1.6339970799349387e-05,
+    "penalty_fraction": 1.4196828737260038e-05,
+    "scaled_prior_distance": 0.12782789523163318,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "C+",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 32,
+    "theta": [
+      3.7332635582570197,
+      0.0,
+      73.09685216633578,
+      46.88271188289249,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.1016312816620246,
+      "success": true,
+      "optimality": 4.211452661143721e-05,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        18.394802119453104,
+        10.525034724656342,
+        5.0700867333277255
+      ],
+      "start_costs": [
+        1.1016312816637313,
+        1.1016312816620246
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.353340272155496,
+        18.394798835548205,
+        9.803944289848106
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3319072182189169,
+    "data_SSE_m2": 2.2032480301163946,
+    "penalty_m2": 1.4533207654513545e-05,
+    "penalty_fraction": 6.596221392963433e-06,
+    "scaled_prior_distance": 0.12055375421161112,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "D+",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 33,
+    "theta": [
+      3.695314242965842,
+      0.0,
+      70.07944557797785,
+      42.09315662816597,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.2826383720158474,
+      "success": true,
+      "optimality": 4.326298535866041e-05,
+      "nfev": 26,
+      "scaled_data_singular_values": [
+        18.577555211431307,
+        11.08211084471009,
+        4.783448628678245
+      ],
+      "start_costs": [
+        1.2826383720158474,
+        1.282638372055533
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.285025231248645,
+        18.574391617433243,
+        10.310700901307184
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.3581381576541913,
+    "data_SSE_m2": 2.565258799358768,
+    "penalty_m2": 1.7944672926507997e-05,
+    "penalty_fraction": 6.99521911944105e-06,
+    "scaled_prior_distance": 0.13395772813282553,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Cpm",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 34,
+    "theta": [
+      3.735542696997714,
+      1.8210480061836045,
+      73.03623928403884,
+      46.825113722779236,
+      76.18862648287572
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.8227331618066984,
+      "success": true,
+      "optimality": 1.844166352660936e-05,
+      "nfev": 25,
+      "scaled_data_singular_values": [
+        19.03315727604015,
+        10.536296120089881,
+        5.0684463452509965,
+        3.8387094608408154,
+        1.3632157158544553
+      ],
+      "start_costs": [
+        0.8227331618066984,
+        0.8227331618770304
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.349457229291467,
+        3.28122760077089,
+        19.00777216803725,
+        9.817671975307634,
+        2.6064650603212987
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.28683105432439443,
+    "data_SSE_m2": 1.6454410744968746,
+    "penalty_m2": 2.5249116522317387e-05,
+    "penalty_fraction": 1.5344657110253737e-05,
+    "scaled_prior_distance": 0.1588997058597573,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Dpm",
+    "regularization": 0.001,
+    "train_end": 23220,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 35,
+    "theta": [
+      3.736208755296534,
+      7.999999999999999,
+      70.38422250501563,
+      42.92901286757714,
+      88.91960074342272
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.860873527250289,
+      "success": true,
+      "optimality": 8.69879369586185e-05,
+      "nfev": 30,
+      "scaled_data_singular_values": [
+        21.904648138983106,
+        11.305373625829514,
+        6.524675699196363,
+        4.855103026355594,
+        0.34294402133144664
+      ],
+      "start_costs": [
+        0.8608735272699453,
+        0.860873527250289
+      ],
+      "at_bounds": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352488720338744,
+        0.903155808714308,
+        21.538119639740774,
+        10.537141163824252,
+        7.602260651361764
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 20,
+    "training_RMSE_m": 0.29335432516259713,
+    "data_SSE_m2": 1.7211352018320554,
+    "penalty_m2": 0.0006118526685226904,
+    "penalty_fraction": 0.00035536733861302796,
+    "scaled_prior_distance": 0.7822101178856551,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": true,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "C+",
+    "regularization": 0.001,
+    "train_end": 23400,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 36,
+    "theta": [
+      3.7339013677714505,
+      0.0,
+      73.10024645883992,
+      46.86663960350364,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.3599548759274522,
+      "success": true,
+      "optimality": 2.6460462305043125e-05,
+      "nfev": 16,
+      "scaled_data_singular_values": [
+        18.402135445155686,
+        10.528493583900705,
+        5.069919526496011
+      ],
+      "start_costs": [
+        1.359954875928664,
+        1.3599548759274522
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.352250476491358,
+        18.40213220242954,
+        9.808276830384647
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 23,
+    "training_RMSE_m": 0.34388415668292627,
+    "data_SSE_m2": 2.71989520400313,
+    "penalty_m2": 1.454785177406909e-05,
+    "penalty_fraction": 5.348652382362265e-06,
+    "scaled_prior_distance": 0.12061447580646814,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "D+",
+    "regularization": 0.001,
+    "train_end": 23400,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 37,
+    "theta": [
+      3.6924204797936833,
+      0.0,
+      69.66663458048394,
+      41.199134526034314,
+      60.0
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        2,
+        3
+      ],
+      "cost": 1.6334163287005437,
+      "success": true,
+      "optimality": 0.0001463398760296513,
+      "nfev": 24,
+      "scaled_data_singular_values": [
+        18.704610815898228,
+        11.089271984526892,
+        4.695344048647521
+      ],
+      "start_costs": [
+        1.6334163287005437,
+        1.6334163287080155
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.220570034512783,
+        18.69829797196392,
+        10.32273394278722
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 23,
+    "training_RMSE_m": 0.3768758140246379,
+    "data_SSE_m2": 3.2668137215248687,
+    "penalty_m2": 1.8935876218082117e-05,
+    "penalty_fraction": 5.796402266024383e-06,
+    "scaled_prior_distance": 0.13760768953108005,
+    "effective_rank": 3,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Cpm",
+    "regularization": 0.001,
+    "train_end": 23400,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 38,
+    "theta": [
+      3.7354818775663245,
+      0.9491467867837751,
+      72.99804083968074,
+      46.82592307276962,
+      82.02311053788367
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0.9613105085163226,
+      "success": true,
+      "optimality": 2.2281458703245596e-05,
+      "nfev": 22,
+      "scaled_data_singular_values": [
+        18.615876182014844,
+        10.53544330614464,
+        7.53595805631873,
+        5.06785693903534,
+        1.1782014706633248
+      ],
+      "start_costs": [
+        0.9613105085264912,
+        0.9613105085163226
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.3495240118152605,
+        7.527008156309977,
+        18.609157388168807,
+        9.816438554445849,
+        1.3315016391533507
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 23,
+    "training_RMSE_m": 0.2891193783886231,
+    "data_SSE_m2": 1.9225703440759483,
+    "penalty_m2": 5.067295669716856e-05,
+    "penalty_fraction": 2.6356185773614766e-05,
+    "scaled_prior_distance": 0.22510654521174758,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  },
+  {
+    "experiment": "duration",
+    "model": "Dpm",
+    "regularization": 0.001,
+    "train_end": 23400,
+    "time_window": [
+      23460,
+      24600
+    ],
+    "case": 39,
+    "theta": [
+      3.7271023528413547,
+      2.5412014468133526,
+      70.29841643922222,
+      42.69251889738747,
+      100.01359819668318
+    ],
+    "diagnostics": {
+      "active_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 1.0707957000904356,
+      "success": true,
+      "optimality": 5.890636702388533e-06,
+      "nfev": 27,
+      "scaled_data_singular_values": [
+        19.60335026135713,
+        11.267268408509096,
+        4.841419252823604,
+        4.072021595192492,
+        1.5224257909170746
+      ],
+      "start_costs": [
+        1.0707957000932606,
+        1.0707957000904356
+      ],
+      "at_bounds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "regularization": 0.001,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "scaled_data_column_norms": [
+        6.341788050035413,
+        3.3574032185572373,
+        19.557678518965666,
+        10.49092181564115,
+        3.086826487568671
+      ],
+      "start_successes": [
+        true,
+        true
+      ]
+    },
+    "training_N": 23,
+    "training_RMSE_m": 0.30513769333049595,
+    "data_SSE_m2": 2.141507273494283,
+    "penalty_m2": 8.41266865883428e-05,
+    "penalty_fraction": 3.928232368753336e-05,
+    "scaled_prior_distance": 0.29004600770971284,
+    "effective_rank": 5,
+    "negative_amplitude_upper_bound": false,
+    "retry_max_evaluations": 250
+  }
+]

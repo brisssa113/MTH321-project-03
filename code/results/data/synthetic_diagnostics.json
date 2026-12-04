@@ -1,0 +1,45 @@
+{
+  "active_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cost": 0.0009091842544353666,
+  "success": true,
+  "optimality": 9.455414637311457e-10,
+  "nfev": 10,
+  "scaled_data_singular_values": [
+    19.237166807947084,
+    10.49226837006647,
+    5.3460044182832895,
+    4.0633537586179,
+    1.7334739584124157
+  ],
+  "start_costs": [
+    0.000909184254435371,
+    0.0009091842544353666
+  ],
+  "at_bounds": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "regularization": 0.001,
+  "status": 1,
+  "message": "`gtol` termination condition is satisfied.",
+  "scaled_data_column_norms": [
+    6.886617479236249,
+    3.082640553878678,
+    19.18098492541271,
+    9.552853057845079,
+    3.486612105658057
+  ],
+  "start_successes": [
+    true,
+    true
+  ]
+}

@@ -1,4 +1,8 @@
-"""Frozen-protocol five-model ablation and two-station transfer experiment."""
+"""Frozen two-start reference ablation and two-station transfer experiment.
+
+The completed independent multistart audit lives in inverse_stability.py;
+these reference controls are retained to reproduce the original comparisons.
+"""
 import json
 from pathlib import Path
 import numpy as np
@@ -12,13 +16,15 @@ LABELS={'B0':'B0: prescribed, constant depth','C+':'C+: fitted positive, constan
         'D+':'D+: fitted positive, bathymetry','Cpm':'C±: fitted signed, constant',
         'Dpm':'D±: fitted signed, bathymetry'}
 
-def fit_source(route,t,y,signed):
-    K=route.receiver_map(t)
+def fit_source(route,t,y,signed,receiver_matrix=None,regularization=None,max_evaluations=250):
+    lam=protocol()['fitting_regularization'] if regularization is None else regularization
+    if not np.isfinite(lam) or lam<0:
+        raise ValueError('Regularization must be finite and nonnegative')
+    K=route.receiver_map(t) if receiver_matrix is None else receiver_matrix
     active=[0,1,2,3,4] if signed else [0,2,3]
     low=np.array([.05,0,0,20,20]);high=np.array([8,8,160,180,180])
     prior=np.array([4.,2.,60.,60.,60.]);scales=np.array([8,8,160,160,160])
     starts=[prior,np.array([4.,1.,100.,100.,70.])]
-    lam=protocol()['fitting_regularization']
     def expand(z):
         th=prior.copy();th[active]=z
         if not signed:th[1]=0
@@ -30,7 +36,7 @@ def fit_source(route,t,y,signed):
     trials=[]
     for start in starts:
         ans=least_squares(residual,start[active],bounds=(low[active],high[active]),
-                          xtol=1e-10,ftol=1e-10,gtol=1e-8,max_nfev=250,
+                          xtol=1e-10,ftol=1e-10,gtol=1e-8,max_nfev=max_evaluations,
                           x_scale=scales[active])
         trials.append(ans)
     ans=min(trials,key=lambda a:np.dot(a.fun,a.fun))
@@ -42,7 +48,11 @@ def fit_source(route,t,y,signed):
                'optimality':float(ans.optimality),'nfev':int(ans.nfev),
                'scaled_data_singular_values':sv.tolist(),
                'start_costs':[float(a.cost) for a in trials],
-               'at_bounds':ans.active_mask.tolist()}
+               'at_bounds':ans.active_mask.tolist(),
+               'regularization':float(lam),'status':int(ans.status),
+               'message':str(ans.message),
+               'scaled_data_column_norms':np.linalg.norm(J,axis=0).tolist(),
+               'start_successes':[bool(a.success) for a in trials]}
 
 def metric(t,y,p,level):
     onset,confirmation=detect(t,p,level)

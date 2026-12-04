@@ -1,0 +1,54 @@
+{
+  "seed": 20261205,
+  "source_factors": [
+    0.25,
+    1.0,
+    2.0
+  ],
+  "transition_m": 100000,
+  "endpoints_UTC_s": [
+    23220,
+    23400
+  ],
+  "fit_h_m": 500,
+  "event_evaluation_h_m": 500,
+  "fine_check_h_m": 250,
+  "starts_per_local_method": 24,
+  "regularization": 0.001,
+  "population_search": {
+    "maxiter": 100,
+    "popsize": 10
+  },
+  "synthetic_truth": [
+    4.0,
+    1.8,
+    60.0,
+    55.0,
+    45.0
+  ],
+  "synthetic_truth_models": [
+    "C",
+    "D"
+  ],
+  "synthetic_noise_sd_m": [
+    0.0,
+    0.01
+  ],
+  "synthetic_train_UTC_s": [
+    22080,
+    24300
+  ],
+  "synthetic_generator": "C: analytic dAlembert; D: RK4 125 m, checked against 250 m",
+  "synthetic_station_evaluation": "Original 50-point station windows; full-wave calibration at 21418",
+  "selection": "Training objective only; every declared control is retained",
+  "interpretation": "Positive coefficient scenarios, not reconstructed coastal bathymetry; synthetic truth is conditional, not the event truth",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "inputs": {
+    "etopo_region.csv": "441e17a97eaf9df3f0a6cd2e3d386272edaac64cf63d6efd5b2351d362ccbb96",
+    "etopo_source_region.csv": "9146f1450e2180140866cb2c9892a2c56e79cceaa68013a67df00b89de7701ae",
+    "experiment_protocol.json": "20a3e080b7e64654dfb236e9b62a606096d905c871722b91e38c383e5d986750"
+  }
+}

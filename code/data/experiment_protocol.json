@@ -1,0 +1,73 @@
+{
+  "frozen_before_new_station_evaluation": true,
+  "date": "2026-12-03",
+  "training_station": 21418,
+  "source_origin_UTC_seconds": 20760,
+  "training_window_UTC_seconds": [
+    22080,
+    23220
+  ],
+  "temporal_holdout_UTC_seconds": [
+    23280,
+    24600
+  ],
+  "station_holdouts": [
+    21401,
+    21413
+  ],
+  "station_windows": "nominal constant-depth centre transit +/- 25 minutes, independent of held-out trace",
+  "detector": {
+    "threshold_MAD_multiplier": 5,
+    "persistence_seconds": 120,
+    "cadence_seconds": 60,
+    "search_start_UTC_seconds": 21983
+  },
+  "background_window_UTC_seconds": [
+    18000,
+    20400
+  ],
+  "source_family": "Aplus*cosine_squared((x-d)/wplus) - Aminus*cosine_squared((x+d)/wminus); zero initial velocity",
+  "bounds": {
+    "Aplus_m": [
+      0.05,
+      8
+    ],
+    "Aminus_m": [
+      0,
+      8
+    ],
+    "d_km": [
+      0,
+      160
+    ],
+    "wplus_km": [
+      20,
+      180
+    ],
+    "wminus_km": [
+      20,
+      180
+    ]
+  },
+  "positive_family": "Aminus=0, fit Aplus,d,wplus",
+  "depths": "constant event-table depth or independent ETOPO transect; no fitted depth",
+  "constraint": "no station-specific amplitude rescaling or time shifts",
+  "fitting": "two fixed starts; bounded nonlinear least squares on training observations only",
+  "score": "unshifted RMSE, MAE, first positive crest, minimum and sustained threshold onset; report failure",
+  "interpretation": "exploratory historical replay; training record and detector were previously inspected",
+  "fitting_regularization": 0.001,
+  "fitting_parameter_scales": [
+    8,
+    8,
+    160,
+    160,
+    160
+  ],
+  "fitting_reference": [
+    4,
+    2,
+    60,
+    60,
+    60
+  ]
+}

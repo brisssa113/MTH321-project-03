@@ -46,6 +46,17 @@
       "agency": "NOAA/NCEI via NOAA OceanWatch ERDDAP",
       "processing": "bilinear interpolation on supplied 0.1 degree subset onto great-circle route; depth=-elevation; no land clipping",
       "license": "free use and redistribution; NOAA accuracy disclaimer in ERDDAP metadata"
+    },
+    {
+      "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.csv?z%5B(35.0):6:(42.0)%5D%5B(138.0):6:(143.5)%5D",
+      "access_date": "2026-12-04",
+      "file": "etopo_source_region.csv",
+      "sha256": "9146f1450e2180140866cb2c9892a2c56e79cceaa68013a67df00b89de7701ae",
+      "bytes": 185680,
+      "units": "metres elevation, positive up relative to EGM2008",
+      "agency": "NOAA/NCEI via NOAA OceanWatch ERDDAP",
+      "product": "ETOPO 2022 v1 60 arc-second surface; stride 6, 0.1 degree subset",
+      "processing": "Independent backward-transect wet/land audit only; no land clipping and no replacement of the archived forward transects"
     }
   ],
   "DART_source_page": "https://www.ngdc.noaa.gov/hazard/dart/2011honshu_dart.html",

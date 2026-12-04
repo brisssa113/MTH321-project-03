@@ -14,6 +14,10 @@ from goal_error import run as goal_error
 from event_extension import run as event_extension
 from report_export import run as export_report
 from padding_check import run as padding_check
+from plan_a import run as plan_a
+from source_sensitivity import run as source_sensitivity
+from inverse_stability import run as inverse_stability
+from source_structure import run as source_structure
 
 if __name__ == "__main__":
     setup()
@@ -26,4 +30,8 @@ if __name__ == "__main__":
     event_extension()
     padding_check()
     export_report()
+    plan_a()
+    source_sensitivity()
+    inverse_stability()
+    source_structure()
     print("Complete. See results/data, results/generated and results/figures.")

@@ -1,0 +1,208 @@
+[
+  {
+    "id": 100,
+    "truth_model": "C",
+    "assumed_model": "C",
+    "sigma": 0.0,
+    "fit": {
+      "theta": [
+        3.9996879953675006,
+        1.8000247923656396,
+        60.00806575548581,
+        55.006861954944675,
+        44.99320643164528
+      ],
+      "objective": 2.7927441084403186e-05,
+      "data_SSE": 1.753168256085937e-05,
+      "success": true,
+      "status": 1,
+      "optimality": 4.2769423729641767e-10,
+      "nfev": 10,
+      "elapsed_s": 0.016274299996439368,
+      "method": "projected",
+      "case": 100,
+      "start": 17
+    }
+  },
+  {
+    "id": 101,
+    "truth_model": "C",
+    "assumed_model": "D",
+    "sigma": 0.0,
+    "fit": {
+      "theta": [
+        6.529306402209348,
+        7.999999999999999,
+        8.857175358253913,
+        116.09383693765183,
+        79.84954387221543
+      ],
+      "objective": 0.8897180556562929,
+      "data_SSE": 0.8888151233204662,
+      "success": true,
+      "status": 2,
+      "optimality": 9.629242618438212e-07,
+      "nfev": 14,
+      "elapsed_s": 0.01346330001251772,
+      "method": "joint",
+      "case": 101,
+      "start": 5
+    }
+  },
+  {
+    "id": 102,
+    "truth_model": "C",
+    "assumed_model": "C",
+    "sigma": 0.01,
+    "fit": {
+      "theta": [
+        4.026108138376462,
+        1.7805751066719036,
+        60.130165440015126,
+        54.7644666403431,
+        44.93806774914205
+      ],
+      "objective": 0.0031701378861227975,
+      "data_SSE": 0.0031594417484973325,
+      "success": true,
+      "status": 1,
+      "optimality": 5.1908879593819774e-09,
+      "nfev": 3,
+      "elapsed_s": 1.7611979999928735,
+      "method": "global_projected",
+      "global_evaluations": 1170,
+      "global_budget_converged": true,
+      "case": 102,
+      "start": -1
+    }
+  },
+  {
+    "id": 103,
+    "truth_model": "C",
+    "assumed_model": "D",
+    "sigma": 0.01,
+    "fit": {
+      "theta": [
+        6.546058459270482,
+        7.999999999999999,
+        8.847685523098669,
+        116.32267582655125,
+        80.1071818409637
+      ],
+      "objective": 0.9326544479469332,
+      "data_SSE": 0.9317487421921911,
+      "success": true,
+      "status": 2,
+      "optimality": 4.554855758610298e-06,
+      "nfev": 22,
+      "elapsed_s": 0.01687990000937134,
+      "method": "joint",
+      "case": 103,
+      "start": 18
+    }
+  },
+  {
+    "id": 104,
+    "truth_model": "D",
+    "assumed_model": "C",
+    "sigma": 0.0,
+    "fit": {
+      "theta": [
+        3.8804020909623835,
+        0.3146208815600252,
+        59.30337355219664,
+        67.78703554149013,
+        179.99999999999997
+      ],
+      "objective": 1.7041465767901944,
+      "data_SSE": 1.703537082814256,
+      "success": true,
+      "status": 2,
+      "optimality": 7.942674955075052e-06,
+      "nfev": 3,
+      "elapsed_s": 2.5472851000376977,
+      "method": "global_projected",
+      "global_evaluations": 1680,
+      "global_budget_converged": true,
+      "case": 104,
+      "start": -1
+    }
+  },
+  {
+    "id": 105,
+    "truth_model": "D",
+    "assumed_model": "D",
+    "sigma": 0.0,
+    "fit": {
+      "theta": [
+        3.999115202657907,
+        1.800004111540448,
+        60.004625562029126,
+        55.017053195209094,
+        45.002039459353455
+      ],
+      "objective": 1.3497546905164795e-05,
+      "data_SSE": 3.115974407476685e-06,
+      "success": true,
+      "status": 1,
+      "optimality": 3.4062203029224344e-11,
+      "nfev": 11,
+      "elapsed_s": 0.017323900014162064,
+      "method": "projected",
+      "case": 105,
+      "start": 14
+    }
+  },
+  {
+    "id": 106,
+    "truth_model": "D",
+    "assumed_model": "C",
+    "sigma": 0.01,
+    "fit": {
+      "theta": [
+        3.9183323804595207,
+        0.2980847645273708,
+        59.69323723238355,
+        66.6387370608334,
+        179.99999999999997
+      ],
+      "objective": 1.7387038468255365,
+      "data_SSE": 1.73809425928801,
+      "success": true,
+      "status": 2,
+      "optimality": 4.961879898120748e-06,
+      "nfev": 2,
+      "elapsed_s": 3.53847740002675,
+      "method": "global_projected",
+      "global_evaluations": 2370,
+      "global_budget_converged": true,
+      "case": 106,
+      "start": -1
+    }
+  },
+  {
+    "id": 107,
+    "truth_model": "D",
+    "assumed_model": "D",
+    "sigma": 0.01,
+    "fit": {
+      "theta": [
+        4.026943197497413,
+        1.8064927282924093,
+        60.17143632346659,
+        54.72242939754628,
+        44.70493242458389
+      ],
+      "objective": 0.00292593306794507,
+      "data_SSE": 0.002915109254114934,
+      "success": true,
+      "status": 1,
+      "optimality": 2.4377684173265547e-09,
+      "nfev": 14,
+      "elapsed_s": 0.011162699956912547,
+      "method": "joint",
+      "case": 107,
+      "start": 18
+    }
+  }
+]

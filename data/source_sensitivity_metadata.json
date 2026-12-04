@@ -1,0 +1,42 @@
+{
+  "regularization_values": [
+    0.0,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "training_end_UTC_seconds": [
+    22860,
+    23040,
+    23220,
+    23400
+  ],
+  "common_time_holdout_UTC_seconds": [
+    23460,
+    24600
+  ],
+  "regularization_training_window_UTC_seconds": [
+    22080,
+    23220
+  ],
+  "regularization_time_holdout_UTC_seconds": [
+    23280,
+    24600
+  ],
+  "duration_regularization": 0.001,
+  "fit_h_m": 500,
+  "evaluation_h_m": 250,
+  "total_cases": 40,
+  "unique_fits": 36,
+  "rank_relative_tolerance": 1e-06,
+  "objective": "Sum of squared residuals plus lambda times scaled prior distance squared",
+  "interpretation": "Exploratory follow-up of previously inspected observations; all settings reported",
+  "duration_comparison": "Fixed lambda and summed loss; adding samples changes the relative penalty weight",
+  "protocol_sha256": "20a3e080b7e64654dfb236e9b62a606096d905c871722b91e38c383e5d986750",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

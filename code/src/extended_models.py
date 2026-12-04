@@ -56,6 +56,13 @@ def source_field(x,theta):
     ap,an,d,wp,wn=np.asarray(theta,float)
     return ap*cosine_bump((x-d*1000)/(wp*1000))-an*cosine_bump((x+d*1000)/(wn*1000))
 
+def left_extension_multiplier(x,factor,transition=100000.):
+    """Positive coefficient scenario, equal to one on the measured x>=0 path."""
+    if not np.isfinite(factor) or factor<=0 or not np.isfinite(transition) or transition<=0:
+        raise ValueError('Continuation factor and transition must be positive and finite')
+    u=np.clip(-np.asarray(x)/transition,0.,1.)
+    return 1+(factor-1)*(3*u**2-2*u**3)
+
 @dataclass
 class Route:
     station:int
@@ -63,6 +70,7 @@ class Route:
     h:float=2000.
     pad:float=1500000.
     left_pad:float=500000.
+    left_depth_factor:float=1.
 
     def __post_init__(self):
         self.path,self.depth,self.lat,self.lon=bathymetry(self.station)
@@ -72,6 +80,11 @@ class Route:
         # Measured transect on [0,L], constant continuation beyond either endpoint.
         # This is a disclosed source-region/padding approximation, not measured land.
         self.H=np.interp(self.x,self.path,self.depth) if self.variable else np.full_like(self.x,STATIONS[self.station][2])
+        multiplier=left_extension_multiplier(self.x,self.left_depth_factor)
+        if not self.variable and self.left_depth_factor!=1:
+            raise ValueError('Source-region depth scenarios apply only to variable-depth routes')
+        if self.left_depth_factor!=1:
+            self.H=self.H*multiplier
         self.edge=G*(self.H[:-1]+self.H[1:])/2
         self.diag=(self.edge[:-1]+self.edge[1:])/self.h**2
         self.off=-self.edge[1:-1]/self.h**2
@@ -102,4 +115,4 @@ class Route:
         return result,dt,steps
 
 def protocol():
-    return json.loads((ROOT.parent/'docs/experiment_protocol.json').read_text())
+    return json.loads((ROOT/'data/experiment_protocol.json').read_text(encoding='utf-8'))

@@ -1,0 +1,83 @@
+{
+  "seed": 20261204,
+  "fit_h_m": 500,
+  "evaluation_h_m": 250,
+  "multistart_count": 24,
+  "secondary_start_count": 12,
+  "perturbation_start_count": 4,
+  "algorithms": [
+    "joint_analytic",
+    "bounded_variable_projection",
+    "differential_evolution_then_projection"
+  ],
+  "reference_endpoints": [
+    23220,
+    23400
+  ],
+  "duration_endpoints": [
+    22860,
+    23040,
+    23220,
+    23400
+  ],
+  "fully_audited_groups": [
+    "reference",
+    "duration_raw"
+  ],
+  "regularization": 0.001,
+  "negative_upper_bounds": [
+    6.0,
+    8.0,
+    12.0,
+    16.0
+  ],
+  "negative_priors": [
+    0.0,
+    2.0,
+    4.0
+  ],
+  "prior_weights": [
+    0.001,
+    0.1
+  ],
+  "profile_amplitudes": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    7.0,
+    8.0
+  ],
+  "perturbation_RMS_m": [
+    0.005,
+    0.02
+  ],
+  "perturbation_directions": 6,
+  "common_time_window": [
+    23460,
+    24600
+  ],
+  "near_optimal_relative_tolerance": 0.001,
+  "comparison_tolerance": 1e-06,
+  "rank_relative_tolerances": [
+    0.0001,
+    1e-06,
+    1e-08
+  ],
+  "selection": "Lowest converged training objective only; no evaluation-score selection",
+  "interpretation": "Exploratory retrospective numerical audit; stress directions are not confidence intervals",
+  "global_search_budget": {
+    "popsize": 10,
+    "maxiter": 100
+  },
+  "constraints": "Only the stated negative amplitude bound or prior changes; all scales stay fixed",
+  "duration_normalization": "lambda_N = .001*N/20; raw summed-loss controls also retained",
+  "original_protocol_sha256": "20a3e080b7e64654dfb236e9b62a606096d905c871722b91e38c383e5d986750",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}
