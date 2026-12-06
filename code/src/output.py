@@ -27,6 +27,8 @@ def csvfile(key, header, rows):
         writer.writerows(rows)
 
 def save(fig,key):
+    from figure_labels import apply
+    apply(fig,key)
     if not fig.get_constrained_layout():
         fig.tight_layout()
     fig.savefig(OUT/"figures"/(key+".pdf"),bbox_inches="tight")

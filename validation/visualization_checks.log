@@ -1,0 +1,4 @@
+PASS energy-gap orders: 1.9998490354259477 1.9999443797108678
+PASS energy histories: LF drift < 1e-10; RK4 energy nonincreasing
+PASS four-wavenumber dispersion formula versus full-grid one-step phase
+PASS visualization diagnostics and report figure export

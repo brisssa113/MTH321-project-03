@@ -1,0 +1,23 @@
+test_backward_coordinate_extension_matches_forward_transect (test_numerics.StructureTests.test_backward_coordinate_extension_matches_forward_transect) ... ok
+test_box_amplitudes_match_independent_solver (test_numerics.StructureTests.test_box_amplitudes_match_independent_solver) ... ok
+test_bundled_protocol (test_numerics.StructureTests.test_bundled_protocol) ... ok
+test_continuation_preserves_measured_path_and_positivity (test_numerics.StructureTests.test_continuation_preserves_measured_path_and_positivity) ... ok
+test_detector_gap_breaks_persistence (test_numerics.StructureTests.test_detector_gap_breaks_persistence) ... ok
+test_detector_missing_breaks_persistence (test_numerics.StructureTests.test_detector_missing_breaks_persistence) ... ok
+test_dirichlet_stage_constraints (test_numerics.StructureTests.test_dirichlet_stage_constraints) ... ok
+test_duration_evaluation_is_after_every_training_window (test_numerics.StructureTests.test_duration_evaluation_is_after_every_training_window) ... ok
+test_joint_and_projected_synthetic_inverse_agree (test_numerics.StructureTests.test_joint_and_projected_synthetic_inverse_agree) ... ok
+test_lf_returns_halfstep_velocity (test_numerics.StructureTests.test_lf_returns_halfstep_velocity) ... ok
+test_original_half_amplitude (test_numerics.StructureTests.test_original_half_amplitude) ... ok
+test_periodic_flux_sbp (test_numerics.StructureTests.test_periodic_flux_sbp) ... ok
+test_regularization_changes_the_fitted_source (test_numerics.StructureTests.test_regularization_changes_the_fitted_source) ... ok
+test_regularization_rejects_invalid_strength (test_numerics.StructureTests.test_regularization_rejects_invalid_strength) ... ok
+test_regularized_box_amplitude_perturbation_bound (test_numerics.StructureTests.test_regularized_box_amplitude_perturbation_bound) ... ok
+test_source_derivative_matches_centered_difference (test_numerics.StructureTests.test_source_derivative_matches_centered_difference) ... ok
+test_variable_projection_derivative (test_numerics.StructureTests.test_variable_projection_derivative) ... ok
+test_zero_and_perfect_prediction_skill (test_numerics.StructureTests.test_zero_and_perfect_prediction_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.067s
+
+OK

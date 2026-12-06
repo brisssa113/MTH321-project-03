@@ -1,0 +1,12 @@
+{
+  "base_commit": "b964a79a01ea676408b8059ff4214668be61e3a5",
+  "unit_tests": 18,
+  "unit_tests_passed": 18,
+  "full_run_exit": 0,
+  "visualization_checks_exit": 0,
+  "pdf_compile_exit": 0,
+  "science_figures": 29,
+  "duplicate_labels": false,
+  "undefined_internal_references": false,
+  "table_snapshots_match": true
+}

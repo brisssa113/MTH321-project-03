@@ -18,6 +18,7 @@ from plan_a import run as plan_a
 from source_sensitivity import run as source_sensitivity
 from inverse_stability import run as inverse_stability
 from source_structure import run as source_structure
+from visualization_checks import run as visualization_checks
 
 if __name__ == "__main__":
     setup()
@@ -34,4 +35,5 @@ if __name__ == "__main__":
     source_sensitivity()
     inverse_stability()
     source_structure()
+    visualization_checks()
     print("Complete. See results/data, results/generated and results/figures.")

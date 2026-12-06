@@ -1,0 +1,191 @@
+Fitting C+
+Fitting D+
+Fitting Cpm
+Fitting Dpm
+Plan A fit C+, h=2000 m
+Plan A fit Cpm, h=2000 m
+Plan A fit D+, h=2000 m
+Plan A fit Dpm, h=2000 m
+Plan A fit C+, h=1000 m
+Plan A fit Cpm, h=1000 m
+Plan A fit D+, h=1000 m
+Plan A fit Dpm, h=1000 m
+Plan A fit C+, h=500 m
+Plan A fit Cpm, h=500 m
+Plan A fit D+, h=500 m
+Plan A fit Dpm, h=500 m
+Plan A common-grid predictions 21418, constant
+Plan A common-grid predictions 21418, variable
+Plan A common-grid predictions 21401, constant
+Plan A common-grid predictions 21401, variable
+Plan A common-grid predictions 21413, constant
+Plan A common-grid predictions 21413, variable
+Plan A complete. New files use the plan_a_ prefix.
+Source sensitivity fit C+, lambda=0, end=23220, N=20
+Source sensitivity fit Cpm, lambda=0, end=23220, N=20
+Source sensitivity fit C+, lambda=0.0001, end=23220, N=20
+Source sensitivity fit Cpm, lambda=0.0001, end=23220, N=20
+Source sensitivity fit C+, lambda=0.001, end=23220, N=20
+Source sensitivity fit Cpm, lambda=0.001, end=23220, N=20
+Source sensitivity fit C+, lambda=0.01, end=23220, N=20
+Source sensitivity fit Cpm, lambda=0.01, end=23220, N=20
+Source sensitivity fit C+, lambda=0.1, end=23220, N=20
+Source sensitivity fit Cpm, lambda=0.1, end=23220, N=20
+Source sensitivity fit C+, lambda=1, end=23220, N=20
+Source sensitivity fit Cpm, lambda=1, end=23220, N=20
+Source sensitivity fit C+, lambda=0.001, end=22860, N=14
+Source sensitivity fit Cpm, lambda=0.001, end=22860, N=14
+Source sensitivity fit C+, lambda=0.001, end=23040, N=17
+Source sensitivity fit Cpm, lambda=0.001, end=23040, N=17
+Source sensitivity fit C+, lambda=0.001, end=23400, N=23
+Source sensitivity fit Cpm, lambda=0.001, end=23400, N=23
+Source sensitivity fit D+, lambda=0, end=23220, N=20
+Source sensitivity fit Dpm, lambda=0, end=23220, N=20
+Source sensitivity fit D+, lambda=0.0001, end=23220, N=20
+Source sensitivity fit Dpm, lambda=0.0001, end=23220, N=20
+Source sensitivity fit D+, lambda=0.001, end=23220, N=20
+Source sensitivity fit Dpm, lambda=0.001, end=23220, N=20
+Source sensitivity fit D+, lambda=0.01, end=23220, N=20
+Source sensitivity fit Dpm, lambda=0.01, end=23220, N=20
+Source sensitivity fit D+, lambda=0.1, end=23220, N=20
+Source sensitivity fit Dpm, lambda=0.1, end=23220, N=20
+Source sensitivity fit D+, lambda=1, end=23220, N=20
+Source sensitivity fit Dpm, lambda=1, end=23220, N=20
+Source sensitivity fit D+, lambda=0.001, end=22860, N=14
+Source sensitivity fit Dpm, lambda=0.001, end=22860, N=14
+Source sensitivity fit D+, lambda=0.001, end=23040, N=17
+Source sensitivity fit Dpm, lambda=0.001, end=23040, N=17
+Source sensitivity fit D+, lambda=0.001, end=23400, N=23
+Source sensitivity fit Dpm, lambda=0.001, end=23400, N=23
+Source sensitivity predictions 21418, variable=False
+Source sensitivity predictions 21418, variable=True
+Source sensitivity predictions 21401, variable=False
+Source sensitivity predictions 21401, variable=True
+Source sensitivity predictions 21413, variable=False
+Source sensitivity predictions 21413, variable=True
+Source sensitivity complete. Results use the source_sensitivity_ prefix.
+Inverse stability receiver map: variable=False
+Inverse stability receiver map: variable=True
+Inverse stability 1/96 reference C+ end=23220
+Inverse stability 2/96 reference D+ end=23220
+Inverse stability 3/96 reference Cpm end=23220
+Inverse stability 4/96 reference Dpm end=23220
+Inverse stability 5/96 reference C+ end=23400
+Inverse stability 6/96 reference D+ end=23400
+Inverse stability 7/96 reference Cpm end=23400
+Inverse stability 8/96 reference Dpm end=23400
+Inverse stability 9/96 duration_raw C+ end=22860
+Inverse stability 10/96 duration_normalized C+ end=22860
+Inverse stability 11/96 duration_raw D+ end=22860
+Inverse stability 12/96 duration_normalized D+ end=22860
+Inverse stability 13/96 duration_raw Cpm end=22860
+Inverse stability 14/96 duration_normalized Cpm end=22860
+Inverse stability 15/96 duration_raw Dpm end=22860
+Inverse stability 16/96 duration_normalized Dpm end=22860
+Inverse stability 17/96 duration_raw C+ end=23040
+Inverse stability 18/96 duration_normalized C+ end=23040
+Inverse stability 19/96 duration_raw D+ end=23040
+Inverse stability 20/96 duration_normalized D+ end=23040
+Inverse stability 21/96 duration_raw Cpm end=23040
+Inverse stability 22/96 duration_normalized Cpm end=23040
+Inverse stability 23/96 duration_raw Dpm end=23040
+Inverse stability 24/96 duration_normalized Dpm end=23040
+Inverse stability 25/96 duration_normalized C+ end=23400
+Inverse stability 26/96 duration_normalized D+ end=23400
+Inverse stability 27/96 duration_normalized Cpm end=23400
+Inverse stability 28/96 duration_normalized Dpm end=23400
+Inverse stability 29/96 bound Cpm end=23220
+Inverse stability 30/96 bound Cpm end=23220
+Inverse stability 31/96 bound Cpm end=23220
+Inverse stability 32/96 prior Cpm end=23220
+Inverse stability 33/96 prior Cpm end=23220
+Inverse stability 34/96 prior Cpm end=23220
+Inverse stability 35/96 prior Cpm end=23220
+Inverse stability 36/96 prior Cpm end=23220
+Inverse stability 37/96 profile Cpm end=23220
+Inverse stability 38/96 profile Cpm end=23220
+Inverse stability 39/96 profile Cpm end=23220
+Inverse stability 40/96 profile Cpm end=23220
+Inverse stability 41/96 profile Cpm end=23220
+Inverse stability 42/96 profile Cpm end=23220
+Inverse stability 43/96 profile Cpm end=23220
+Inverse stability 44/96 profile Cpm end=23220
+Inverse stability 45/96 profile Cpm end=23220
+Inverse stability 46/96 bound Dpm end=23220
+Inverse stability 47/96 bound Dpm end=23220
+Inverse stability 48/96 bound Dpm end=23220
+Inverse stability 49/96 prior Dpm end=23220
+Inverse stability 50/96 prior Dpm end=23220
+Inverse stability 51/96 prior Dpm end=23220
+Inverse stability 52/96 prior Dpm end=23220
+Inverse stability 53/96 prior Dpm end=23220
+Inverse stability 54/96 profile Dpm end=23220
+Inverse stability 55/96 profile Dpm end=23220
+Inverse stability 56/96 profile Dpm end=23220
+Inverse stability 57/96 profile Dpm end=23220
+Inverse stability 58/96 profile Dpm end=23220
+Inverse stability 59/96 profile Dpm end=23220
+Inverse stability 60/96 profile Dpm end=23220
+Inverse stability 61/96 profile Dpm end=23220
+Inverse stability 62/96 profile Dpm end=23220
+Inverse stability 63/96 bound Cpm end=23400
+Inverse stability 64/96 bound Cpm end=23400
+Inverse stability 65/96 bound Cpm end=23400
+Inverse stability 66/96 prior Cpm end=23400
+Inverse stability 67/96 prior Cpm end=23400
+Inverse stability 68/96 prior Cpm end=23400
+Inverse stability 69/96 prior Cpm end=23400
+Inverse stability 70/96 prior Cpm end=23400
+Inverse stability 71/96 profile Cpm end=23400
+Inverse stability 72/96 profile Cpm end=23400
+Inverse stability 73/96 profile Cpm end=23400
+Inverse stability 74/96 profile Cpm end=23400
+Inverse stability 75/96 profile Cpm end=23400
+Inverse stability 76/96 profile Cpm end=23400
+Inverse stability 77/96 profile Cpm end=23400
+Inverse stability 78/96 profile Cpm end=23400
+Inverse stability 79/96 profile Cpm end=23400
+Inverse stability 80/96 bound Dpm end=23400
+Inverse stability 81/96 bound Dpm end=23400
+Inverse stability 82/96 bound Dpm end=23400
+Inverse stability 83/96 prior Dpm end=23400
+Inverse stability 84/96 prior Dpm end=23400
+Inverse stability 85/96 prior Dpm end=23400
+Inverse stability 86/96 prior Dpm end=23400
+Inverse stability 87/96 prior Dpm end=23400
+Inverse stability 88/96 profile Dpm end=23400
+Inverse stability 89/96 profile Dpm end=23400
+Inverse stability 90/96 profile Dpm end=23400
+Inverse stability 91/96 profile Dpm end=23400
+Inverse stability 92/96 profile Dpm end=23400
+Inverse stability 93/96 profile Dpm end=23400
+Inverse stability 94/96 profile Dpm end=23400
+Inverse stability 95/96 profile Dpm end=23400
+Inverse stability 96/96 profile Dpm end=23400
+Input stress complete: C+ end=23220
+Input stress complete: D+ end=23220
+Input stress complete: Cpm end=23220
+Input stress complete: Dpm end=23220
+Input stress complete: C+ end=23400
+Input stress complete: D+ end=23400
+Input stress complete: Cpm end=23400
+Input stress complete: Dpm end=23400
+Inverse stability fine-grid evaluation 21418
+Inverse stability fine-grid evaluation 21401
+Inverse stability fine-grid evaluation 21413
+{"total_cases": 192, "reference_cases": 8, "fully_audited_cases": 16, "perturbation_cases": 96, "total_optimizations": 2128, "converged_optimizations": 2128, "elapsed_seconds": 129.90697053999997}
+Source continuation fitted 0.25
+Source continuation fitted 1.0
+Source continuation fitted 2.0
+Source continuation evaluated 21418
+Source continuation evaluated 21401
+Source continuation evaluated 21413
+Synthetic generator 21418
+Synthetic generator 21401
+Synthetic generator 21413
+Source structure complete {"event_cases": 12, "synthetic_cases": 8, "optimizations": 980, "converged": 980}
+PASS energy-gap orders: 1.9998490354259477 1.9999443797108678
+PASS energy histories: LF drift < 1e-10; RK4 energy nonincreasing
+PASS four-wavenumber dispersion formula versus full-grid one-step phase
+PASS visualization diagnostics and report figure export
+Complete. See results/data, results/generated and results/figures.
