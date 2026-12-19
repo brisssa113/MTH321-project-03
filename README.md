@@ -16,12 +16,10 @@ using archived NOAA DART observations and ETOPO bathymetry.
 | `data/` | Computed CSV/JSON evidence, fitted parameters and experiment metadata |
 | `generated/` | Generated LaTeX tables and numerical macros |
 | `figures/` | Scientific figures and PNG previews |
-| `report/main.tex` | Manuscript source, including proofs, tables, bibliography and appendices |
-| `report/main.pdf` | Compiled report |
-| `report/figures/` | Figure assets used to compile the report |
+| `report/Group N report.pdf` | Compiled report |
 | `docs/question_memo.pdf` | Problem formulation memo |
 | `validation/` | Saved test, experiment and compilation records |
-| `slides/` | Presentation material directory |
+| `slides/` | Presentation material |
 | `requirements.txt` | Pinned Python dependencies |
 
 ## Reproduce
